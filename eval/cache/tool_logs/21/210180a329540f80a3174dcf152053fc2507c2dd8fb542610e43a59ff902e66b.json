@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT count(DISTINCT subscription_id) AS paying_subscribers, sum(mrr_usd) mrr FROM marts.fct_subscriptions_daily WHERE date = DATE '2026-11-30' AND is_paying_subscriber", "rows": 1, "ms": 186, "error": null}]

@@ -1,0 +1,188 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: One row per Shiftnook account, with country, signup platform and the first-touch channel that brought it in.
+    config:
+      meta:
+        context:
+          topics: [acquisition, users]
+          grain: [user_id]
+          owner: role.data_lead
+          access: [all_staff]
+          join_hints:
+            - "Join any fact on user_id (many to one)."
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: signup_at
+        description: When the account was created (UTC).
+      - name: country
+        description: Two-letter country code (US, CA, GB, DE, FR, AU, NL, SE).
+      - name: signup_platform
+        description: web, ios or android.
+      - name: first_touch_channel
+        description: Channel of the earliest attribution touch. paid_search, paid_social, organic or referral.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [paid_search, paid_social, organic, referral, unknown]
+
+  - name: fct_activity_daily
+    description: >
+      One row per user, day and platform with at least one signed-in product event. Web activity comes from the web
+      tracker only; the app SDK's platform 'web' rows, which record most web sessions a second time, are dropped. iOS
+      and Android device ids are resolved to users through identity_map. Signed-out marketing page views are excluded.
+    config:
+      meta:
+        context:
+          topics: [engagement]
+          grain: [user_id, activity_date, platform]
+          owner: role.data_lead
+          access: [all_staff]
+          join_hints:
+            - "Join dim_users on user_id (many to one)."
+    columns:
+      - name: activity_key
+        data_tests: [unique, not_null]
+      - name: platform
+        description: web, ios or android.
+      - name: events
+        description: Product events that day on that platform, counting each web event once.
+
+  - name: fct_activity_weekly
+    description: One row per user per Monday-to-Sunday week with any signed-in product activity. Weekly active users counts these rows.
+    config:
+      meta:
+        context:
+          topics: [engagement]
+          grain: [user_id, week_start]
+          owner: role.data_lead
+          access: [all_staff]
+          join_hints:
+            - "Join dim_users on user_id (many to one)."
+    columns:
+      - name: activity_week_key
+        data_tests: [unique, not_null]
+      - name: week_start
+        description: Monday of the week.
+      - name: platforms
+        description: Comma-separated platforms the user was active on that week.
+
+  - name: fct_trials
+    description: >
+      One row per free trial (7 days, Pro or Team). converted is true if a paid charge for the same user lands within
+      three days of the trial ending. Store charges reach the warehouse late, so only trials with is_complete = true
+      have a final answer.
+    config:
+      meta:
+        context:
+          topics: [trials, acquisition]
+          grain: [trial_id]
+          owner: role.growth_lead
+          access: [all_staff]
+          join_hints:
+            - "Country and first_touch_channel are already on the row; no join needed."
+    columns:
+      - name: trial_id
+        data_tests: [unique, not_null]
+      - name: cohort_week
+        description: Monday of the week the trial started.
+      - name: card_on_file
+        description: True if a payment method was on file at trial start. Always true for App Store and Google Play trials.
+      - name: is_complete
+        description: >
+          True once the trial ended long enough before as_of for its charge to have arrived: 7 days for Google Play
+          (android) trials, 3 days otherwise. Only then is conversion final.
+
+  - name: fct_payments
+    description: >
+      One row per paid billing period on any rail (Stripe invoice, App Store or Google Play transaction). gross_usd is
+      the list price, discount_usd the discount, tax_usd the VAT (Stripe only), net_usd = gross minus discount, before tax.
+    config:
+      meta:
+        context:
+          topics: [revenue]
+          grain: [payment_id]
+          owner: role.finance_lead
+          access: [all_staff]
+          join_hints:
+            - "Already one row per charge with the plan on it; don't join invoice lines again."
+            - "Join fct_subscriptions on subscription_id (many to one)."
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: rail
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [stripe, app_store, google_play]
+      - name: net_usd
+        description: Gross minus discount, before tax. Net revenue sums this.
+
+  - name: fct_subscriptions
+    description: >
+      One row per paid subscription on any rail. ended_at comes from Stripe directly; for App Store and Google Play it
+      is the expiry of the last paid period with no renewal after it. Renewals arrive late, so store periods that
+      expired within 3 days (App Store) or 7 days (Google Play) of as_of are not treated as ended.
+    config:
+      meta:
+        context:
+          topics: [subscriptions, revenue]
+          grain: [subscription_id]
+          owner: role.finance_lead
+          access: [all_staff]
+          join_hints:
+            - "Join dim_users on user_id (many to one)."
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+      - name: monthly_price_usd
+        description: List price per month, 15 for Pro and 49 for Team.
+
+  - name: fct_subscriptions_daily
+    description: One row per paid subscription per day it was paying at the end of the day. Paying subscribers and MRR are counted from it.
+    config:
+      meta:
+        context:
+          topics: [subscriptions, revenue]
+          grain: [subscription_id, date]
+          owner: role.finance_lead
+          access: [all_staff]
+          join_hints:
+            - "Filter to one date before counting; summing across days double counts."
+    columns:
+      - name: subscription_day_key
+        data_tests: [unique, not_null]
+      - name: mrr_usd
+        description: The subscription's monthly list price on that day.
+
+  - name: fct_subscription_months
+    description: One row per paid subscription per calendar month it was active at the start of. Monthly churn rate is computed from it.
+    config:
+      meta:
+        context:
+          topics: [subscriptions, retention]
+          grain: [subscription_id, month_start]
+          owner: role.finance_lead
+          access: [all_staff]
+    columns:
+      - name: subscription_month_key
+        data_tests: [unique, not_null]
+      - name: churned_in_month
+        description: True if the subscription ended during the month.
+      - name: is_complete_month
+        description: False for the current, unfinished month.
+
+  - name: fct_ad_spend_daily
+    description: Ad spend per day, country and ad platform (Google search and Meta). A day with no delivery has no row.
+    config:
+      meta:
+        context:
+          topics: [acquisition]
+          grain: [date, country, ad_platform]
+          owner: role.growth_lead
+          access: [all_staff]
+    columns:
+      - name: ad_day_key
+        data_tests: [unique, not_null]

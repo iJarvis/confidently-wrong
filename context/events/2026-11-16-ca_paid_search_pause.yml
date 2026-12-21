@@ -1,0 +1,19 @@
+# Generated from company/docs by `make data`.
+id: event.ca_paid_search_pause
+kind: campaign_change
+title: Paid search paused in Canada
+period:
+  start: '2026-11-16'
+  end: null
+scope:
+  countries:
+  - CA
+  channels:
+  - paid_search
+description: Canada's Q4 paid-search budget ran out; spend went to zero.
+source_doc: doc.campaign_calendar_q4
+owner: role.growth_lead
+topics:
+- acquisition
+access:
+- all_staff

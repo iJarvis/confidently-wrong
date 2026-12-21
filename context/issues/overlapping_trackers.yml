@@ -1,0 +1,21 @@
+id: issue.overlapping_trackers
+title: The web app is tracked twice since 14 Sep
+severity: high
+status: fixed_in_models   # open | fixed_in_models | wont_fix
+layers: [modeled]   # decision 6: the register comes with the foundation
+found_by: audit (Part 1)
+entities: [metric.weekly_active_users, model.fct_activity_daily, model.fct_activity_weekly]
+tables: [raw.events_web, raw.events_mobile, raw.identity_map]
+period: {start: 2026-09-14, end: null}
+effect: >
+  Since 14 Sep about 94% of web sessions are in events_web (user_id) and again in events_mobile (platform 'web'), under
+  SDK device ids that are not in identity_map and look like any other device id. Counting those ids as people counts
+  most web users twice and made weekly actives look about 60% higher. The native apps moved to the same SDK version at
+  the same time, so sdk_version doesn't single the web rows out.
+workaround: >
+  Take web activity from events_web only, drop platform 'web' rows from events_mobile, resolve the rest through
+  identity_map and count distinct users. fct_activity_daily does this.
+caveat_text: Weekly actives built from raw event tables double count web users after 14 Sep unless platform 'web' rows in events_mobile are dropped.
+owner: role.data_lead
+topics: [engagement]
+access: [all_staff]

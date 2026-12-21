@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT count(*) total, count(DISTINCT user_id) distinct_users, min(created_at), max(created_at) FROM raw.app_users", "rows": 1, "ms": 123, "error": null}, {"tool": "run_sql", "sql": "SELECT status, count(*) FROM raw.stripe_subscriptions GROUP BY 1", "rows": 3, "ms": 33, "error": null}]

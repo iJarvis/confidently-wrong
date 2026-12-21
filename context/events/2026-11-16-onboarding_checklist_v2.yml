@@ -1,0 +1,22 @@
+# Generated from company/docs by `make data`.
+id: event.onboarding_checklist_v2
+kind: launch
+title: Onboarding checklist v2, Canada pilot
+period:
+  start: '2026-11-16'
+  end: null
+scope:
+  countries:
+  - CA
+  platforms:
+  - web
+  - ios
+  - android
+description: New onboarding checklist for every new account in Canada.
+source_doc: doc.launch_onboarding_v2
+owner: role.product_lead
+topics:
+- product_releases
+- trials
+access:
+- all_staff

@@ -1,0 +1,21 @@
+# Generated from company/docs by `make data`.
+id: event.tracker_migration
+kind: data_change
+title: Every client moves to analytics SDK 4.0, the web app included
+period:
+  start: '2026-09-14'
+  end: null
+scope:
+  platforms:
+  - web
+  - ios
+  - android
+description: The web app also loads the SDK, so most web sessions are recorded by both trackers until the web tracker
+  is retired. The SDK's web device ids are not in identity_map.
+source_doc: doc.tracker_migration
+owner: role.data_lead
+topics:
+- engagement
+- data_platform
+access:
+- all_staff

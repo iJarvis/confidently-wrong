@@ -1,0 +1,18 @@
+# Generated from company/docs by `make data`.
+id: event.black_friday_promo
+kind: campaign
+title: 'Black Friday: 20% off the first paid month'
+period:
+  start: '2026-11-27'
+  end: '2026-11-30'
+scope:
+  platforms:
+  - web
+description: Code BLACKFRIDAY20 on the first invoice of new web subscriptions.
+source_doc: doc.campaign_calendar_q4
+owner: role.growth_lead
+topics:
+- acquisition
+- revenue
+access:
+- all_staff

@@ -1,0 +1,14 @@
+id: issue.mobile_no_cancel
+title: App Store and Google Play data has no cancellation date
+severity: high
+status: fixed_in_models
+layers: [modeled]   # decision 6: the register comes with the foundation
+found_by: audit (Part 1)
+entities: [metric.churn_rate, metric.paying_subscribers, model.fct_subscriptions]
+tables: [raw.appstore_transactions, raw.googleplay_orders, raw.stripe_subscriptions]
+effect: Counting cancellations from canceled_at finds Stripe churn only; mobile subscribers never appear to churn.
+workaround: A store subscription ends when its last paid period expires with no renewal after it. fct_subscriptions does this.
+caveat_text: Mobile churn can't be read from a cancellation field; it has to come from expiry dates.
+owner: role.finance_lead
+topics: [subscriptions, retention]
+access: [all_staff]

@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "answer_text", "values", "sql", "context_ids", "caveats", "assumptions", "clarification"],
+  "properties": {
+    "status": {"type": "string", "enum": ["answered", "needs_clarification", "cannot_answer"]},
+    "answer_text": {"type": "string"},
+    "values": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric", "value", "unit", "period_start", "period_end", "segment", "sql_index"],
+      "properties": {
+        "metric": {"type": "string"},
+        "value": {"type": "number"},
+        "unit": {"type": "string", "enum": ["count", "ratio", "usd", "points", "days", "other"]},
+        "period_start": {"type": ["string", "null"]},
+        "period_end": {"type": ["string", "null"]},
+        "segment": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["dimension", "value"],
+          "properties": {"dimension": {"type": "string"}, "value": {"type": "string"}}}},
+        "sql_index": {"type": "integer"}}}},
+    "sql": {"type": "array", "items": {"type": "string"}},
+    "context_ids": {"type": "array", "items": {"type": "string"}},
+    "caveats": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "issue_id"],
+      "properties": {"text": {"type": "string"}, "issue_id": {"type": ["string", "null"]}}}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "clarification": {"anyOf": [{"type": "null"}, {
+      "type": "object", "additionalProperties": false,
+      "required": ["question", "options"],
+      "properties": {
+        "question": {"type": "string"},
+        "options": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["label", "context_id"],
+          "properties": {"label": {"type": "string"}, "context_id": {"type": ["string", "null"]}}}}}}]}
+  }
+}

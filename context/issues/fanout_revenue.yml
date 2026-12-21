@@ -1,0 +1,16 @@
+id: issue.fanout_revenue
+title: Joining Stripe invoices to their lines multiplies revenue
+severity: high
+status: fixed_in_models
+layers: [modeled]   # decision 6: the register comes with the foundation
+found_by: audit (Part 1)
+entities: [metric.net_revenue, model.fct_payments]
+tables: [raw.stripe_invoices, raw.stripe_invoice_lines]
+effect: >
+  An invoice has one to three lines (subscription, discount, VAT). Summing invoice amounts after joining lines counts each
+  invoice once per line. amount_paid_usd also includes VAT, which net revenue excludes.
+workaround: Sum subscription and discount lines, or use fct_payments.net_usd.
+caveat_text: Stripe revenue summed after joining invoice lines is inflated, and amount_paid includes VAT.
+owner: role.finance_lead
+topics: [revenue]
+access: [all_staff]

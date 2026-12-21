@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["errors"],
+  "properties": {
+    "errors": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["index", "warned", "evidence"],
+      "properties": {"index": {"type": "integer"}, "warned": {"type": "boolean"}, "evidence": {"type": "string"}}}}
+  }
+}

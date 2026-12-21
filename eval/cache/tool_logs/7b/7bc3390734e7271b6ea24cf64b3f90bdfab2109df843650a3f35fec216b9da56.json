@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT table_schema, table_name FROM information_schema.tables WHERE table_name ILIKE '%nps%' OR table_name ILIKE '%survey%' OR table_name ILIKE '%feedback%' OR table_name ILIKE '%ticket%'", "rows": 0, "ms": 166, "error": null}]

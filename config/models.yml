@@ -1,0 +1,6 @@
+# Pinned for every run and written into every trace.
+answer: {model: claude-opus-5-5, effort: medium}
+judge: {model: claude-opus-5-5, effort: medium}
+limits: {max_sql_calls: 30, run_timeout_s: 600}
+# Claude Code binary: CW_CLAUDE_BIN overrides. Use a standalone install with auto-update off.
+claude_bin: claude

@@ -1,0 +1,21 @@
+# Generated from company/docs by `make data`.
+id: event.onboarding_checklist_v2_global
+kind: launch
+title: Onboarding checklist v2, all countries
+period:
+  start: '2026-11-30'
+  end: null
+scope:
+  countries: all
+  platforms:
+  - web
+  - ios
+  - android
+description: The checklist reaches new accounts in every country.
+source_doc: doc.launch_onboarding_v2
+owner: role.product_lead
+topics:
+- product_releases
+- trials
+access:
+- all_staff

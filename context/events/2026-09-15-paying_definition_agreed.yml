@@ -1,0 +1,15 @@
+# Generated from company/docs by `make data`.
+id: event.paying_definition_agreed
+kind: decision
+title: Finance definition of paying subscriber adopted
+period:
+  start: '2026-09-15'
+  end: null
+scope: {}
+description: Growth's 'paying users' (incl. card-on-file trials) retired.
+source_doc: doc.decision_paying_subscribers
+owner: role.finance_lead
+topics:
+- subscriptions
+access:
+- all_staff

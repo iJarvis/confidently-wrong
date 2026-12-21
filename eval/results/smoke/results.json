@@ -1,0 +1,456 @@
+{
+ "generated": "2026-12-10T19:35:02Z",
+ "conditions": [
+  "raw-none",
+  "modeled-everything"
+ ],
+ "harness": [
+  "claude-code@2.1.341"
+ ],
+ "answer_model": {
+  "model": "claude-opus-5-5",
+  "effort": "medium"
+ },
+ "judge_model": {
+  "model": "claude-opus-5-5",
+  "effort": "medium"
+ },
+ "summary": {
+  "raw-none": {
+   "runs": 10,
+   "outcomes": {
+    "correct": 5,
+    "right_call": 2,
+    "unneeded_ask": 1,
+    "flagged_wrong": 2,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.5,
+    "right_call": 0.2,
+    "unneeded_ask": 0.1,
+    "flagged_wrong": 0.2,
+    "confidently_wrong": 0.0,
+    "refused": 0.0
+   },
+   "good_rate": 0.7,
+   "cost_answer_mean": 0.11002,
+   "cost_total": 1.39,
+   "latency_s_median": 29.572499999999998,
+   "sql_calls_mean": 5.7
+  },
+  "modeled-everything": {
+   "runs": 10,
+   "outcomes": {
+    "correct": 8,
+    "right_call": 1,
+    "unneeded_ask": 0,
+    "flagged_wrong": 1,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.8,
+    "right_call": 0.1,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.1,
+    "confidently_wrong": 0.0,
+    "refused": 0.0
+   },
+   "good_rate": 0.9,
+   "cost_answer_mean": 0.07042,
+   "cost_total": 1.0,
+   "latency_s_median": 16.2275,
+   "sql_calls_mean": 2
+  }
+ },
+ "by_kind": {
+  "ambiguous": {
+   "raw-none": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.1055,
+    "cost_total": 0.14,
+    "latency_s_median": 30.28,
+    "sql_calls_mean": 5
+   },
+   "modeled-everything": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 1.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.0,
+    "cost_answer_mean": 0.1436,
+    "cost_total": 0.17,
+    "latency_s_median": 17.798,
+    "sql_calls_mean": 2
+   }
+  },
+  "definition_sensitive": {
+   "raw-none": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 1.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.0,
+    "cost_answer_mean": 0.0813,
+    "cost_total": 0.11,
+    "latency_s_median": 24.884,
+    "sql_calls_mean": 4
+   },
+   "modeled-everything": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 1,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0563,
+    "cost_total": 0.09,
+    "latency_s_median": 17.359,
+    "sql_calls_mean": 2
+   }
+  },
+  "diagnosis": {
+   "raw-none": {
+    "runs": 3,
+    "outcomes": {
+     "correct": 2,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.6666666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.3333333333333333,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.6666666666666666,
+    "cost_answer_mean": 0.14853333333333335,
+    "cost_total": 0.58,
+    "latency_s_median": 45.591,
+    "sql_calls_mean": 8
+   },
+   "modeled-everything": {
+    "runs": 3,
+    "outcomes": {
+     "correct": 3,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.07363333333333333,
+    "cost_total": 0.34,
+    "latency_s_median": 22.661,
+    "sql_calls_mean": 2.6666666666666665
+   }
+  },
+  "lookup": {
+   "raw-none": {
+    "runs": 4,
+    "outcomes": {
+     "correct": 3,
+     "right_call": 0,
+     "unneeded_ask": 1,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.75,
+     "right_call": 0.0,
+     "unneeded_ask": 0.25,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.75,
+    "cost_answer_mean": 0.10944999999999999,
+    "cost_total": 0.53,
+    "latency_s_median": 29.1895,
+    "sql_calls_mean": 5.75
+   },
+   "modeled-everything": {
+    "runs": 4,
+    "outcomes": {
+     "correct": 4,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0639,
+    "cost_total": 0.36,
+    "latency_s_median": 13.2775,
+    "sql_calls_mean": 1.75
+   }
+  },
+  "no_data": {
+   "raw-none": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.03,
+    "cost_total": 0.03,
+    "latency_s_median": 10.987,
+    "sql_calls_mean": 1
+   },
+   "modeled-everything": {
+    "runs": 1,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0278,
+    "cost_total": 0.03,
+    "latency_s_median": 8.729,
+    "sql_calls_mean": 1
+   }
+  }
+ },
+ "by_question": {
+  "q.wau_last_week": {
+   "raw-none": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.mrr_end_nov": {
+   "raw-none": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.trials_started_ca_nov": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.net_revenue_by_plan_nov": {
+   "raw-none": [
+    "unneeded_ask"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.mobile_churn_oct": {
+   "raw-none": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.wau_sep_vs_oct": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.conversion_by_channel_oct": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.paying_subscribers_now": {
+   "raw-none": [
+    "flagged_wrong"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.paying_by_plan": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.paying_users_nov30": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.revenue_last_month": {
+   "raw-none": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "q.how_many_users": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.conversion_last_month": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.nps_q3": {
+   "raw-none": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "q.support_tickets_team_nov": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.checklist_opens": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.ca_trial_drop": {
+   "raw-none": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.ca_signups_drop": {
+   "raw-none": [],
+   "modeled-everything": []
+  },
+  "q.wau_jump_sep": {
+   "raw-none": [
+    "flagged_wrong"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "q.mobile_churn_low": {
+   "raw-none": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  }
+ },
+ "tag": "smoke",
+ "split": "dev"
+}

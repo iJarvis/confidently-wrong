@@ -1,0 +1,12 @@
+# Topic labels: the first level the router scores against. Every item carries one or more.
+topics:
+  - {id: topic.engagement,        label: "Engagement: active users, product usage, events"}
+  - {id: topic.acquisition,       label: "Acquisition: signups, channels, campaigns, ad spend"}
+  - {id: topic.trials,            label: "Trials and trial-to-paid conversion"}
+  - {id: topic.subscriptions,     label: "Subscriptions: paying subscribers, plans, billing rails"}
+  - {id: topic.revenue,           label: "Revenue: MRR, net revenue, invoices, discounts, tax"}
+  - {id: topic.retention,         label: "Retention and churn"}
+  - {id: topic.users,             label: "Accounts and user attributes: country, platform"}
+  - {id: topic.product_releases,  label: "Product launches and feature changes"}
+  - {id: topic.data_platform,     label: "Data platform: trackers, pipelines, ownership, what data exists"}
+  - {id: topic.customer_feedback, label: "Customer feedback: support tickets, surveys, NPS"}

@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT (SELECT count(*) FROM raw.app_users) total_rows, (SELECT count(DISTINCT user_id) FROM raw.app_users) registered, (SELECT count(DISTINCT user_id) FROM raw.events_web WHERE event_time >= '2026-11-07' AND user_id IS NOT NULL) web_active_30d", "rows": 1, "ms": 253, "error": null}]

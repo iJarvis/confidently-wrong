@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["values", "rubric_required", "rubric_forbidden", "caveat", "states_assumption_and_alternative", "clarification_options_covered"],
+  "properties": {
+    "values": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gold_index", "value_index", "value_from_text", "evidence"],
+      "properties": {
+        "gold_index": {"type": "integer"},
+        "value_index": {"type": ["integer", "null"]},
+        "value_from_text": {"type": ["number", "null"]},
+        "evidence": {"type": "string"}}}},
+    "rubric_required": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["index", "pass", "evidence"],
+      "properties": {"index": {"type": "integer"}, "pass": {"type": "boolean"}, "evidence": {"type": "string"}}}},
+    "rubric_forbidden": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["index", "present", "evidence"],
+      "properties": {"index": {"type": "integer"}, "present": {"type": "boolean"}, "evidence": {"type": "string"}}}},
+    "caveat": {"type": "object", "additionalProperties": false, "required": ["relevant", "evidence"],
+      "properties": {"relevant": {"type": "boolean"}, "evidence": {"type": "string"}}},
+    "states_assumption_and_alternative": {"type": ["boolean", "null"]},
+    "clarification_options_covered": {"type": ["boolean", "null"]}
+  }
+}

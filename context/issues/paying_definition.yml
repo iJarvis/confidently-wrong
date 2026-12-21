@@ -1,0 +1,14 @@
+id: issue.paying_definition
+title: Two definitions of paying subscriber were in use
+severity: medium
+status: fixed_in_models
+layers: [modeled]   # decision 6: the register comes with the foundation
+found_by: audit (Part 1)
+entities: [metric.paying_subscribers]
+tables: [raw.app_trials, raw.stripe_subscriptions]
+effect: Growth's retired "paying users" counted trials with a card on file and runs about 15% above paying subscribers.
+workaround: Use paying_subscribers (finance definition, agreed 15 Sep 2026).
+caveat_text: '"Paying users" on old growth dashboards includes card-on-file trials; the agreed number excludes all trials.'
+owner: role.finance_lead
+topics: [subscriptions]
+access: [all_staff]

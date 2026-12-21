@@ -1,0 +1,28 @@
+name: shiftnook
+version: "1.0.0"
+config-version: 2
+profile: shiftnook
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+
+vars:
+  as_of: "2026-12-07"
+  data_start: "2026-05-04"
+  # Paid store periods reach the warehouse late (issue.store_receipt_lag).
+  app_store_lag_days: 3
+  google_play_lag_days: 7
+
+models:
+  shiftnook:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    utils:
+      +schema: utils
+      +materialized: table

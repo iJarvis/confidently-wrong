@@ -1,0 +1,6 @@
+# Who can ask, and which access roles they hold. Context items carry an access list; a persona
+# sees an item only if they share a role with it.
+personas:
+  growth_pm:       {title: Growth PM,       asker: A product manager on the growth team, roles: [all_staff, growth]}
+  finance_analyst: {title: Finance analyst, asker: An analyst on the finance team,       roles: [all_staff, finance]}
+  support_lead:    {title: Support lead,    asker: The customer support lead,            roles: [all_staff, support]}

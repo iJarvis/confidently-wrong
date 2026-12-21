@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+.DS_Store
+eval/scratch/
+
+# built from eval/results by `make site`; CI publishes it
+site/index.html
+site/data/
+eval/dayone.json

@@ -1,0 +1,22 @@
+id: issue.store_receipt_lag
+title: Store renewals arrive late, Google Play by up to a week
+severity: medium
+status: open
+layers: [modeled]   # decision 6: the register comes with the foundation
+found_by: audit (Part 1)
+entities: [metric.paying_subscribers, metric.mrr, metric.churn_rate, metric.net_revenue, metric.trial_conversion, model.fct_subscriptions, model.fct_trials]
+tables: [raw.appstore_transactions, raw.googleplay_orders]
+period: {start: 2026-05-04, end: null}
+effect: >
+  Paid store periods reach the warehouse after the charge: App Store rows within three days, Google Play rows within seven,
+  because they come from Play Console reports. Rows carry the charge time, so nothing shows the delay. Until a row
+  arrives, a renewed subscription looks lapsed and a converted trial looks unconverted. fct_subscriptions doesn't treat a
+  store period that expired inside that window as ended, and fct_trials marks store trials inside it as not complete.
+  Net revenue for the last week is missing the Google Play charges that haven't arrived.
+workaround: >
+  Use the models, which allow for the delay. For exact figures, use a date at least a week before as_of, or say the
+  latest days are provisional.
+caveat_text: Figures that use the last week of App Store or Google Play data are provisional, because store renewals arrive late.
+owner: role.data_lead
+topics: [subscriptions]
+access: [all_staff]

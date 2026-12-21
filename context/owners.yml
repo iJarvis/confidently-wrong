@@ -1,0 +1,16 @@
+roles:
+  role.finance_lead:          {title: Finance lead, team: finance}
+  role.finance_analyst:       {title: Finance analyst, team: finance}
+  role.growth_lead:           {title: Growth lead, team: growth}
+  role.growth_analyst:        {title: Growth analyst, team: growth}
+  role.data_lead:             {title: Data lead, team: data}
+  role.product_lead:          {title: Product lead, team: product}
+  role.customer_success_lead: {title: Customer success lead, team: support}
+owners:
+  - {id: topic.revenue, owner: role.finance_lead}
+  - {id: topic.subscriptions, owner: role.finance_lead}
+  - {id: topic.acquisition, owner: role.growth_lead}
+  - {id: topic.trials, owner: role.growth_lead}
+  - {id: topic.engagement, owner: role.data_lead}
+  - {id: topic.product_releases, owner: role.product_lead}
+  - {id: topic.customer_feedback, owner: role.customer_success_lead, note: Support tickets and surveys; not in the warehouse}

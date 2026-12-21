@@ -1,0 +1,202 @@
+version: 2
+
+semantic_models:
+  - name: activity_weekly
+    model: ref('fct_activity_weekly')
+    defaults: {agg_time_dimension: week_start}
+    entities:
+      - {name: activity_week, type: primary, expr: activity_week_key}
+      - {name: user, type: foreign, expr: user_id}
+    dimensions:
+      - {name: week_start, type: time, type_params: {time_granularity: week}}
+    measures:
+      - {name: active_users, agg: count_distinct, expr: user_id}
+
+  - name: subscriptions_daily
+    model: ref('fct_subscriptions_daily')
+    defaults: {agg_time_dimension: date}
+    entities:
+      - {name: subscription_day, type: primary, expr: subscription_day_key}
+      - {name: user, type: foreign, expr: user_id}
+    dimensions:
+      - {name: date, type: time, type_params: {time_granularity: day}}
+      - {name: plan, type: categorical}
+      - {name: rail, type: categorical}
+    measures:
+      - name: paying_subscriptions
+        agg: count_distinct
+        expr: subscription_id
+        non_additive_dimension: {name: date, window_choice: max}
+      - name: mrr_usd
+        agg: sum
+        expr: mrr_usd
+        non_additive_dimension: {name: date, window_choice: max}
+
+  - name: payments
+    model: ref('fct_payments')
+    defaults: {agg_time_dimension: charged_date}
+    entities:
+      - {name: payment, type: primary, expr: payment_id}
+      - {name: user, type: foreign, expr: user_id}
+    dimensions:
+      - {name: charged_date, type: time, type_params: {time_granularity: day}}
+      - {name: plan, type: categorical}
+      - {name: rail, type: categorical}
+    measures:
+      - {name: net_revenue_usd, agg: sum, expr: net_usd}
+
+  - name: trials
+    model: ref('fct_trials')
+    defaults: {agg_time_dimension: started_date}
+    entities:
+      - {name: trial, type: primary, expr: trial_id}
+      - {name: user, type: foreign, expr: user_id}
+    dimensions:
+      - {name: started_date, type: time, type_params: {time_granularity: day}}
+      - {name: country, type: categorical}
+      - {name: first_touch_channel, type: categorical}
+      - {name: platform, type: categorical}
+    measures:
+      - {name: trials_started, agg: count, expr: "case when is_complete then trial_id end"}
+      - {name: trials_converted, agg: count, expr: "case when is_complete and converted then trial_id end"}
+
+  - name: subscription_months
+    model: ref('fct_subscription_months')
+    defaults: {agg_time_dimension: month_start}
+    entities:
+      - {name: subscription_month, type: primary, expr: subscription_month_key}
+    dimensions:
+      - {name: month_start, type: time, type_params: {time_granularity: month}}
+      - {name: rail, type: categorical}
+      - {name: plan, type: categorical}
+    measures:
+      - {name: subscriptions_at_month_start, agg: count, expr: subscription_id}
+      - {name: subscriptions_churned, agg: count, expr: "case when churned_in_month then subscription_id end"}
+
+metrics:
+  - name: weekly_active_users
+    label: Weekly active users
+    description: >
+      Distinct signed-in users with at least one product event in a Monday-to-Sunday week, on any platform. Web
+      activity comes from the web tracker only and app devices are resolved through identity_map, so nobody is counted
+      twice. Signed-out page views don't count.
+    type: simple
+    type_params: {measure: active_users}
+    config:
+      meta:
+        context:
+          owner: role.data_lead
+          topics: [engagement]
+          family: active_users
+          default_for_family: true
+          access: [all_staff]
+          changelog:
+            - {date: 2026-10-20, change: "Counts people through identity_map after the tracker migration", decided_in: analysis.wau_growth_sep}
+
+  - name: paying_subscribers
+    label: Paying subscribers
+    description: >
+      Subscriptions in a paid billing period at the end of the day, on any billing rail. Trials never count, with or
+      without a card on file. Filter to a single date.
+    type: simple
+    type_params: {measure: paying_subscriptions}
+    config:
+      meta:
+        context:
+          owner: role.finance_lead
+          topics: [subscriptions]
+          family: paying_subscribers
+          default_for_family: true
+          supersedes: [paying_users]
+          access: [all_staff]
+          changelog:
+            - {date: 2026-09-15, change: "Agreed definition adopted; card-on-file trials excluded", decided_in: doc.decision_paying_subscribers}
+
+  - name: mrr
+    label: MRR
+    description: >
+      Monthly recurring revenue: the monthly list price of every paying subscription at the end of the day ($15 Pro,
+      $49 Team). Discounts and tax excluded. Filter to a single date.
+    type: simple
+    type_params: {measure: mrr_usd}
+    config:
+      meta:
+        context:
+          owner: role.finance_lead
+          topics: [revenue, subscriptions]
+          family: revenue
+          default_for_family: false
+          access: [all_staff]
+
+  - name: net_revenue
+    label: Net revenue
+    description: >
+      Money collected from subscription charges in the period, after discounts and before tax, across Stripe, the App
+      Store and Google Play, by charge date. Store charges count at the customer price.
+    type: simple
+    type_params: {measure: net_revenue_usd}
+    config:
+      meta:
+        context:
+          owner: role.finance_lead
+          topics: [revenue]
+          family: revenue
+          default_for_family: false
+          access: [all_staff]
+
+  - name: trials_started
+    label: Trials started (complete)
+    description: Trials whose conversion is final. Helper for trial conversion.
+    type: simple
+    type_params: {measure: trials_started}
+
+  - name: trials_converted
+    label: Trials converted (complete)
+    description: Complete trials that reached a paid charge. Helper for trial conversion.
+    type: simple
+    type_params: {measure: trials_converted}
+
+  - name: trial_conversion
+    label: Trial conversion
+    description: >
+      Share of trials started in the period that reached a paid charge within three days of the trial ending. Only
+      complete trials count. Usually read by trial-start week (cohort_week).
+    type: ratio
+    type_params: {numerator: trials_converted, denominator: trials_started}
+    config:
+      meta:
+        context:
+          owner: role.growth_lead
+          topics: [trials, acquisition]
+          family: conversion
+          default_for_family: true
+          access: [all_staff]
+
+  - name: subscriptions_at_month_start
+    label: Subscriptions at month start
+    description: Paid subscriptions active at the start of the month. Helper for churn rate.
+    type: simple
+    type_params: {measure: subscriptions_at_month_start}
+
+  - name: subscriptions_churned
+    label: Subscriptions churned
+    description: Of those, the ones that ended during the month. Helper for churn rate.
+    type: simple
+    type_params: {measure: subscriptions_churned}
+
+  - name: churn_rate
+    label: Monthly churn rate
+    description: >
+      Paid subscriptions active at the start of a month that ended during that month, divided by paid subscriptions
+      active at the start of the month. Covers all rails; store subscriptions end when their last period expires
+      without a renewal. Trials that don't convert are not churn.
+    type: ratio
+    type_params: {numerator: subscriptions_churned, denominator: subscriptions_at_month_start}
+    config:
+      meta:
+        context:
+          owner: role.finance_lead
+          topics: [subscriptions, retention]
+          family: churn
+          default_for_family: true
+          access: [all_staff]

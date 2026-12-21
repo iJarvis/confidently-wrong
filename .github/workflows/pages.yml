@@ -1,0 +1,45 @@
+# Builds the results page from the committed results (eval/results/<tag>) and publishes it to GitHub Pages.
+# No Claude calls: the page only reads graded runs. Set the repo's Pages source to "GitHub Actions".
+name: Publish the results page
+
+on:
+  push:
+    branches: [main]
+    paths: ["eval/results/**", "eval/questions/**", "site/**", "cw/site.py", "truth/**", "context/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  TAG: m1b-dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --frozen
+      - run: uv run python -m cw.site --tag "$TAG"
+      - run: mkdir -p _site && cp site/index.html _site/ && cp -r site/data _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

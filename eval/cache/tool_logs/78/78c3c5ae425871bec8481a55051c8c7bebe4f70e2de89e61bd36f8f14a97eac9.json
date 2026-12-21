@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT count(*) trials, count(*) FILTER (WHERE is_complete) complete, count(DISTINCT user_id) users FROM marts.fct_trials WHERE country='CA' AND started_date BETWEEN '2026-11-01' AND '2026-11-30'", "rows": 1, "ms": 256, "error": null}]

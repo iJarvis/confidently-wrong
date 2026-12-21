@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Raw exports from the app backend, the two event trackers, the ad platforms and the three billing rails.
+    tables:
+      - name: app_users
+      - name: app_trials
+      - name: events_web
+      - name: events_mobile
+      - name: identity_map
+      - name: attribution_touches
+      - name: ad_spend_daily
+      - name: stripe_customers
+      - name: stripe_subscriptions
+      - name: stripe_invoices
+      - name: stripe_invoice_lines
+      - name: appstore_transactions
+      - name: googleplay_orders
