@@ -98,7 +98,32 @@ The runs used a Claude subscription through Claude Code. Costs are what the same
 | SQL queries per question | 5.4 | 1.8 |
 | Median time | 34 s | 17 s |
 
-The results page explains how context made the difference, and shows every answer.
+The results page explains how context made the difference, and shows every answer. How sure each of these is comes next.
+
+## How sure
+
+**The unit is the question.** The 3 repeats of a question got the same outcome in 39 of the 40 question-and-setup pairs, so asking again mostly gets the same answer. The test has about as much information as 20 data points, not 60 per setup.
+
+**Intervals.** A paired bootstrap, clustered by question: draw 20 questions with replacement, keeping all of a question's repeats and both setups together, recompute each measure, and repeat 10,000 times (percentile intervals, seed 20261221). Rates are compared as a difference in percentage points. Costs, queries and time are compared as a relative change.
+
+**Test.** A paired permutation test: swap the two setups' runs within questions and see how often the difference comes out at least as large. When 16 or fewer questions differ on a measure, every swap is tried. Otherwise 20,000 random swaps are used.
+
+**Verdict.** A difference is clear only when its 95% interval leaves out zero. Otherwise it is not yet clear, however large it looks. This rule was set before the numbers were computed.
+
+| Measure | Raw data | With context | Difference (95% interval) | p | Questions better / worse / same | Verdict |
+|---|---|---|---|---|---|---|
+| Right answers | 68% | 90% | +22 pts (−5 to +47) | 0.18 | 7 / 2 / 11 | Not yet clear |
+| Confidently wrong | 10% | 0% | −10 pts (−25 to 0) | 0.50 | 2 / 0 / 18 | Not yet clear |
+| Cost per right answer (est.) | $0.131 | $0.058 | −55% (−73% to −25%) | 0.009 | 17 / 3 / 0 | Clear |
+| Cost per question (est.) | $0.090 | $0.053 | −41% (−51% to −27%) | 0.001 | 17 / 3 / 0 | Clear |
+| SQL queries per question | 5.4 | 1.8 | −67% (−74% to −59%) | < 0.001 | 19 / 1 / 0 | Clear |
+| Median time | 34 s | 17 s | −49% (−56% to −24%) | < 0.001 | 18 / 2 / 0 | Clear |
+
+**Questions needed.** Suppose the true differences were the size measured here, and new questions varied as much as these. Then for an 80% chance of a clear result, right answers would need about 60 questions and confidently wrong about 72. These use a normal approximation, with the interval narrowing as one over the square root of the number of questions.
+
+**Why clustering matters here.** Treat the 60 runs per setup as independent, and both accuracy differences look settled: +8 to +35 points for right answers and −18 to −3 for confidently wrong. That counts a question's repeats as if they were new questions.
+
+**What this can't tell you.** The questions were written to hit the planted problems, not drawn from what a real team asks. So a clear result here means clear for questions like these. Percentile intervals from 20 questions run a little narrow, so treat a result near the line as near the line. The code is `cw/bench/stats.py`. `uv run python -m cw.bench.stats --tag m1b-dev` writes `eval/results/m1b-dev/stats.json`.
 
 ## What changed after seeing results
 
@@ -114,10 +139,11 @@ Each of these changes was made after looking at answers. They're listed so you c
 3. **Two adjustments after the first regrade.** The first wording counted only a named data issue as a warning. That put raw data at 18% confidently wrong.
    - **Stated definitions now count, when they're what moves the number.** Three answers on the September jump said in their stated method that they counted signed-out visitors. That's what made their numbers differ.
    - **A rubric point now accepts a second true reason.** Two mobile-churn answers gave a reason that the rubric didn't list but that is true in the data: Stripe marks a trial that ends unpaid as canceled.
+4. **Statistics, added on 22 Dec.** The intervals and tests in How sure were added after the results were published. The rule for calling a difference clear was set before they were computed. The analysis found that the accuracy gains are not yet conclusive, and the README, results page and write-up now say so. The ± under the chart was the spread across repeats, and it is gone. With repeats this consistent, it made the confidently wrong rate look more certain than it is.
 
 ## Limits
 
-- 20 questions and 3 repeats. The confidently wrong difference rests on 2 questions.
+- 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
 - One model at one effort level, and a judge from the same family. The hand-graded check is still to do.
 - The company is simulated. Its problems are planted, and real warehouses have others.
 - The context is small (about 7.7K tokens), so it all fits in the prompt. A real company's context doesn't, and choosing what to send is the next milestone.

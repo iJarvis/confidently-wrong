@@ -8,14 +8,16 @@ It simulates a made-up company, Shiftnook (a team-scheduling app), with data pro
 
 What context bought, in the same 120 runs:
 
-| | Raw data, no context | Modeled data with its context |
-|---|---|---|
-| Right, or asked or declined when it should | 68% | 90% |
-| Confidently wrong | 10% | 0% |
-| Cost per question (API-equivalent, est.) | $0.090 | $0.053 |
-| Cost per right answer | $0.131 | $0.058 |
-| SQL queries per question | 5.4 | 1.8 |
-| Median time | 34 s | 17 s |
+| | Raw data, no context | Modeled data with its context | Difference (95% interval) |
+|---|---|---|---|
+| Right, or asked or declined when it should | 68% | 90% | +22 pts (−5 to +47): not yet clear |
+| Confidently wrong | 10% | 0% | −10 pts (−25 to 0): not yet clear |
+| Cost per question (API-equivalent, est.) | $0.090 | $0.053 | −41% (−51% to −27%) |
+| Cost per right answer | $0.131 | $0.058 | −55% (−73% to −25%) |
+| SQL queries per question | 5.4 | 1.8 | −67% (−74% to −59%) |
+| Median time | 34 s | 17 s | −49% (−56% to −24%) |
+
+**How sure:** the sample is the 20 questions, not the 120 runs, because the 3 repeats of a question got the same outcome in 39 of 40 cases. The intervals resample whole questions, keeping a question's repeats and both setups together. The savings in cost and time are clear. The accuracy gains point the same way but aren't conclusive yet. Right answers improved on 7 questions, got worse on 2 and stayed the same on 11 (p = 0.18). The confidently wrong difference rests on 2 questions (p = 0.50). Settling them would take about 60 and 72 questions. Treated as 60 independent runs per setup, both would have looked settled. Details are in [METHOD.md](METHOD.md#how-sure) and `eval/results/m1b-dev/stats.json`.
 
 How:
 - **It knew about a delay no row shows.** App Store and Google Play renewals reach the warehouse up to a week late. On raw data every answer about paying subscribers came in 3.6% low, with caveats about other things: those 6 runs are all of raw's confidently wrong answers. With context the issue register named the delay and the modeled table allows for it.
@@ -39,6 +41,7 @@ uv run python -m cw.tasks dayone          # one-time checks of the Claude Code s
 uv run python -m cw.tasks smoke           # 10 questions, both setups, 1 repeat
 TAG=m1b-dev uv run python -m cw.tasks eval site
 REPLAY=1 TAG=m1b-dev uv run python -m cw.tasks eval   # rebuild published results from eval/cache, no Claude needed
+uv run python -m cw.bench.stats --tag m1b-dev        # intervals and tests only, from graded.jsonl
 ```
 
 `make <task>` does the same where `make` works. `CW_CLAUDE_BIN` points at the Claude Code binary if it isn't on your PATH.
@@ -51,9 +54,9 @@ REPLAY=1 TAG=m1b-dev uv run python -m cw.tasks eval   # rebuild published result
 | `dbt/` | The modeled layer: staging, marts, semantic models and metrics with `meta.context` |
 | `context/` | Hand-written context: issue register, owners, personas, topics |
 | `cw/analyst/` | Layer files, context index, prompts, the SQL tool server, the `claude -p` runner |
-| `cw/bench/` | Questions, runner, judge and grading, reference checks, day-one checks |
+| `cw/bench/` | Questions, runner, judge and grading, paired statistics, reference checks, day-one checks |
 | `eval/questions/` | Question files; gold values point at keys in `truth/answers.yml` |
-| `eval/results/<tag>/` | `runs.jsonl` (answers), `graded.jsonl`, `results.json` |
+| `eval/results/<tag>/` | `runs.jsonl` (answers), `graded.jsonl`, `results.json`, `stats.json` |
 | `site/` | The results page, built by `cw/site.py` |
 
 How it works, what changed after seeing results, and the limits: [METHOD.md](METHOD.md).

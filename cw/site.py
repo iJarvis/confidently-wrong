@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from cw.bench import questions as Q
+from cw.bench import stats as ST
 from cw.analyst.prompt import personas
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -225,15 +226,11 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
         n = max(len(scored), 1)
         ok = o["correct"] + o["right_call"]
         bad = o["confidently_wrong"]
-        per_rep = defaultdict(list)
-        for r in scored:
-            per_rep[r["repeat"]].append(r["grade"]["outcome"] == "confidently_wrong")
-        sd = round(100 * statistics.stdev([sum(v) / len(v) for v in per_rep.values()])) if len(per_rep) > 1 else None
         tok = statistics.mean(r["route"]["tokens_packed"] for r in rs)
         cost_all = sum(r["cost_usd"]["api_equivalent"] for r in rs)
         loose = s.get("outcomes_any_caveat", o)
         summary[c["id"]] = {"n": len(scored), "errors": o["error"], "ok": pct(ok / n), "bad": pct(bad / n),
-                            "flag": 100 - pct(ok / n) - pct(bad / n), "sd": sd, "n_bad": bad, "n_ok": ok,
+                            "flag": 100 - pct(ok / n) - pct(bad / n), "n_bad": bad, "n_ok": ok,
                             "bad_any": pct(loose["confidently_wrong"] / n),
                             "tokens": f"{tok / 1000:.1f}K", "cost": s["cost_answer_mean"] or 0,
                             "cpr": cost_all / ok if ok else None,
@@ -271,6 +268,7 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
             "answer_model": results["answer_model"]["model"], "effort": results["answer_model"]["effort"],
             "conditions": [c for c in CONDITIONS if c["id"] in summary], "summary": summary, "kinds": kinds,
             "questions": questions, "company": COMPANY, "story": story(graded, qs, summary, planted),
+            "stats": ST.compare(graded, CONDITIONS[0]["id"], CONDITIONS[1]["id"]) if len(summary) == 2 else None,
             "issues": [{"title": i["title"], "description": i["description"]} for k, i in planted.items()
                        if k.startswith("pi.") or any(k in q.get("planted_issues", []) for q in qs)],
             "counts": {"questions": len(questions), "repeats": max(r["repeat"] for r in graded)}}
