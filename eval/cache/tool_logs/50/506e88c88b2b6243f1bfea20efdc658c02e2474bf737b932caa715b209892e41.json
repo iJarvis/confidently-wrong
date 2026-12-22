@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT table_schema, table_name, column_name FROM information_schema.columns WHERE lower(table_name) LIKE '%nps%' OR lower(table_name) LIKE '%survey%' OR lower(table_name) LIKE '%feedback%' OR lower(column_name) LIKE '%nps%' OR lower(column_name) LIKE '%survey%' ORDER BY 1,2,3", "rows": 0, "ms": 186, "error": null}]

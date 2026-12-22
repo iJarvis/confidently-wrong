@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select sum(mrr_usd) mrr, count(distinct subscription_id) n from marts.fct_subscriptions_daily where date='2026-11-30'", "rows": 1, "ms": 137, "error": null}, {"tool": "run_sql", "sql": "select plan, rail, sum(mrr_usd) mrr from marts.fct_subscriptions_daily where date='2026-11-30' group by all order by all", "rows": 6, "ms": 32, "error": null}]

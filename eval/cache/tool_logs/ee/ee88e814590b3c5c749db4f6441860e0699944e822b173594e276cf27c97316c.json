@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select date, count(distinct subscription_id) n from marts.fct_subscriptions_daily where date in ('2026-12-06','2026-12-05') and is_paying_subscriber group by 1 order by 1", "rows": 2, "ms": 139, "error": null}]

@@ -140,15 +140,39 @@ Each of these changes was made after looking at answers. They're listed so you c
    - **Stated definitions now count, when they're what moves the number.** Three answers on the September jump said in their stated method that they counted signed-out visitors. That's what made their numbers differ.
    - **A rubric point now accepts a second true reason.** Two mobile-churn answers gave a reason that the rubric didn't list but that is true in the data: Stripe marks a trial that ends unpaid as canceled.
 4. **Statistics, added on 22 Dec.** The intervals and tests in How sure were added after the results were published. The rule for calling a difference clear was set before they were computed. The analysis found that the accuracy gains are not yet conclusive, and the README, results page and write-up now say so. The ± under the chart was the spread across repeats, and it is gone. With repeats this consistent, it made the confidently wrong rate look more certain than it is.
+5. **An exact bound in the model screen, added on 22 Dec.** Three setups tied the baseline on all 20 questions, which made the planned interval 0 to 0. The exact bound described in Model screen was added after seeing that. The verdicts from the planned rule are reported unchanged next to it.
+
+## Model screen
+
+**Plan, written on 22 Dec before running.** This tests whether a cheaper or lower-effort model could answer as well as Claude Opus 5.5 at medium effort when it has the context. Four configs answer the same 20 questions, 3 times each, with context: Opus 5.5 at low and at high effort, and Sonnet 5.5 and Haiku 5.5 at medium effort. The baseline is the 60 runs with context in `m1b-dev`. Everything else stays the same, including the Claude Code version, and the judge stays Opus 5.5 at medium effort.
+
+The test is for non-inferiority, using the same paired interval clustered by question as How sure. A config is good enough to swap in if two things hold. Its right-answer rate is no more than 10 points below the baseline's, meaning the interval's lower end stays above −10. And its confidently wrong rate is no more than 5 points above the baseline's. If either interval lies wholly beyond its margin, the config is worse. Anything else is inconclusive and is reported that way. With 20 questions, a margin tighter than 10 points (2 questions) can't be resolved. Costs are projected at 10,000 questions a month, as API-equivalent estimates. The plan is in `eval/screens/m2-models.yml`.
+
+By file times, the plan was saved at 11:46 Pacific on 22 Dec, 18 seconds before the first screen run. It was committed together with the results, so the git history doesn't show that order.
+
+**Results (tags `m2-opus-low`, `m2-opus-high`, `m2-sonnet-medium`, `m2-haiku-medium`).** 240 runs, no failures. Every run's answer came from its own model, with Claude Code's small Haiku side call as the only other model, and none came from the answer cache. The costs Claude Code reported match the published API prices (read on 22 Dec, with a 1-hour cache write) to within $0.0002 a run.
+
+| Answer model, with context | Usable answers | Confidently wrong | Cost per usable answer (est.) | Difference in cost per usable answer (95% interval) | Median / p95 time | SQL queries | Against the bar |
+|---|---|---|---|---|---|---|---|
+| Opus 5.5, medium effort (baseline) | 90% | 0% | $0.058 | | 17 s / 25 s | 1.8 | |
+| Opus 5.5, low effort | 90% | 0% | $0.046 | −22% (−40% to +2%) | 13 s / 18 s | 1.0 | Passes |
+| Opus 5.5, high effort | 90% | 0% | $0.062 | +6% (−8% to +19%) | 19 s / 30 s | 2.2 | Passes |
+| Sonnet 5.5, medium effort | 88% | 2% | $0.024 | −58% (−68% to −47%) | 9 s / 14 s | 1.3 | Inconclusive |
+| Haiku 5.5, medium effort | 90% | 0% | $0.0025 | −96% (−96% to −95%) | 11 s / 22 s | 2.2 | Passes |
+
+Opus at low and high effort and Haiku tied the baseline on every question, for both right answers and confidently wrong: the same 18 questions right and the same 2 wrong but flagged, the two ambiguous revenue and conversion questions where the context leads every model to answer instead of asking. Sonnet differed on one question. In one of three runs on the Canada signup drop it gave 346 signups for the week of 9 Nov where the answer key says 314, with no warning, so its confidently wrong interval is 0 to +5 points. The bar is strict, so +5 doesn't pass. Time: low effort was 28% faster (−32% to −19%), high effort 8% slower (+2% to +23%), Sonnet 51% faster and Haiku 37% faster. Haiku ran more queries than the baseline (+24%, +9% to +45%) and wrote more, 2,554 output tokens a question against 1,588, at a fortieth of the price per token. The code is `cw/bench/screen.py`. `uv run python -m cw.bench.screen m2-models` writes `eval/screens/m2-models.json`.
+
+**Added after seeing the results: an exact bound.** When two setups tie on every question, the bootstrap interval is 0 to 0, because no resample can turn up a difference. That overstates certainty. So the screen also reports an exact (Clopper-Pearson) bound on the share of questions where a setup does worse, using only the count of such questions. With none worse out of 20, that share could still be as high as 17% (one-sided 97.5%, to match the two-sided 95% interval). Counting a question lost as the whole question lost, that is worse than the 10-point bar. So by the rule written in advance Haiku and both Opus settings pass, and by this bound none is yet proven within 10 points. About 36 questions with none worse would settle it. Sonnet, worse on 1 of 20, would need about 54.
 
 ## Limits
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
-- One model at one effort level, and a judge from the same family. The hand-graded check is still to do.
+- The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do.
+- The model screen used the same 20 questions the context was written for, so a tie there may flatter every model. Questions written after the context would test it more fairly.
 - The company is simulated. Its problems are planted, and real warehouses have others.
-- The context is small (about 7.7K tokens), so it all fits in the prompt. A real company's context doesn't, and choosing what to send is the next milestone.
+- The context is small (about 7.7K tokens), so it all fits in the prompt, and the model screen's result depends on that. A real company's context doesn't fit, and choosing what to send is the next milestone.
 - With context, the analyst stopped asking on ambiguous questions: 9 of 9 right on raw data against 3 of 9. "What was revenue last month?" could mean MRR or net revenue, and it answered with net revenue. It always said which definition it used, so these grade as flagged, not confidently wrong.
 
 ## Reproduce
 
-See the README. `REPLAY=1` rebuilds the published runs and grades from `eval/cache/` with no Claude calls. A clean copy of the repo reproduces all 120 outcomes.
+See the README. `REPLAY=1` rebuilds the published runs and grades from `eval/cache/` with no Claude calls. A clean copy of the repo reproduces all 120 outcomes. The screen tags replay the same way with their `MODEL`, `EFFORT` and `CONDITIONS=modeled-everything`.

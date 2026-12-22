@@ -69,7 +69,9 @@ def read_log(path: Path) -> list[dict]:
     return [{k: c.get(k) for k in ("tool", "sql", "id", "rows", "ms", "error") if k in c} for c in calls]
 
 
-def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str) -> dict:
+def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str, model: dict | None = None) -> dict:
+    """One answer. `model` ({model, effort}) overrides the pinned answer model, for model screens."""
+    m = model or M
     persona = question["persona"]
     sp_path, packed = prompt.render(layer, strategy, persona)
     sp_text = sp_path.read_text()
@@ -77,7 +79,7 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str)
     tools = ["run_sql"]
     allowed = [f"mcp__eval__{t}" for t in tools]
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    key_parts = {"model": M["model"], "effort": M["effort"], "system": sp_text, "schema": SCHEMA_TEXT, "tools": tools,
+    key_parts = {"model": m["model"], "effort": m["effort"], "system": sp_text, "schema": SCHEMA_TEXT, "tools": tools,
                  "layer": layer, "repeat": repeat, "data": data_hash(), "max_sql": LIMITS["max_sql_calls"]}
 
     with tempfile.TemporaryDirectory(prefix="cw-run-") as tmp:
@@ -87,7 +89,7 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str)
             "type": "stdio", "command": sys.executable, "args": ["-m", "cw.analyst.mcp_server"],
             "env": {"PYTHONPATH": str(ROOT), "CW_LAYER": layer, "CW_LAYER_DB": str(layer_db(layer)),
                     "CW_TOOLS": ",".join(tools), "CW_TOOL_LOG": str(log), "CW_MAX_SQL": str(LIMITS["max_sql_calls"])}}}}))
-        args = ["--model", M["model"], "--effort", M["effort"], "--system-prompt-file", str(sp_path),
+        args = ["--model", m["model"], "--effort", m["effort"], "--system-prompt-file", str(sp_path),
                 "--tools", "", "--mcp-config", str(tmp / "mcp.json"), "--strict-mcp-config",
                 "--allowedTools", *allowed, "--json-schema", SCHEMA_TEXT,
                 "--setting-sources", "project", "--output-format", "json"]
@@ -124,9 +126,9 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str)
     # 2.1.341). That is allowed and recorded; the answer itself must come from the answer model.
     helpers: dict[str, dict] = {}
     for r in results:
-        for m, u in (r.get("modelUsage") or {}).items():
-            if not m.startswith(M["model"]):
-                h = helpers.setdefault(m, {"input": 0, "output": 0})
+        for name, u in (r.get("modelUsage") or {}).items():
+            if not name.startswith(m["model"]):
+                h = helpers.setdefault(name, {"input": 0, "output": 0})
                 h["input"] += (u.get("inputTokens") or 0) + (u.get("cacheReadInputTokens") or 0) + (u.get("cacheCreationInputTokens") or 0)
                 h["output"] += u.get("outputTokens") or 0
     refused = any(r.get("stop_reason") == "refusal" for r in results)
@@ -146,7 +148,7 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str)
         "started": started,
         "question_id": question["id"], "repeat": repeat, "persona": persona, "as_of": str(C.AS_OF),
         "condition": {"layer": layer, "strategy": strategy, "size": "small", "budget": None},
-        "config": {"answer_model": M["model"], "effort": M["effort"], "scorer": None, "harness": first.get("harness") or harness,
+        "config": {"answer_model": m["model"], "effort": m["effort"], "scorer": None, "harness": first.get("harness") or harness,
                    "auth": "subscription", "data_hash": data_hash(), "prompt_hash": text_sha(sp_text),
                    "max_sql_calls": LIMITS["max_sql_calls"]},
         "route": {"decision": strategy, "packed": packed, "tokens_packed": round(len(sp_text) / 4)},

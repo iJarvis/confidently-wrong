@@ -276,6 +276,15 @@ def grade_run(q: dict, run: dict, planted: dict) -> dict:
     return run | {"grade": {"outcome": out, "outcome_any_caveat": loose, **details, "caveat_check": check, "judge": meta}}
 
 
+def answer_model(graded: list[dict]) -> dict:
+    """The answer model and effort the runs used (a tag holds one config), else the pinned default."""
+    seen = {(r["config"]["answer_model"], r["config"]["effort"]) for r in graded}
+    if len(seen) == 1:
+        (model, effort), = seen
+        return {"model": model, "effort": effort}
+    return claude.CONFIG["answer"]
+
+
 def summarize(graded: list[dict], qs: list[dict]) -> dict:
     by_q = {q["id"]: q for q in qs}
     conds = sorted({f"{r['condition']['layer']}-{r['condition']['strategy']}" for r in graded}, reverse=True)
@@ -308,7 +317,7 @@ def summarize(graded: list[dict], qs: list[dict]) -> dict:
                              for c in conds} for q in qs}
     harness = sorted({r["config"]["harness"] for r in graded})
     return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "conditions": conds,
-            "harness": harness, "answer_model": claude.CONFIG["answer"], "judge_model": J,
+            "harness": harness, "answer_model": answer_model(graded), "judge_model": J,
             "summary": summary, "by_kind": by_kind, "by_question": by_question}
 
 

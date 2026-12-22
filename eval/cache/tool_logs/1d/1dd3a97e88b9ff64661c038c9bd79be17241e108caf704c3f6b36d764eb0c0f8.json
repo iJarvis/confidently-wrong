@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select count(*), count(*) filter (where is_complete) from marts.fct_trials where country='CA' and started_date between '2026-11-01' and '2026-11-30'", "rows": 1, "ms": 124, "error": null}]

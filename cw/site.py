@@ -182,6 +182,43 @@ def story(graded: list[dict], qs: list[dict], summary: dict, planted: dict) -> d
     return out
 
 
+KEEP = ("label", "model", "effort", "tag", "runs", "right", "confidently_wrong", "cost_per_question", "cost_per_right",
+        "median_s", "p95_s", "sql_per_question", "output_tokens", "monthly_usd", "verdict", "exact")
+
+
+def slips(tag: str, cond: str, qtext: dict[str, str]) -> list[dict]:
+    """A screen config's confidently wrong runs: the question and the first number it got wrong."""
+    path = ROOT / "eval" / "results" / tag / "graded.jsonl"
+    out = []
+    for r in (json.loads(line) for line in path.read_text().splitlines()):
+        if r["grade"]["outcome"] != "confidently_wrong" or ST.condition(r) != cond:
+            continue
+        miss = next((n for n in r["grade"].get("numeric", []) if n.get("ok") is False), None)
+        out.append({"q": qtext.get(r["question_id"], r["question_id"]), "repeat": r["repeat"],
+                    "got": miss and miss["got"], "gold": miss and miss["gold"]})
+    return out
+
+
+def screen(tag: str, qtext: dict[str, str]) -> dict | None:
+    """The model screen whose baseline is this tag, as written by cw.bench.screen, trimmed for the page."""
+    for path in sorted((ROOT / "eval" / "screens").glob("*.json")):
+        res = json.loads(path.read_text())
+        if res["plan"]["baseline"]["tag"] != tag:
+            continue
+        configs = []
+        for key, c in res["configs"].items():
+            row = {k: c.get(k) for k in KEEP} | {"key": key, "frontier": key in res["frontier"],
+                                                 "slips": slips(c["tag"], res["plan"]["condition"], qtext)}
+            if "vs_baseline" in c:
+                row["vs"] = {m["key"]: {k: m[k] for k in ("effect", "lo", "hi", "wins", "losses", "ties", "verdict")}
+                             for m in c["vs_baseline"]["measures"]}
+            configs.append(row)
+        return {"name": res["name"], "decision": res["plan"]["decision"], "volume": res["plan"]["volume_per_month"],
+                "repeats": res["plan"]["repeats"], "questions": res["configs"][next(iter(res["configs"]))]["runs"]
+                // res["plan"]["repeats"], "configs": configs}
+    return None
+
+
 def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
     out = ROOT / "eval" / "results" / tag
     graded = [json.loads(line) for line in (out / "graded.jsonl").read_text().splitlines()]
@@ -269,6 +306,7 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
             "conditions": [c for c in CONDITIONS if c["id"] in summary], "summary": summary, "kinds": kinds,
             "questions": questions, "company": COMPANY, "story": story(graded, qs, summary, planted),
             "stats": ST.compare(graded, CONDITIONS[0]["id"], CONDITIONS[1]["id"]) if len(summary) == 2 else None,
+            "screen": screen(tag, {q["id"]: q["text"] for q in qs}),
             "issues": [{"title": i["title"], "description": i["description"]} for k, i in planted.items()
                        if k.startswith("pi.") or any(k in q.get("planted_issues", []) for q in qs)],
             "counts": {"questions": len(questions), "repeats": max(r["repeat"] for r in graded)}}

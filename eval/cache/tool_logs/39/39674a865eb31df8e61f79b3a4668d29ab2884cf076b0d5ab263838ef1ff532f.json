@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT week_start, count(distinct user_id) wau FROM marts.fct_activity_weekly WHERE week_start IN ('2026-08-31','2026-10-26') GROUP BY 1 ORDER BY 1", "rows": 2, "ms": 141, "error": null}]

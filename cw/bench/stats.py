@@ -73,22 +73,32 @@ MEASURES = [
 ]
 
 
+def _cell(rs: list[dict]) -> Cell:
+    scored = [r for r in rs if r["grade"]["outcome"] != "error"]
+    return Cell(n=len(scored), good=sum(r["grade"]["outcome"] in GOOD for r in scored),
+                bad=sum(r["grade"]["outcome"] == "confidently_wrong" for r in scored), runs=len(rs),
+                cost=sum(r["cost_usd"]["api_equivalent"] or 0 for r in rs), sql=sum(r["sql_calls"] for r in rs),
+                times=tuple(r["latency_ms"]["total"] / 1000 for r in rs),
+                outcomes=tuple(r["grade"]["outcome"] for r in rs))
+
+
+def pair_cells(runs_a: list[dict], runs_b: list[dict]) -> dict[str, tuple[Cell, Cell]]:
+    """Question id to (a's cell, b's cell), for questions both sets of runs answered."""
+    by_a, by_b = defaultdict(list), defaultdict(list)
+    for r in runs_a:
+        by_a[r["question_id"]].append(r)
+    for r in runs_b:
+        by_b[r["question_id"]].append(r)
+    return {q: (_cell(by_a[q]), _cell(by_b[q])) for q in sorted(set(by_a) & set(by_b))}
+
+
+def condition(r: dict) -> str:
+    return f"{r['condition']['layer']}-{r['condition']['strategy']}"
+
+
 def cells(graded: list[dict], a: str, b: str) -> dict[str, tuple[Cell, Cell]]:
     """Question id to (setup a's cell, setup b's cell), for questions both setups answered."""
-    by = defaultdict(list)
-    for r in graded:
-        by[(r["question_id"], f"{r['condition']['layer']}-{r['condition']['strategy']}")].append(r)
-
-    def cell(rs: list[dict]) -> Cell:
-        scored = [r for r in rs if r["grade"]["outcome"] != "error"]
-        return Cell(n=len(scored), good=sum(r["grade"]["outcome"] in GOOD for r in scored),
-                    bad=sum(r["grade"]["outcome"] == "confidently_wrong" for r in scored), runs=len(rs),
-                    cost=sum(r["cost_usd"]["api_equivalent"] or 0 for r in rs), sql=sum(r["sql_calls"] for r in rs),
-                    times=tuple(r["latency_ms"]["total"] / 1000 for r in rs),
-                    outcomes=tuple(r["grade"]["outcome"] for r in rs))
-
-    qids = sorted({q for q, _ in by})
-    return {q: (cell(by[(q, a)]), cell(by[(q, b)])) for q in qids if by[(q, a)] and by[(q, b)]}
+    return pair_cells([r for r in graded if condition(r) == a], [r for r in graded if condition(r) == b])
 
 
 def effect(m: Measure, va: float, vb: float) -> float:
@@ -150,7 +160,18 @@ def better_on(m: Measure, a: Cell, b: Cell) -> int:
 
 
 def compare(graded: list[dict], a: str, b: str, n_boot: int = N_BOOT, seed: int = SEED) -> dict:
-    pairs_by_q = cells(graded, a, b)
+    """Two setups within one set of graded runs, by their condition ids."""
+    return compare_pairs(cells(graded, a, b), a, b, n_boot, seed)
+
+
+def compare_runs(runs_a: list[dict], runs_b: list[dict], a: str, b: str, n_boot: int = N_BOOT,
+                 seed: int = SEED) -> dict:
+    """Two sets of runs on the same questions, such as a baseline and another model."""
+    return compare_pairs(pair_cells(runs_a, runs_b), a, b, n_boot, seed)
+
+
+def compare_pairs(pairs_by_q: dict[str, tuple[Cell, Cell]], a: str, b: str, n_boot: int = N_BOOT,
+                  seed: int = SEED) -> dict:
     qids = list(pairs_by_q)
     pairs = [pairs_by_q[q] for q in qids]
     n_q = len(qids)
@@ -218,6 +239,10 @@ def main() -> None:
     x = ap.parse_args()
     out = ROOT / "eval" / "results" / x.tag
     graded = [json.loads(line) for line in (out / "graded.jsonl").read_text().splitlines()]
+    if not cells(graded, x.a, x.b):
+        print(f"{x.tag} doesn't have both {x.a} and {x.b} on any question; nothing to compare "
+              f"(a model screen tag is compared by cw.bench.screen)")
+        return
     res = compare(graded, x.a, x.b) | {"tag": x.tag}
     (out / "stats.json").write_text(json.dumps(res, indent=1))
     print(f"{res['questions']} questions x {res['repeats']} repeats; repeats agree on "

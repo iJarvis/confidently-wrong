@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT date, rail, count(DISTINCT subscription_id) n, count(*) FILTER (WHERE NOT is_paying_subscriber) np FROM marts.fct_subscriptions_daily WHERE date IN ((SELECT max(date) FROM marts.fct_subscriptions_daily), DATE '2026-11-29') GROUP BY ROLLUP(date, rail) ORDER BY 1,2", "rows": 9, "ms": 155, "error": null}]

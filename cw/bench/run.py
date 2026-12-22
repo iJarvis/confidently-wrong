@@ -29,6 +29,8 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=3)
     ap.add_argument("--questions", default="", help="comma-separated ids; default all")
     ap.add_argument("--limit", type=int, default=0, help="only the first N questions")
+    ap.add_argument("--model", default=None, help="answer model; default from config/models.yml")
+    ap.add_argument("--effort", default=None, help="answer effort; default from config/models.yml")
     a = ap.parse_args()
 
     qs = Q.load(a.split)
@@ -46,6 +48,12 @@ def main() -> int:
             r = json.loads(line)
             done[r["run_id"]] = r
 
+    cfg = {"model": a.model or claude.CONFIG["answer"]["model"], "effort": a.effort or claude.CONFIG["answer"]["effort"]}
+    mixed = {(r["config"]["answer_model"], r["config"]["effort"]) for r in done.values()} - {(cfg["model"], cfg["effort"])}
+    if mixed:
+        print(f"refusing to mix answer configs in one tag: have {mixed}, running {cfg}", file=sys.stderr)
+        return 2
+
     harness = claude.version()
     if not claude.replay():
         seen = {r["config"]["harness"] for r in done.values()} - {harness}
@@ -60,7 +68,8 @@ def main() -> int:
             for r in range(1, a.repeats + 1):
                 if f"{q['id']}-{layer}-{strategy}-r{r}" not in done:
                     todo.append((q, layer, strategy, r))
-    print(f"{len(done)} runs already in {runs_path.relative_to(ROOT)}, {len(todo)} to go ({harness})")
+    print(f"{len(done)} runs already in {runs_path.relative_to(ROOT)}, {len(todo)} to go "
+          f"({cfg['model']} at {cfg['effort']}, {harness})")
 
     lock = threading.Lock()
     stop = threading.Event()
@@ -69,7 +78,7 @@ def main() -> int:
         if stop.is_set():
             return None
         q, layer, strategy, r = job
-        trace = answer.run(q, layer, strategy, r, harness=harness)
+        trace = answer.run(q, layer, strategy, r, harness=harness, model=cfg)
         with lock, runs_path.open("a") as f:
             f.write(json.dumps(trace) + "\n")
         return trace

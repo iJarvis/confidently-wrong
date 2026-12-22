@@ -1,0 +1,22 @@
+# Model and effort screen. Written on 22 Dec 2026, before any screen run.
+# Every config answers the same 20 dev questions, 3 repeats each, with context (modeled data, everything
+# in the prompt), on Claude Code 2.1.341. Only the answer model or its effort changes. The judge stays
+# Claude Opus 5.5 at medium effort for every config, so grading doesn't change with the answer model.
+baseline: {tag: m1b-dev, model: claude-opus-5-5, effort: medium}
+condition: modeled-everything
+repeats: 3
+configs:
+  - {tag: m2-opus-low, label: "Opus 5.5, low effort", model: claude-opus-5-5, effort: low}
+  - {tag: m2-opus-high, label: "Opus 5.5, high effort", model: claude-opus-5-5, effort: high}
+  - {tag: m2-sonnet-medium, label: "Sonnet 5.5, medium effort", model: claude-sonnet-5-5, effort: medium}
+  - {tag: m2-haiku-medium, label: "Haiku 5.5, medium effort", model: claude-haiku-5-5, effort: medium}
+decision:
+  # A config is good enough to swap in if both hold, each judged on the paired 95% interval
+  # (bootstrap clustered by question, as in How sure) for config minus baseline:
+  primary: right                # right answer, or asked or declined when it should
+  margin_points: 10             # the interval's lower end stays above -10 points
+  guard: confidently_wrong
+  guard_margin_points: 5        # the interval's upper end stays below +5 points
+  # Worse: the primary interval lies wholly below -10 points, or the guard's wholly above +5.
+  # Anything else is inconclusive, and is reported as that.
+volume_per_month: 10000         # questions a month, for the dollar projection (API-equivalent, est.)

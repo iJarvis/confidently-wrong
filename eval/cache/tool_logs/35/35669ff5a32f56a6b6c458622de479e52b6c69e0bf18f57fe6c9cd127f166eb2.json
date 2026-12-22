@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select plan, rail, sum(mrr_usd) mrr, count(distinct subscription_id) n from marts.fct_subscriptions_daily where date='2026-11-30' and is_paying_subscriber group by rollup(plan, rail) order by 1,2", "rows": 9, "ms": 144, "error": null}]

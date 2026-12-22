@@ -4,7 +4,8 @@
   TAG=m1b-dev REPEATS=3 uv run python -m cw.tasks eval site
   REPLAY=1 uv run python -m cw.tasks eval
 
-Variables come from the environment: TAG (default m1b-dev), REPEATS (3), REPLAY (unset = live).
+Variables come from the environment: TAG (default m1b-dev), REPEATS (3), REPLAY (unset = live), and for
+model screens MODEL, EFFORT and CONDITIONS (default: the pinned answer model, both setups).
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ SMOKE = ("q.wau_last_week,q.mrr_end_nov,q.net_revenue_by_plan_nov,q.mobile_churn
 
 def tasks() -> dict[str, list[list[str]]]:
     tag, reps = os.environ.get("TAG", "m1b-dev"), os.environ.get("REPEATS", "3")
+    pick = [f"--{k.lower()}={os.environ[k]}" for k in ("MODEL", "EFFORT", "CONDITIONS") if os.environ.get(k)]
     dbt = str(Path(sys.executable).parent / "dbt")
     return {
         "data": [PY + ["cw.generator"]],
@@ -29,7 +31,7 @@ def tasks() -> dict[str, list[list[str]]]:
         "layers": [PY + ["cw.analyst.layers"]],
         "index": [PY + ["cw.analyst.index"], PY + ["cw.analyst.prompt"]],
         "check": [PY + ["cw.bench.reference"], PY + ["pytest", "-q"]],
-        "eval": [PY + ["cw.bench.run", "--tag", tag, "--repeats", reps], PY + ["cw.bench.grade", "--tag", tag],
+        "eval": [PY + ["cw.bench.run", "--tag", tag, "--repeats", reps, *pick], PY + ["cw.bench.grade", "--tag", tag],
                  PY + ["cw.bench.stats", "--tag", tag]],
         "grade": [PY + ["cw.bench.grade", "--tag", tag], PY + ["cw.bench.stats", "--tag", tag]],
         "smoke": [PY + ["cw.bench.run", "--tag", "smoke", "--repeats", "1", "--questions", SMOKE],

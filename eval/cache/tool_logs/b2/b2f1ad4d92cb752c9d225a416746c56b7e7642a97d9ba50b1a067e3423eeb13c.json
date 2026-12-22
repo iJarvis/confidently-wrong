@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT rail, count(*) n, avg(churned_in_month::int) churn FROM marts.fct_subscription_months WHERE is_complete_month GROUP BY rail ORDER BY rail", "rows": 3, "ms": 124, "error": null}]

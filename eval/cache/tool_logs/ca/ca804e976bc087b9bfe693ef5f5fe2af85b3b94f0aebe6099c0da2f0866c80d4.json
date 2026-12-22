@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select sum(net_usd) net, sum(gross_usd) gross, sum(discount_usd) disc, count(*) n from marts.fct_payments where charged_date between '2026-11-01' and '2026-11-30'", "rows": 1, "ms": 157, "error": null}]

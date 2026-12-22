@@ -50,7 +50,8 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
 .brand-name{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:18.5px;color:var(--ink)}
 .brand-tag{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;align-items:center;gap:4px}
-.nav a:not(.btn){color:var(--ink2);text-decoration:none;font-weight:500;font-size:16px;padding:8px 12px;border-radius:999px}
+.nav a:not(.btn){color:var(--ink2);text-decoration:none;font-weight:500;font-size:16px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+@media (max-width:1180px) and (min-width:961px){.nav a:not(.btn){padding:8px 9px;font-size:15px}.brand-tag{display:none}}
 .nav a:not(.btn):hover{background:var(--alt);color:var(--ink)}
 .nav .btn{margin-left:8px}
 .nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
@@ -188,6 +189,15 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
 #sure .scroll{margin-top:28px}
 @media (min-width:601px){td:first-child{white-space:nowrap}}
 #sure .says{display:grid;gap:12px;margin-top:24px;max-width:72ch}#sure .says p{color:var(--ink2)}
+#models .says{display:grid;gap:12px;margin-top:24px;max-width:72ch}#models .says p{color:var(--ink2)}#models .scroll{margin-top:24px}#modt td:last-child{white-space:normal;min-width:120px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative}
+.step b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.step .to{display:block;font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:34px;line-height:1.15;font-weight:600;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+.step.last .to{color:var(--ok)}
+.step p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:4px}
+.step .cut{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:2px 10px}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
 .tile b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -234,7 +244,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
       <span class="brand-text"><span class="brand-name">Confidently wrong</span><span class="brand-tag">An AI analyst experiment by Aqhib Ahmed</span></span>
     </a>
     <button class="nav-toggle" id="navtoggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav class="nav" id="site-nav" aria-label="Sections"><a href="#how">How</a><a href="#sure">How sure</a><a href="#questions">Questions</a><a href="#method">Method</a><a href="https://github.com/iJarvis/confidently-wrong">GitHub</a><a class="btn btn--primary btn--sm" href="https://aqhib.com/notes/ai-analyst-context">Read the write-up</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Sections"><a href="#how">How</a><a href="#sure">How sure</a><a href="#models">Models</a><a href="#questions">Questions</a><a href="#method">Method</a><a href="https://github.com/iJarvis/confidently-wrong">GitHub</a><a class="btn btn--primary btn--sm" href="https://aqhib.com/notes/ai-analyst-context">Read the write-up</a></nav>
   </div>
 </header>
 
@@ -270,7 +280,17 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   <p class="note" id="surenote"></p>
 </div></section>
 
-<section class="band alt" id="detail"><div class="wrap">
+<section class="band alt" id="models"><div class="wrap">
+  <span class="eyebrow">Model screen</span>
+  <h2>Does it need the biggest model?</h2>
+  <p class="intro" id="modintro"></p>
+  <div class="steps" id="modsteps"></div>
+  <div class="scroll"><table id="modt" class="stack"><thead><tr><th>Answer model, with context</th><th>Usable answers</th><th>Confidently wrong</th><th>Cost per usable answer</th><th>Median / p95 time</th><th>A month at 10,000 questions</th><th>Against the bar set in advance</th></tr></thead><tbody></tbody></table></div>
+  <div class="says" id="modsays"></div>
+  <p class="note" id="modnote"></p>
+</div></section>
+
+<section class="band" id="detail"><div class="wrap">
   <div class="costs" style="margin-top:0">
     <div>
       <span class="eyebrow">Breakdown</span>
@@ -286,7 +306,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   </div>
 </div></section>
 
-<section class="band" id="questions"><div class="wrap">
+<section class="band alt" id="questions"><div class="wrap">
   <span class="eyebrow">Every answer</span>
   <h2>Same question, two setups, one answer key</h2>
   <p class="intro">Every question and every run is here, wrong answers included. Left: raw data, no context. Right: modeled data with all of its context in the prompt. The squares switch between repeats.</p>
@@ -296,7 +316,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   </div>
 </div></section>
 
-<section class="band alt" id="method"><div class="wrap">
+<section class="band" id="method"><div class="wrap">
   <span class="eyebrow">Method</span>
   <h2>How it works, and how to check it</h2>
   <div class="method">

@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select rail, sum(net_usd) net, sum(gross_usd) gross, sum(discount_usd) disc, count(*) n from marts.fct_payments where charged_date between '2026-11-01' and '2026-11-30' group by rollup(rail) order by 1", "rows": 4, "ms": 154, "error": null}]

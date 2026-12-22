@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select count(*) n, count(distinct trial_id) d from marts.fct_trials where country='CA' and started_date between '2026-11-01' and '2026-11-30'", "rows": 1, "ms": 183, "error": null}]
