@@ -1,0 +1,28 @@
+# Haiku 5.5 on raw data with no context. Written on 23 Dec 2026 before any run of it, and committed on its own.
+# Why: the model screen (m2-models) found Haiku 5.5 matched Opus 5.5 with the context in the prompt, and the
+# write-up said the context mattered more than the model. No small model ran without context, so that was untested.
+run: {tag: m2-haiku-raw, model: claude-haiku-5-5, effort: medium, condition: raw-none, repeats: 3}
+# Everything else as in m1b-dev and m2-models: the 20 dev questions, the same prompt files, tools and answer
+# schema, Claude Code 2.1.341, and the judge Opus 5.5 at medium effort.
+comparisons:
+  - id: model_without_context
+    label: "Haiku vs Opus, both on raw data with no context"
+    a: {tag: m1b-dev, condition: raw-none}               # Opus 5.5, medium effort
+    b: {tag: m2-haiku-raw, condition: raw-none}
+  - id: context_for_haiku
+    label: "Haiku on raw data vs Haiku with context"
+    a: {tag: m2-haiku-raw, condition: raw-none}
+    b: {tag: m2-haiku-medium, condition: modeled-everything}
+statistics: >
+  The same as stats.py: paired bootstrap clustered by question (10,000 resamples, seed 20261221), the
+  permutation p-value, and the exact bound next to any tie. Measures: usable answers (right, or asked or
+  declined when it should), confidently wrong, cost per usable answer, SQL queries and median time.
+  A difference is clear only when its 95% interval leaves out zero.
+reading:
+  - If Haiku's usable answers on raw data are clearly below Opus's on raw data, the small model needs the
+    context more than the big one does, and the context closes the gap. The claim stands.
+  - If the difference isn't clear, the model made no detectable difference on these questions with or
+    without context. The write-up then drops "the context mattered more than the model" and says that instead.
+  - If Haiku is clearly better on raw data, that is reported as found.
+  - Either way, context_for_haiku reports how much the context did for the small model, next to the +22 points
+    (95% interval -5 to +47) it did for Opus in m1b-dev.
