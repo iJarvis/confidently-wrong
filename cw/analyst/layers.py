@@ -19,12 +19,12 @@ def layer_db(layer: str) -> Path:
     return ROOT / "build" / f"layer_{layer}.duckdb"
 
 
-def build() -> None:
+def build(warehouse: Path = WAREHOUSE, path_for=layer_db) -> None:
     for layer, schemas in LAYER_SCHEMAS.items():
-        out = layer_db(layer)
+        out = path_for(layer)
         out.unlink(missing_ok=True)
         con = duckdb.connect(str(out))
-        con.execute(f"attach '{WAREHOUSE}' as wh (read_only)")
+        con.execute(f"attach '{warehouse}' as wh (read_only)")
         n = 0
         for schema in schemas:
             con.execute(f"create schema {schema}")
