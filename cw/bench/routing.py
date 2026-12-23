@@ -20,11 +20,12 @@ from cw.bench import questions as Q
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "eval" / "routing" / "results.json"
 LAYER, WORLD, SIZES = "modeled", "v2", ("medium", "large")
-DEFAULT = {"budget_tokens": 16000, "search_candidates": 40, "collapse_duplicates": False}
+DEFAULT = {"search_mode": "lexical", "budget_tokens": 16000, "search_candidates": 40, "collapse_duplicates": False}
 GRID = {
-    "search": [{"budget_tokens": b, "search_candidates": c, "collapse_duplicates": d}
-               for b, c, d in itertools.product((8000, 16000, 32000), (40, 100), (False, True))],
-    "picks": [{"budget_tokens": b, "search_candidates": 40, "collapse_duplicates": d}
+    "search": [{"search_mode": m, "budget_tokens": b, "search_candidates": c, "collapse_duplicates": d}
+               for m, b, c, d in itertools.product(("lexical", "embedding", "hybrid"), (8000, 16000, 32000),
+                                                   (40, 100), (False, True))],
+    "picks": [{"search_mode": "lexical", "budget_tokens": b, "search_candidates": 40, "collapse_duplicates": d}
               for b, d in itertools.product((8000, 16000, 32000), (False, True))],
 }
 
@@ -63,7 +64,8 @@ def choose(rows: list[dict]) -> dict:
     """The plan's rule: the default stays unless another setting scores 3+ points higher without losing 3 at a size."""
     default = next(r for r in rows if r["settings"] == DEFAULT)
     passing = [r for r in rows if r is not default and r["score"] >= default["score"] + 0.03
-               and all(r[s]["recall"] >= default[s]["recall"] - 0.03 for s in SIZES)]
+               and all(r[s]["recall"] >= default[s]["recall"] - 0.03 for s in SIZES)
+               and r["settings"]["budget_tokens"] >= default["settings"]["budget_tokens"]]  # rule 6, amended 23 Dec
     if not passing:
         return {"chosen": default["settings"], "why": "no setting beat the default by 3 points"}
     best = max(r["score"] for r in passing)
@@ -100,7 +102,7 @@ def main() -> None:
         for r in rows:
             st = r["settings"]
             mark = "  <- default" if st == DEFAULT else ""
-            print(f"  {st['budget_tokens'] // 1000:>2}K {st['search_candidates']:>3} cand "
+            print(f"  {st['search_mode']:9} {st['budget_tokens'] // 1000:>2}K {st['search_candidates']:>3} cand "
                   f"{'collapsed' if st['collapse_duplicates'] else 'kept     '}  "
                   f"{r['medium']['recall']:.1%} ({r['medium']['shown']:.0%}) / {r['large']['recall']:.1%} "
                   f"({r['large']['shown']:.0%})  tokens {r['medium']['tokens']:>6,} / {r['large']['tokens']:>6,}  "

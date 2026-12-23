@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from cw.analyst import claude, pack, prompt, search
+from cw.analyst import claude, embed, pack, prompt, search
 from cw.generator import config as C
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +31,7 @@ TOOLS = {"none": ["run_sql"], "everything": ["run_sql"], "search": ["run_sql", "
 PICKS_SCHEMA = json.dumps({"type": "object", "additionalProperties": False, "required": ["ids"],
                            "properties": {"ids": {"type": "array", "items": {"type": "string"}}}})
 CODE = ["config/context.yml", "prompts/picker_system.md", "cw/analyst/route.py", "cw/analyst/pack.py",
-        "cw/analyst/search.py", "cw/analyst/mcp_server.py", "cw/analyst/tools.py"]
+        "cw/analyst/search.py", "cw/analyst/embed.py", "cw/analyst/mcp_server.py", "cw/analyst/tools.py"]
 
 
 def code_hash() -> str:
@@ -82,8 +82,9 @@ def choose(question: str, *, layer: str, size: str, world: str, persona: str, st
     out: dict = {"candidates": [], "cost_usd": 0.0, "latency_ms": 0, "error": None}
     if strategy == "search":
         # Collapsing frees slots, so search further and keep the first search_candidates distinct items.
-        k = cfg["search_candidates"]
-        hits = search.load(layer, size).search(question, k * 5 if collapse else k, allowed=set(by_id))
+        k, mode = cfg["search_candidates"], cfg.get("search_mode", "lexical")
+        vectors = embed.load(layer, size) if mode != "lexical" else None
+        hits = search.find(question, k * 5 if collapse else k, set(by_id), mode, search.load(layer, size), vectors)
         if collapse:
             keep = set(pack.collapse([i for i, _ in hits], by_id))
             out["collapsed"] = [i for i, _ in hits if i not in keep]

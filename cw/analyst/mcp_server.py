@@ -11,6 +11,8 @@ dependencies. Claude Code starts it from the run's mcp.json. Configured by envir
   CW_SEARCH_RESULTS  results per search_context call unless the analyst asks for more (default 10, max 20)
   CW_MAX_CONTEXT  search_context plus fetch_context call cap per run (default 30)
   CW_COLLAPSE     1 to keep only the best-ranked of near-duplicate items in search results
+  CW_SEARCH_MODE  lexical (default), embedding or hybrid (cw/analyst/search.py)
+  CW_EMBED        path to that index's vectors (cw/analyst/embed.py), unless the mode is lexical
   CW_TOOLS        comma-separated tool names to expose (default: run_sql)
   CW_TOOL_LOG     JSONL file every call is appended to; also how the 30-call SQL cap is counted
   CW_MAX_SQL      SQL call cap per run (default 30)
@@ -24,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-from cw.analyst import pack, search, tools
+from cw.analyst import embed, pack, search, tools
 
 PROTOCOL = "2025-06-18"
 
@@ -83,6 +85,8 @@ class Server:
         self.search_results = int(os.environ.get("CW_SEARCH_RESULTS", "10"))
         self.max_context = int(os.environ.get("CW_MAX_CONTEXT", "30"))
         self.collapse = os.environ.get("CW_COLLAPSE") == "1"
+        self.mode = os.environ.get("CW_SEARCH_MODE", "lexical")
+        self.vectors = embed.load("", "", Path(os.environ["CW_EMBED"])) if os.environ.get("CW_EMBED") else None
 
     def calls(self, *names: str) -> int:
         if not self.log or not self.log.exists():
@@ -97,7 +101,8 @@ class Server:
         if not query.strip():
             raise tools.ToolError("Give some words to search for.")
         k = min(max(limit, 1), 20)
-        hits = self.searcher.search(query, k * 5 if self.collapse else k, allowed=set(self.permitted))
+        hits = search.find(query, k * 5 if self.collapse else k, set(self.permitted), self.mode, self.searcher,
+                           self.vectors)
         if self.collapse:
             keep = set(pack.collapse([i for i, _ in hits], self.permitted))
             hits = [h for h in hits if h[0] in keep][:k]

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import jsonschema
 
-from cw.analyst import claude, prompt, route, search
+from cw.analyst import claude, embed, prompt, route, search
 from cw.analyst.index import SIZE, index_path
 from cw.analyst.index import sha as text_sha
 from cw.analyst.layers import layer_db, world_db
@@ -117,10 +117,14 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str,
         env |= {"CW_LAYER_DB": str(world_db(layer, world)), "CW_INDEX": str(index_path(layer, size)),
                 "CW_ROLES": ",".join(prompt.personas()[persona]["roles"]),
                 "CW_SEARCH_RESULTS": str(route.CFG["search_results"]), "CW_MAX_CONTEXT": str(route.CFG["max_context_calls"]),
-                "CW_COLLAPSE": "1" if route.CFG.get("collapse_duplicates") else "0"}
+                "CW_COLLAPSE": "1" if route.CFG.get("collapse_duplicates") else "0",
+                "CW_SEARCH_MODE": route.CFG.get("search_mode", "lexical")}
         if "search_context" in tools:
             search.load(layer, size)  # builds the search file if the index changed
             env["CW_SEARCH"] = str(search.path_for(layer, size))
+            if env["CW_SEARCH_MODE"] != "lexical":
+                embed.load(layer, size)
+                env["CW_EMBED"] = str(embed.path_for(layer, size))
 
     with tempfile.TemporaryDirectory(prefix="cw-run-") as tmp:
         tmp = Path(tmp)

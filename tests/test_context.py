@@ -95,3 +95,10 @@ def test_collapse_keeps_same_title_items_that_say_different_things():
         "d": {"id": "d", "label": "Holiday schedule (2 Jan)", "summary": base},
     }
     assert pack.collapse(["b", "a", "c", "d"], items) == ["b", "c", "d"]
+
+
+def test_rank_fusion_rewards_items_both_rankings_agree_on():
+    from cw.analyst import search
+    fused = search.fuse([["a", "b", "c"], ["c", "a", "d"]], k=4)
+    assert [i for i, _ in fused] == ["a", "c", "b", "d"]
+    assert search.fuse([["x", "y"], ["y", "x"]], k=2) == search.fuse([["y", "x"], ["x", "y"]], k=2)  # ties by id

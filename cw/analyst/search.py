@@ -6,6 +6,10 @@ offline, inside the MCP server, and ranks the same on every machine. Ties break 
 An item's text is its id, its label (counted LABEL_WEIGHT times, since it says what the item is about) and its
 summary. Compound names such as fct_payments or analytics_sdk also index their parts.
 
+Three modes (step 6, eval/routing/plan.md): lexical is BM25 alone, embedding is cw/analyst/embed.py alone, and
+hybrid merges the two rankings by reciprocal rank fusion (each item scores 1 / (RRF_K + rank) in each list it
+appears in, over each list's top DEPTH).
+
     uv run python -m cw.analyst.search            # build the index for every layer and size
     uv run python -m cw.analyst.search medium "why did weekly actives fall"
 """
@@ -29,6 +33,8 @@ OUT = ROOT / "build" / "search"
 SIZES = ("small", "medium", "large")
 K1, B = 1.2, 0.75
 LABEL_WEIGHT = 3
+MODES = ("lexical", "embedding", "hybrid")
+RRF_K, DEPTH = 60, 1000
 _lock = threading.Lock()  # runs start in parallel threads: build a stale index once
 _memo: dict[str, Index] = {}
 _hashes: dict[tuple, str] = {}
@@ -99,6 +105,26 @@ class Index:
         ranked = sorted(((round(s, 6), self.ids[n]) for n, s in scores.items()
                          if allowed is None or self.ids[n] in allowed), key=lambda x: (-x[0], x[1]))
         return [(i, s) for s, i in ranked[:k]]
+
+
+def fuse(rankings: list[list[str]], k: int) -> list[tuple[str, float]]:
+    score: dict[str, float] = {}
+    for ranking in rankings:
+        for n, i in enumerate(ranking, 1):
+            score[i] = score.get(i, 0.0) + 1 / (RRF_K + n)
+    ranked = sorted(((round(s, 8), i) for i, s in score.items()), key=lambda x: (-x[0], x[1]))
+    return [(i, s) for s, i in ranked[:k]]
+
+
+def find(query: str, k: int, allowed: set[str] | None, mode: str, lexical: Index, vectors=None) -> list[tuple[str, float]]:
+    """The top k items for a query in one of MODES. vectors is an embed.Vectors, needed unless mode is lexical."""
+    assert mode in MODES, mode
+    if mode == "lexical":
+        return lexical.search(query, k, allowed)
+    if mode == "embedding":
+        return vectors.search(query, k, allowed)
+    return fuse([[i for i, _ in lexical.search(query, DEPTH, allowed)],
+                 [i for i, _ in vectors.search(query, DEPTH, allowed)]], k)
 
 
 def path_for(layer: str, size: str) -> Path:
