@@ -1,0 +1,27 @@
+# Prompt trial on the dev questions: does the ask rule (prompt v2) make the analyst ask on ambiguous questions,
+# without asking where it shouldn't? Written on 23 Dec 2026 before any v2 run, and committed on its own.
+# This is tuning on dev, allowed by the plan for the next test (docs/13, decision 4). Its result decides whether the
+# next test's frozen prompt is v1 or v2. The test questions are new, so this can't tune to them.
+#
+# v2 is v1 plus one rule (prompts/answer_system_v2.md): a governing definition settles what a named metric means,
+# not which metric a loose word refers to; when the words fit two or more metrics that give materially different
+# numbers and nothing says which is meant, ask.
+runs:
+  - {tag: dev-ask-haiku, model: claude-haiku-5-5, effort: medium, prompt: v2, condition: modeled-everything, repeats: 3}
+  - {tag: dev-ask-opus, model: claude-opus-5-5, effort: medium, prompt: v2, condition: modeled-everything, repeats: 1}
+comparisons:
+  - id: haiku_v1_v2
+    label: "Haiku with context: prompt v1 vs v2"
+    a: {tag: m2-haiku-medium, condition: modeled-everything}
+    b: {tag: dev-ask-haiku, condition: modeled-everything}
+  - id: opus_v1_v2
+    label: "Opus with context: prompt v1 vs v2"
+    a: {tag: m1b-dev, condition: modeled-everything}
+    b: {tag: dev-ask-opus, condition: modeled-everything}
+statistics: The same paired comparison as m2-haiku-raw, reported for completeness. With 3 ambiguous questions it can't be clear, so the rule below decides.
+adopt_v2_if:
+  - On the 3 ambiguous dev questions (revenue last month, how many users, conversion rate last month), Haiku's
+    usable runs go up from v1.
+  - No other dev question loses usable answers in a majority of its runs, for Haiku or for Opus.
+  - Unneeded asks (asking when an answer was expected) don't rise by more than 2 runs in all for Haiku.
+otherwise: keep v1 for the next test, and report the trial as it came out.
