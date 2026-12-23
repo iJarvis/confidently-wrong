@@ -51,12 +51,12 @@ def picker_prompt(layer: str, size: str, world: str, persona: str, items: list[d
     return path
 
 
-def pick(question: str, layer: str, size: str, world: str, persona: str, items: list[dict]) -> dict:
+def pick(question: str, layer: str, size: str, world: str, persona: str, items: list[dict], cfg: dict = CFG) -> dict:
     """Haiku's picks, through the same cached `claude -p` wrapper as every other call."""
-    m = CFG["picker"]
+    m = cfg["picker"]
     path = picker_prompt(layer, size, world, persona, items)
     key = {"model": m["model"], "effort": m["effort"], "system": hashlib.sha256(path.read_bytes()).hexdigest(),
-           "schema": PICKS_SCHEMA, "max": CFG["picks_max"]}
+           "schema": PICKS_SCHEMA, "max": cfg["picks_max"]}
     args = ["--model", m["model"], "--effort", m["effort"], "--system-prompt-file", str(path), "--tools", "",
             "--json-schema", PICKS_SCHEMA, "--setting-sources", "project", "--output-format", "json"]
     with tempfile.TemporaryDirectory(prefix="cw-pick-") as tmp:
@@ -66,12 +66,46 @@ def pick(question: str, layer: str, size: str, world: str, persona: str, items: 
     out = claude.structured(result) or {}
     raw = [str(i) for i in out.get("ids", [])] if isinstance(out.get("ids"), list) else []
     known = {i["id"] for i in items}
-    ids = [i for i in dict.fromkeys(raw) if i in known][: CFG["picks_max"]]
+    ids = [i for i in dict.fromkeys(raw) if i in known][: cfg["picks_max"]]
     error = "timeout" if res["timed_out"] else (None if out else "no structured picks")
     return {"ids": ids, "returned": len(raw), "unknown": [i for i in raw if i not in known], "error": error,
             "model": m["model"], "effort": m["effort"], "usage": claude.usage_of(result),
             "cost_usd": round(result.get("total_cost_usd") or 0, 4), "latency_ms": res["latency_ms"],
             "cached": bool(res.get("cached"))}
+
+
+def choose(question: str, *, layer: str, size: str, world: str, persona: str, strategy: str, items: list[dict],
+           cfg: dict = CFG) -> dict:
+    """The ranked ids a strategy chooses, before packing."""
+    by_id = {i["id"]: i for i in items}
+    collapse = bool(cfg.get("collapse_duplicates"))
+    out: dict = {"candidates": [], "cost_usd": 0.0, "latency_ms": 0, "error": None}
+    if strategy == "search":
+        # Collapsing frees slots, so search further and keep the first search_candidates distinct items.
+        k = cfg["search_candidates"]
+        hits = search.load(layer, size).search(question, k * 5 if collapse else k, allowed=set(by_id))
+        if collapse:
+            keep = set(pack.collapse([i for i, _ in hits], by_id))
+            out["collapsed"] = [i for i, _ in hits if i not in keep]
+            hits = [h for h in hits if h[0] in keep][:k]
+        out["candidates"] = [i for i, _ in hits]
+        out["scores"] = {i: s for i, s in hits}
+        return out
+    elif strategy == "picks":
+        p = pick(question, layer, size, world, persona, items, cfg)
+        out["candidates"] = p.pop("ids")
+        out["picks"] = p
+        out |= {"cost_usd": p["cost_usd"], "latency_ms": p["latency_ms"], "error": p["error"]}
+    if collapse:
+        kept = pack.collapse(out["candidates"], by_id)
+        out["collapsed"] = [i for i in out["candidates"] if i not in kept]
+        out["candidates"] = kept
+    return out
+
+
+def fit(candidates: list[str], by_id: dict[str, dict], cfg: dict = CFG) -> dict:
+    return pack.pack(candidates, by_id, budget=cfg["budget_tokens"], menu_budget=cfg["menu_tokens"],
+                     chars_per_token=cfg["chars_per_token"])
 
 
 def route(question: str, *, layer: str, size: str, world: str, persona: str, strategy: str) -> dict:
@@ -81,18 +115,9 @@ def route(question: str, *, layer: str, size: str, world: str, persona: str, str
     by_id = {i["id"]: i for i in items}
     out: dict = {"decision": strategy, "permitted": len(items), "candidates": [], "packed": [], "menu": [],
                  "dropped": [], "tokens_packed": 0, "tokens_menu": 0, "cost_usd": 0.0, "latency_ms": 0, "error": None}
-    if strategy == "search":
-        hits = search.load(layer, size).search(question, CFG["search_candidates"], allowed=set(by_id))
-        out["candidates"] = [i for i, _ in hits]
-        out["scores"] = {i: s for i, s in hits}
-    elif strategy == "picks":
-        p = pick(question, layer, size, world, persona, items)
-        out["candidates"] = p.pop("ids")
-        out["picks"] = p
-        out |= {"cost_usd": p["cost_usd"], "latency_ms": p["latency_ms"], "error": p["error"]}
     if strategy != "lookup":
-        out |= pack.pack(out["candidates"], by_id, budget=CFG["budget_tokens"], menu_budget=CFG["menu_tokens"],
-                         chars_per_token=CFG["chars_per_token"])
+        out |= choose(question, layer=layer, size=size, world=world, persona=persona, strategy=strategy, items=items)
+        out |= fit(out["candidates"], by_id)
     packed = [by_id[p["id"]] for p in out["packed"]]
     menu = [by_id[i] for i in out["menu"]]
     topics = [i for i in items if i["type"] == "topic"] if strategy == "lookup" else None

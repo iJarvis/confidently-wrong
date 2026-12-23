@@ -14,7 +14,9 @@ analyst can fetch. The menu has its own small budget and keeps rank order.
 from __future__ import annotations
 
 import math
+import re
 
+BRACKET = re.compile(r"\s*\([^()]*\)\.?\s*$")
 TYPE_TIER = {"metric": 1, "model": 3, "source": 3, "event": 4, "analysis": 5, "doc": 5, "topic": 5, "owner": 6}
 
 
@@ -27,6 +29,36 @@ def tier(item: dict) -> int:
 def block(item: dict) -> str:
     """The same block the everything-in-the-prompt strategy uses."""
     return f'<context id="{item["id"]}" type="{item["type"]}">\n{item["label"]}\n{item.get("body") or item["summary"]}\n</context>'
+
+
+OVERLAP = 0.8
+
+
+def duplicate_key(item: dict) -> str:
+    """The label without its closing bracket of date, author and status."""
+    return BRACKET.sub("", item["label"]).strip().lower()
+
+
+def words(item: dict) -> set[str]:
+    from cw.analyst.search import tokenize
+    return {w for w in tokenize(item.get("body") or item["summary"]) if not w.isdigit()}
+
+
+def collapse(ranked: list[str], items: dict[str, dict]) -> list[str]:
+    """Drop near-duplicates, keeping the best-ranked: same label apart from the bracket, and at least OVERLAP of
+    their words in common (Jaccard). Same-titled items that say different things, such as a thread's stale and
+    current answers, both stay."""
+    kept: dict[str, list[set[str]]] = {}
+    out = []
+    for i in ranked:
+        if i not in items:
+            continue
+        k, w = duplicate_key(items[i]), words(items[i])
+        if any(len(w & o) / max(1, len(w | o)) >= OVERLAP for o in kept.get(k, [])):
+            continue
+        kept.setdefault(k, []).append(w)
+        out.append(i)
+    return out
 
 
 def menu_line(item: dict) -> str:

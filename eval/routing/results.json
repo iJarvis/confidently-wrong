@@ -1,0 +1,6855 @@
+{
+ "plan": "eval/routing/plan.md",
+ "questions": 20,
+ "world": "v2",
+ "layer": "modeled",
+ "context_code": "5079d279bd4d2cd0",
+ "strategies": {
+  "search": {
+   "rows": [
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7963,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 7877,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7974,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7902,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7833,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7935,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7567,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7836,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7945,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7984,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7978,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6326,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6034,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 6412,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 7877,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7948,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7902,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6484,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7559,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6036,
+        "missing": [
+         "metric.trial_conversion"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5148,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5643,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7949,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6584,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 7038,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.4625,
+      "shown": 0.4625,
+      "tokens": 6780,
+      "pick_cost": 0.0
+     },
+     "score": 0.5875
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7963,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 7877,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7974,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7902,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7858,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7935,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7623,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7877,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7735,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7906,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7978,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7994,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6038,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 7192,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 7877,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7991,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7902,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7470,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7240,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6503,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5656,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7854,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7994,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 7030,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.5625,
+      "shown": 0.5625,
+      "tokens": 6989,
+      "pick_cost": 0.0
+     },
+     "score": 0.6375
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 100,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7945,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7964,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7914,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7991,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7973,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7998,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7986,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7990,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7887,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7993,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7962,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7958,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7836,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7998,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7999,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7978,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7959,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7983,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7980,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7979,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7988,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7922,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 7993,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7962,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7973,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7968,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7960,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7954,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7964,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7918,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5413,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7961,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 8000,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 7946,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7931,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7992,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7989,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 7600,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 7837,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 100,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7945,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7964,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7914,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7991,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7973,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7998,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7986,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7990,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7858,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7993,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7913,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7958,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7877,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7993,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7928,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7978,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7959,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7983,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7980,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7997,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7932,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7955,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 7993,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7973,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7982,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7887,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7958,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7938,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7963,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7860,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7970,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7883,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 7946,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7931,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7986,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 7989,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 7595,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 7773,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11162,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8817,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11134,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 9795,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10086,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7567,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 8521,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7945,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 12112,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 11033,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6326,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6034,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 6412,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8477,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8209,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6484,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7559,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6036,
+        "missing": [
+         "metric.trial_conversion"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5148,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5643,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10651,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6584,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 8177,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.4625,
+      "shown": 0.4625,
+      "tokens": 7132,
+      "pick_cost": 0.0
+     },
+     "score": 0.5875
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11162,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8817,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11134,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10250,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10086,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7623,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 8046,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7735,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11045,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 11092,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 9868,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6038,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 7192,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8477,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 9901,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7470,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7240,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6503,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5656,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10614,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 9868,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 8118,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.5625,
+      "shown": 0.5625,
+      "tokens": 7614,
+      "pick_cost": 0.0
+     },
+     "score": 0.6375
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 100,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15996,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15889,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15906,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15996,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15897,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15940,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15989,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15966,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15875,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15992,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15965,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15761,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15904,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15968,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15929,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15959,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15999,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15955,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15891,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15990,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15799,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15875,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15904,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 15851,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15971,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15989,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15944,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15900,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15951,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15894,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15991,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15840,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5413,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 14754,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15922,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 15922,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15938,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15952,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15996,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 15175,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 15340,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 100,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15996,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15889,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15906,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15996,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15906,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15940,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15989,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15995,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15923,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15992,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15858,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15761,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15982,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15998,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15981,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15959,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15949,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15994,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15891,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15998,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15955,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15875,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15994,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 15979,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15898,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15989,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15982,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15989,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16000,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15911,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15951,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15997,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15959,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 15921,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 15922,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15938,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15952,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 15946,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 15181,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 15376,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11162,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8817,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11134,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 9795,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10086,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7567,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 8521,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7945,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 12112,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 11033,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6326,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6034,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 6412,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8477,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8209,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6484,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7559,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6036,
+        "missing": [
+         "metric.trial_conversion"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5148,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5643,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10651,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6584,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 8177,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.4625,
+      "shown": 0.4625,
+      "tokens": 7132,
+      "pick_cost": 0.0
+     },
+     "score": 0.5875
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11162,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6140,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5888,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8817,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11134,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5490,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10250,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10086,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7623,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 8046,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7735,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 11045,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.75,
+        "shown": 0.75,
+        "tokens": 6266,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 5675,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 11092,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7863,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 9868,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6038,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6059,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 7192,
+        "missing": [
+         "model.fct_payments"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 8477,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 9901,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 5762,
+        "missing": [
+         "model.fct_trials"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 8264,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7470,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 7240,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 6451,
+        "missing": [
+         "metric.mrr",
+         "metric.net_revenue"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 11092,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 6503,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5656,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 10614,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 6784,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 6728,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 9868,
+        "missing": [
+         "event.tracker_migration",
+         "issue.overlapping_trackers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 7943,
+        "missing": [
+         "metric.churn_rate",
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.7125,
+      "shown": 0.7125,
+      "tokens": 8118,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.5625,
+      "shown": 0.5625,
+      "tokens": 7614,
+      "pick_cost": 0.0
+     },
+     "score": 0.6375
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 100,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 24218,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 18081,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 20203,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17972,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 21434,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 23757,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19358,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21512,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 29519,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 21008,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 24943,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17363,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19065,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 22588,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 28200,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 20226,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 19299,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21957,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 22794,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 22462,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16423,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16574,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17558,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 19234,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 20992,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19320,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 18688,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 18430,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19458,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16270,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 20140,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16363,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 5413,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 14754,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 27572,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 16599,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15938,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21380,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 19348,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 20711,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 18146,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    },
+    {
+     "strategy": "search",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 100,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 24145,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 18081,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 20203,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 18189,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 21646,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 23757,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19358,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21526,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 28447,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 21063,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 24710,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17363,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 18607,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 714,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 22207,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 26618,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 20226,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 19159,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21979,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 22794,
+        "missing": [],
+        "pick_cost": 0.0
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 23917,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17867,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16574,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17909,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 19866,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21391,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19337,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21567,
+        "missing": [
+         "issue.store_receipt_lag"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 19373,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 20146,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17755,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 20585,
+        "missing": [
+         "metric.paying_subscribers"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 16877,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 0.0,
+        "shown": 0.0,
+        "tokens": 4374,
+        "missing": [
+         "doc.ownership"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 17009,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 26315,
+        "missing": [],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 0.25,
+        "shown": 0.25,
+        "tokens": 16599,
+        "missing": [
+         "model.fct_trials",
+         "event.ca_paid_search_pause",
+         "event.onboarding_checklist_v2"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 15938,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 21177,
+        "missing": [
+         "event.tracker_migration"
+        ],
+        "pick_cost": 0.0
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 0.6667,
+        "shown": 0.6667,
+        "tokens": 20451,
+        "missing": [
+         "model.fct_subscription_months"
+        ],
+        "pick_cost": 0.0
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.8667,
+      "shown": 0.8667,
+      "tokens": 20540,
+      "pick_cost": 0.0
+     },
+     "large": {
+      "recall": 0.7708,
+      "shown": 0.7708,
+      "tokens": 18751,
+      "pick_cost": 0.0
+     },
+     "score": 0.8188
+    }
+   ],
+   "choice": {
+    "chosen": {
+     "budget_tokens": 8000,
+     "search_candidates": 100,
+     "collapse_duplicates": true
+    },
+    "why": "scored 81.9% against the default's 58.8%"
+   }
+  },
+  "picks": {
+   "rows": [
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4992,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5267,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4749,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5545,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3318,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2974,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1754,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5210,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4599,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5486,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5761,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5157,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4121,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5478,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2942,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3990,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5664,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4115,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4438,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    },
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 8000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4842,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5117,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4501,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5395,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3168,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2824,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1618,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4741,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4447,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5336,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5151,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5007,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3971,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5328,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2806,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3826,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4939,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4058,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4295,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    },
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4992,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5267,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4749,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5545,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3318,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2974,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1754,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5210,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4599,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5486,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5761,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5157,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4121,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5478,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2942,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3990,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5664,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4115,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4438,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    },
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 16000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4842,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5117,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4501,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5395,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3168,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2824,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1618,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4741,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4447,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5336,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5151,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5007,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3971,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5328,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2806,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3826,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4939,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4058,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4295,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    },
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 40,
+      "collapse_duplicates": false
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4992,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5267,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4749,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5545,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3318,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2974,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1754,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5210,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4599,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5486,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5761,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5157,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4121,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5478,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2942,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3990,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5664,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4115,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4438,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    },
+    {
+     "strategy": "picks",
+     "settings": {
+      "budget_tokens": 32000,
+      "search_candidates": 40,
+      "collapse_duplicates": true
+     },
+     "per_question": {
+      "medium": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3508,
+        "missing": [],
+        "pick_cost": 0.0123
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4842,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5117,
+        "missing": [],
+        "pick_cost": 0.0014
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5392,
+        "missing": [],
+        "pick_cost": 0.199
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4927,
+        "missing": [],
+        "pick_cost": 0.1977
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4501,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5395,
+        "missing": [],
+        "pick_cost": 0.0131
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4009,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3168,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2824,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 0.5,
+        "shown": 0.5,
+        "tokens": 4796,
+        "missing": [
+         "metric.mrr"
+        ],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5652,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3171,
+        "missing": [],
+        "pick_cost": 0.0013
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1003,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 1618,
+        "missing": [],
+        "pick_cost": 0.0011
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2779,
+        "missing": [],
+        "pick_cost": 0.0012
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5152,
+        "missing": [],
+        "pick_cost": 0.0018
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2643,
+        "missing": [],
+        "pick_cost": 0.0015
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4886,
+        "missing": [],
+        "pick_cost": 0.001
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5774,
+        "missing": [],
+        "pick_cost": 0.1979
+       }
+      ],
+      "large": [
+       {
+        "q": "q.wau_last_week",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3548,
+        "missing": [],
+        "pick_cost": 0.508
+       },
+       {
+        "q": "q.mrr_end_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4741,
+        "missing": [],
+        "pick_cost": 0.0532
+       },
+       {
+        "q": "q.trials_started_ca_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4447,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.net_revenue_by_plan_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5762,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3951,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.wau_sep_vs_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2928,
+        "missing": [],
+        "pick_cost": 0.0266
+       },
+       {
+        "q": "q.conversion_by_channel_oct",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5336,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_subscribers_now",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5151,
+        "missing": [],
+        "pick_cost": 0.0268
+       },
+       {
+        "q": "q.paying_by_plan",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5007,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.paying_users_nov30",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3971,
+        "missing": [],
+        "pick_cost": 0.0267
+       },
+       {
+        "q": "q.revenue_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4808,
+        "missing": [],
+        "pick_cost": 0.0291
+       },
+       {
+        "q": "q.how_many_users",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3102,
+        "missing": [],
+        "pick_cost": 0.028
+       },
+       {
+        "q": "q.conversion_last_month",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 5328,
+        "missing": [],
+        "pick_cost": 0.0286
+       },
+       {
+        "q": "q.nps_q3",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2065,
+        "missing": [],
+        "pick_cost": 0.0278
+       },
+       {
+        "q": "q.support_tickets_team_nov",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 2806,
+        "missing": [],
+        "pick_cost": 0.0288
+       },
+       {
+        "q": "q.checklist_opens",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 3826,
+        "missing": [],
+        "pick_cost": 0.027
+       },
+       {
+        "q": "q.ca_trial_drop",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4726,
+        "missing": [],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.ca_signups_drop",
+        "recall": 0.3333,
+        "shown": 0.3333,
+        "tokens": 4787,
+        "missing": [
+         "model.dim_users",
+         "model.fct_ad_spend_daily"
+        ],
+        "pick_cost": 0.0271
+       },
+       {
+        "q": "q.wau_jump_sep",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4939,
+        "missing": [],
+        "pick_cost": 0.0269
+       },
+       {
+        "q": "q.mobile_churn_low",
+        "recall": 1.0,
+        "shown": 1.0,
+        "tokens": 4665,
+        "missing": [],
+        "pick_cost": 0.0284
+       }
+      ]
+     },
+     "medium": {
+      "recall": 0.975,
+      "shown": 0.975,
+      "tokens": 4058,
+      "pick_cost": 0.64
+     },
+     "large": {
+      "recall": 0.9667,
+      "shown": 0.9667,
+      "tokens": 4295,
+      "pick_cost": 1.054
+     },
+     "score": 0.9708
+    }
+   ],
+   "choice": {
+    "chosen": {
+     "budget_tokens": 16000,
+     "search_candidates": 40,
+     "collapse_duplicates": false
+    },
+    "why": "no setting beat the default by 3 points"
+   }
+  }
+ }
+}

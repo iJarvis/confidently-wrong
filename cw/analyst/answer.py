@@ -116,7 +116,8 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str,
         key_parts |= {"world": world, "size": size, "context_code": route.code_hash()}
         env |= {"CW_LAYER_DB": str(world_db(layer, world)), "CW_INDEX": str(index_path(layer, size)),
                 "CW_ROLES": ",".join(prompt.personas()[persona]["roles"]),
-                "CW_SEARCH_RESULTS": str(route.CFG["search_results"]), "CW_MAX_CONTEXT": str(route.CFG["max_context_calls"])}
+                "CW_SEARCH_RESULTS": str(route.CFG["search_results"]), "CW_MAX_CONTEXT": str(route.CFG["max_context_calls"]),
+                "CW_COLLAPSE": "1" if route.CFG.get("collapse_duplicates") else "0"}
         if "search_context" in tools:
             search.load(layer, size)  # builds the search file if the index changed
             env["CW_SEARCH"] = str(search.path_for(layer, size))

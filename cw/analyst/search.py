@@ -30,6 +30,8 @@ SIZES = ("small", "medium", "large")
 K1, B = 1.2, 0.75
 LABEL_WEIGHT = 3
 _lock = threading.Lock()  # runs start in parallel threads: build a stale index once
+_memo: dict[str, Index] = {}
+_hashes: dict[tuple, str] = {}
 WORD = re.compile(r"[a-z0-9]+(?:[._'][a-z0-9]+)*")
 STOP = set("""a about after all also an and any are as at be been before but by can could did do does for from had has
 have how i if in into is it its last me my no not of on or our over per s so than that the their them then there these
@@ -104,8 +106,12 @@ def path_for(layer: str, size: str) -> Path:
 
 
 def source_hash(layer: str, size: str) -> str:
-    code = Path(__file__).read_bytes()
-    return hashlib.sha256(index.index_path(layer, size).read_bytes() + code).hexdigest()[:16]
+    src = index.index_path(layer, size)
+    st = src.stat()
+    key = (str(src), st.st_mtime_ns, st.st_size, Path(__file__).stat().st_mtime_ns)
+    if key not in _hashes:
+        _hashes[key] = hashlib.sha256(src.read_bytes() + Path(__file__).read_bytes()).hexdigest()[:16]
+    return _hashes[key]
 
 
 def build(layer: str, size: str) -> Path:
@@ -121,12 +127,18 @@ def build(layer: str, size: str) -> Path:
 def load(layer: str, size: str, path: Path | None = None) -> Index:
     """The index for a layer and size, rebuilt first if the context index or this code changed."""
     p = path or path_for(layer, size)
+    want = None if path is not None else source_hash(layer, size)
+    hit = _memo.get(str(p))
+    if hit and (want is None or hit.source_hash == want):
+        return hit
     if p.exists():
         data = pickle.loads(p.read_bytes())
-        if isinstance(data, dict) and (path is not None or data["source_hash"] == source_hash(layer, size)):
-            return Index(data)
+        if isinstance(data, dict) and (want is None or data["source_hash"] == want):
+            _memo[str(p)] = Index(data)
+            return _memo[str(p)]
     with _lock:
-        return Index(pickle.loads(build(layer, size).read_bytes()))
+        _memo[str(p)] = Index(pickle.loads(build(layer, size).read_bytes()))
+        return _memo[str(p)]
 
 
 if __name__ == "__main__":

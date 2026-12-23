@@ -10,6 +10,7 @@ dependencies. Claude Code starts it from the run's mcp.json. Configured by envir
   CW_SEARCH       path to that index's search file (cw/analyst/search.py), for search_context
   CW_SEARCH_RESULTS  results per search_context call unless the analyst asks for more (default 10, max 20)
   CW_MAX_CONTEXT  search_context plus fetch_context call cap per run (default 30)
+  CW_COLLAPSE     1 to keep only the best-ranked of near-duplicate items in search results
   CW_TOOLS        comma-separated tool names to expose (default: run_sql)
   CW_TOOL_LOG     JSONL file every call is appended to; also how the 30-call SQL cap is counted
   CW_MAX_SQL      SQL call cap per run (default 30)
@@ -23,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-from cw.analyst import search, tools
+from cw.analyst import pack, search, tools
 
 PROTOCOL = "2025-06-18"
 
@@ -81,6 +82,7 @@ class Server:
         self.searcher = search.load("", "", Path(os.environ["CW_SEARCH"])) if os.environ.get("CW_SEARCH") else None
         self.search_results = int(os.environ.get("CW_SEARCH_RESULTS", "10"))
         self.max_context = int(os.environ.get("CW_MAX_CONTEXT", "30"))
+        self.collapse = os.environ.get("CW_COLLAPSE") == "1"
 
     def calls(self, *names: str) -> int:
         if not self.log or not self.log.exists():
@@ -94,7 +96,11 @@ class Server:
     def run_search(self, query: str, limit: int) -> tuple[str, list[str]]:
         if not query.strip():
             raise tools.ToolError("Give some words to search for.")
-        hits = self.searcher.search(query, min(max(limit, 1), 20), allowed=set(self.permitted))
+        k = min(max(limit, 1), 20)
+        hits = self.searcher.search(query, k * 5 if self.collapse else k, allowed=set(self.permitted))
+        if self.collapse:
+            keep = set(pack.collapse([i for i, _ in hits], self.permitted))
+            hits = [h for h in hits if h[0] in keep][:k]
         if not hits:
             return f'No matches for "{query}".', []
         out = [f'{len(hits)} results for "{query}", best first:', ""]

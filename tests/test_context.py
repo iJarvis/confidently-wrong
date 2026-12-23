@@ -82,3 +82,16 @@ def test_every_strategy_runs_with_the_stand_in_cli(tmp_path):
     lookup = runs["lookup"]
     assert [c["tool"] for c in lookup["tool_calls"]] == ["search_context", "fetch_context", "run_sql"]
     assert lookup["tool_calls"][0]["results"] and lookup["context"]["searches"] == 1
+
+
+def test_collapse_keeps_same_title_items_that_say_different_things():
+    from cw.analyst import pack
+    base = "the weekly actives count comes from fct_activity_weekly and counts each user once a week"
+    items = {
+        "a": {"id": "a", "label": "#data: how do I count weekly actives? (3 Mar, Sam, open)", "summary": base},
+        "b": {"id": "b", "label": "#data: how do I count weekly actives? (9 Apr, Ana, closed)", "summary": base + " ok"},
+        "c": {"id": "c", "label": "#data: how do I count weekly actives? (1 May, Lee, open)",
+              "summary": "use the old tracker table, it double counts september but that is fine for now"},
+        "d": {"id": "d", "label": "Holiday schedule (2 Jan)", "summary": base},
+    }
+    assert pack.collapse(["b", "a", "c", "d"], items) == ["b", "c", "d"]
