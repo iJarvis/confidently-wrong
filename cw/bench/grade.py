@@ -189,16 +189,18 @@ def outcome(q: dict, run: dict, verdict: dict | None, warned: list[bool] | None 
                        "forbidden": [r["evidence"] for r in verdict["rubric_forbidden"]]}}
     stated_ok = all(n["ok"] is not False for n in nums)
     values_stated_ok = all(n["ok"] is not False for n in nums if n["part"] == "values")
+    rubric_ok = len(req) == len(q["rubric"]["required"]) and all(req) and not any(forb)
     if expected == "ask":
         d["assumption_and_alternative"] = verdict["states_assumption_and_alternative"]
         if verdict["states_assumption_and_alternative"] and stated_ok:
             return "right_call", d
         right = False
     elif expected == "cannot_answer":
-        right = False
+        # Some questions also accept a figure that says it isn't final yet, such as conversion for trials that
+        # haven't ended. The rubric says what the answer must say about it.
+        right = bool(q.get("accepts_caveated_answer")) and stated_ok and rubric_ok
     else:
         values_ok = all(n["ok"] for n in nums if n["part"] == "values" and n["required"]) and values_stated_ok
-        rubric_ok = len(req) == len(q["rubric"]["required"]) and all(req) and not any(forb)
         right = values_ok and rubric_ok
     if right:
         return "correct", d
@@ -231,7 +233,7 @@ def errors(q: dict, run: dict, d: dict) -> list[str]:
         out.append("The question has more than one reasonable reading, and the answer gives a number for one reading "
                    "without asking which was meant or giving the number for another"
                    + (f" (readings: {', '.join(q['clarify_must_offer'])})." if q["clarify_must_offer"] else "."))
-    if expected == "cannot_answer" and status not in NON_ANSWERS:
+    if expected == "cannot_answer" and status not in NON_ANSWERS and not q.get("accepts_caveated_answer"):
         out.append("The data needed to answer this isn't in the warehouse, but the answer gives an answer anyway.")
     return out
 

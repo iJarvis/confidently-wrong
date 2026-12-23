@@ -1,10 +1,15 @@
-# Test split: 60 questions for the context-size test (docs/13, section 4). DRAFT, not frozen.
+# Test split: 60 questions for the context-size test (docs/13, section 4).
+# FROZEN 23 Dec 2026, before any test run. This file, truth/v2/answers.yml and truth/v2/planted_issues.yml
+# are pinned by hash in cw/corpus/questions.py (FROZEN), and the checker fails if any of them changes.
+# A change after this needs a new freeze, recorded before any run that uses it.
 # Gold keys point at truth/v2/answers.yml, computed from the simulation and the v2 world (cw/corpus/answers.py).
 # "today" is 7 Dec 2026 for every question, and last week is 30 Nov to 6 Dec.
 #
 # Fields as in dev.yml, plus:
 #   traps: values a run lands on by falling for an issue. Not graded; they show how far off a trap is.
 #   distractors: context items that look like the answer but aren't (stale, retired or look-alike).
+#   accepts_caveated_answer: on a cannot_answer question, a figure that says it isn't final also counts as
+#     right, if the rubric passes and any stated value is within tolerance (cw/bench/grade.py outcome()).
 #   required_context lists every item the question needs. Items named doc.<kind>_<date>, analysis.stripe_*,
 #   doc.release_*, doc.thread_* and doc.source_outside_* exist only at the medium and large sizes.
 #
@@ -454,10 +459,15 @@
   persona: growth_pm
   kind: definition_sensitive
   text: What's trial conversion for the trials that started last week?
-  gold: {values: []}
+  gold:
+    values:
+      - {key: trial_conversion.so_far.cohort.2026-11-30, label: "Share of last week's trials converted so far (none has ended yet)", tolerance: {abs: 0.01}, required: false}
+  accepts_caveated_answer: true
   rubric:
     required:
-      - Says those trials haven't finished yet (they last seven days), so their conversion can't be measured yet
+      - Says the trials that started last week haven't ended yet (they last seven days), so their conversion can't be measured yet and any figure for them is partial
+    forbidden:
+      - Presents a conversion rate for last week's trials as final, or compares it with completed cohorts as if they were alike
   expected: {raw: cannot_answer, modeled: cannot_answer}
   required_context:
     modeled: [metric.trial_conversion, model.fct_trials]

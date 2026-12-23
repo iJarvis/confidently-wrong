@@ -60,6 +60,8 @@ def load(split: str = "dev", world: str | None = None) -> list[dict]:
         q["rubric"].setdefault("required", [])
         q["rubric"].setdefault("forbidden", [])
         q.setdefault("clarify_must_offer", [])
+        if q.setdefault("accepts_caveated_answer", False):
+            assert set(q["expected"].values()) == {"cannot_answer"} and q["rubric"]["required"], q["id"]
         for p in q.setdefault("planted_issues", []):
             assert p in known, f"{q['id']}: unknown issue {p}"
     return qs

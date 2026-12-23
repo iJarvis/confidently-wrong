@@ -9,12 +9,15 @@
 5. Every trap is a real trap: it misses the gold value by more than the tolerance.
 6. No test question repeats a dev question's wording.
 7. The obvious correct query on the v2 marts lands within tolerance of every gold value (REFERENCE, below).
+8. The frozen files still match the hashes they were frozen with (FROZEN). Changing a question or an answer
+   after the freeze fails here, until a new freeze is recorded.
 
     uv run python -m cw.corpus.questions
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter
 
@@ -23,6 +26,12 @@ from cw.bench import questions as Q
 
 PLAN = {"lookup": 12, "diagnosis": 8, "definition_sensitive": 8, "ambiguous": 6, "no_data": 6, "multi_item": 8,
         "stale_trap": 6, "context_silent": 6}
+# Frozen 23 Dec 2026, after the sample review (docs/14), before any test run.
+FROZEN = {
+    "eval/questions/test.yml": "d43ce1425d7637583e59a68f07c269c3d72426da866696860c143d30617ff80f",
+    "truth/v2/answers.yml": "cbe6b909c3ba65ee6bf178bf6cd7c38f1895fa3dfbc601a98b87915bf8b5866b",
+    "truth/v2/planted_issues.yml": "6ecb64487aed5a4f2a980ac6d2717b6ad5fbda5dcfcfeb6af6f0f1b8c5d8a185",
+}
 BURIED = {"pi.sdk_ms_timestamps": "doc.release_ios_analytics_sdk_4_1_0",
           "pi.refunds_outside_payments": "doc.thread_finance_refunds_november"}
 
@@ -71,6 +80,10 @@ def check() -> dict:
         if " ".join(q["text"].lower().split()) in dev:
             problems.append(f"{q['id']}: same wording as a dev question")
     problems += reference()
+    for path, sha in FROZEN.items():
+        got = hashlib.sha256((Q.ROOT / path).read_bytes()).hexdigest()
+        if got != sha:
+            problems.append(f"{path} changed since the freeze ({got[:16]}, frozen as {sha[:16]})")
     return {"questions": len(qs), "kinds": dict(kinds), "trips": dict(trips), "problems": problems}
 
 

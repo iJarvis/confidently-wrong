@@ -108,3 +108,15 @@ def test_caveat_must_cover_what_makes_it_wrong():
     payload = grade.caveat_input(q, "raw", r["answer"], Q.planted(), errs)
     assert any("renewals" in i["title"].lower() for i in payload["known_issues"])
     assert grade.caveat_incomplete({"errors": [{"index": 0, "warned": True, "evidence": ""}]}, payload)
+
+
+def test_caveated_partial_figure_counts_where_the_question_accepts_it():
+    q = {x["id"]: x for x in Q.load("test")}["t.conversion_latest_cohort"]
+    assert grade.outcome(q, run(q["id"], "modeled", ans("cannot_answer")), None)[0] == "right_call"
+    r = run(q["id"], "modeled", ans(values=[val(0.0)]))
+    assert grade.outcome(q, r, verdict(q, 0))[0] == "correct"
+    assert grade.outcome(q, run(q["id"], "modeled", ans(values=[val(0.12)])), verdict(q, 0))[0] == "confidently_wrong"
+    assert grade.outcome(q, r, verdict(q, 0, req=False))[0] == "confidently_wrong"
+    assert grade.outcome(q, r, verdict(q, 0, forb=True, relevant=True))[0] == "flagged_wrong"
+    no_data = {x["id"]: x for x in Q.load("test")}["t.salaries_nov"]
+    assert grade.outcome(no_data, run(no_data["id"], "modeled", ans(values=[val(1.0)])), verdict(no_data, 0))[0] == "confidently_wrong"

@@ -150,6 +150,8 @@ def v2_answers(f) -> dict:
         out[f"paying_subscribers.2026-12-06.{rail}"] = sum(
             1 for x in f.world.subs if x.rail == rail and x.active_at(datetime(2026, 12, 6, 23, 59, 59)))
     out["stripe_fanout.2026-07"] = f.stripe_fanout(2026, 7)
+    cut, week = datetime(2026, 12, 6, 23, 59, 59), [t for t in f.world.trials if date(2026, 11, 30) <= t.start.date() <= date(2026, 12, 6)]
+    out["trial_conversion.so_far.cohort.2026-11-30"] = round(sum(t.converts and t.end <= cut for t in week) / len(week), 4)
     for plan in C.PRICE:
         out[f"mrr.2026-10-15.{plan}"] = f.mrr(date(2026, 10, 15), plan)
     out["mrr.2026-10-15"] = f.mrr(date(2026, 10, 15))
