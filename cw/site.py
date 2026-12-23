@@ -17,6 +17,7 @@ from cw.bench import stats as ST
 from cw.analyst.prompt import personas
 
 ROOT = Path(__file__).resolve().parents[1]
+TOKENS_FILE = ROOT / "eval" / "prompt_tokens.json"
 SITE = ROOT / "site"
 CONDITIONS = [{"id": "raw-none", "layer": "Raw data", "ctx": "No context"},
               {"id": "modeled-everything", "layer": "Modeled data", "ctx": "Everything in the prompt"}]
@@ -29,6 +30,14 @@ COMPANY = ("Shiftnook is a made-up team-scheduling app: Free, Pro ($15) and Team
            "apps, and billing through Stripe, the App Store and Google Play. A seeded simulation writes seven months "
            "of its data, its documents and the true answer to every question. The analyst sees either the raw "
            "exports or a dbt-modeled layer with documented metrics, a known-issue register and the company docs.")
+
+
+def prompt_tokens(run: dict) -> int:
+    """The run's prompt size: measured by cw.analyst.measure when that file has it, else the 4-characters estimate."""
+    measured = json.loads(TOKENS_FILE.read_text())["prompts"] if TOKENS_FILE.exists() else {}
+    c = run["condition"]
+    hit = measured.get(f"{c['layer']}-{c['strategy']}-{run['persona']}")
+    return hit["tokens"] if hit else run["route"]["tokens_packed"]
 
 
 def unit(g: dict) -> str:
@@ -149,7 +158,7 @@ def story(graded: list[dict], qs: list[dict], summary: dict, planted: dict) -> d
         mean = {k: statistics.mean(r["usage"].get(k, 0) for r in rs) for k in TOKENS}
         out["work"][c] = {k: summary[c][k] for k in ("sql", "turns", "t", "cost", "cpr", "tokens")} | {
             "out_tokens": round(mean["output"]), "read_tokens": round(mean["cache_read"]),
-            "ctx_tokens": round(statistics.mean(r["route"]["tokens_packed"] for r in rs)),
+            "ctx_tokens": round(statistics.mean(prompt_tokens(r) for r in rs)),
             "parts": {k: mean[k] * rate[k] for k in TOKENS} if rate else None}
     out["rates"] = {k: v * 1e6 for k, v in rate.items()} if rate else None
 
@@ -263,7 +272,7 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
         n = max(len(scored), 1)
         ok = o["correct"] + o["right_call"]
         bad = o["confidently_wrong"]
-        tok = statistics.mean(r["route"]["tokens_packed"] for r in rs)
+        tok = statistics.mean(prompt_tokens(r) for r in rs)
         cost_all = sum(r["cost_usd"]["api_equivalent"] for r in rs)
         loose = s.get("outcomes_any_caveat", o)
         summary[c["id"]] = {"n": len(scored), "errors": o["error"], "ok": pct(ok / n), "bad": pct(bad / n),

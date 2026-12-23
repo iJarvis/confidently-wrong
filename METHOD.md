@@ -34,7 +34,7 @@ The issue register (`context/issues/`) also lists a problem that isn't on that l
 | | Raw data, no context | Modeled data with its context |
 |---|---|---|
 | Data | The raw exports | A dbt layer: staging models, marts, semantic models and metrics |
-| Context in the prompt | A list of tables | The same, plus every context item the asker may see (up to 55: metrics, models, issues, events, documents, analyses, owners, topics), about 7.7K tokens |
+| Context in the prompt | A list of tables | The same, plus every context item the asker may see (up to 55: metrics, models, issues, events, documents, analyses, owners, topics), 10,154 tokens measured |
 | Tool | Read-only SQL | Read-only SQL |
 
 Everything else is the same in both setups:
@@ -142,6 +142,8 @@ Each of these changes was made after looking at answers. They're listed so you c
 4. **Statistics, added on 22 Dec.** The intervals and tests in How sure were added after the results were published. The rule for calling a difference clear was set before they were computed. The analysis found that the accuracy gains are not yet conclusive, and the README, results page and write-up now say so. The ± under the chart was the spread across repeats, and it is gone. With repeats this consistent, it made the confidently wrong rate look more certain than it is.
 5. **An exact bound in the model screen, added on 22 Dec.** Three setups tied the baseline on all 20 questions, which made the planned interval 0 to 0. The exact bound described in Model screen was added after seeing that. The verdicts from the planned rule are reported unchanged next to it.
 
+**Token counts.** Each run records `route.tokens_packed`, a guess of 4 characters a token, and it runs low for this text. On 23 Dec `cw.analyst.measure` sent each prompt file through Claude Code and read the real counts: 2,186 tokens without context and 12,340 with it, so the context adds 10,154. The guess said 1,065 and 7,700. The results page uses the measured counts (`eval/prompt_tokens.json`). Costs were always from real usage, so none of them change.
+
 ## Model screen
 
 **Plan, written on 22 Dec before running.** This tests whether a cheaper or lower-effort model could answer as well as Claude Opus 5.5 at medium effort when it has the context. Four configs answer the same 20 questions, 3 times each, with context: Opus 5.5 at low and at high effort, and Sonnet 5.5 and Haiku 5.5 at medium effort. The baseline is the 60 runs with context in `m1b-dev`. Everything else stays the same, including the Claude Code version, and the judge stays Opus 5.5 at medium effort.
@@ -168,9 +170,9 @@ Opus at low and high effort and Haiku tied the baseline on every question, for b
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
 - The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do.
-- The model screen used the same 20 questions the context was written for, so a tie there may flatter every model. Questions written after the context would test it more fairly.
+- The model screen used the same 20 questions the context was written for. With the context, every setup got the same 18 questions right and flagged the same 2, so these questions may sit at a ceiling where they can't tell models apart. A held-out set should include questions the context doesn't settle on its own: ones that need several items, stale documents that look right, and facts that only a long-tail document holds.
 - The company is simulated. Its problems are planted, and real warehouses have others.
-- The context is small (about 7.7K tokens), so it all fits in the prompt, and the model screen's result depends on that. A real company's context doesn't fit, and choosing what to send is the next milestone.
+- The context is small (about 10K tokens), so it all fits in the prompt, and the model screen's result depends on that. A real company's context doesn't fit, and choosing what to send is the next milestone.
 - With context, the analyst stopped asking on ambiguous questions: 9 of 9 right on raw data against 3 of 9. "What was revenue last month?" could mean MRR or net revenue, and it answered with net revenue. It always said which definition it used, so these grade as flagged, not confidently wrong.
 
 ## Reproduce

@@ -1,0 +1,38 @@
+{
+ "measured": "2026-12-23",
+ "model": "claude-haiku-5-5",
+ "harness": "claude-code@2.1.341",
+ "how": "input plus cache tokens Claude Code reports for 'Reply with OK.' with each prompt file and no tools",
+ "prompts": {
+  "raw-none-growth_pm": {
+   "tokens": 2186,
+   "chars": 4266,
+   "estimate": 1066
+  },
+  "raw-none-finance_analyst": {
+   "tokens": 2186,
+   "chars": 4260,
+   "estimate": 1065
+  },
+  "raw-none-support_lead": {
+   "tokens": 2183,
+   "chars": 4255,
+   "estimate": 1064
+  },
+  "modeled-everything-growth_pm": {
+   "tokens": 12340,
+   "chars": 30803,
+   "estimate": 7701
+  },
+  "modeled-everything-finance_analyst": {
+   "tokens": 12340,
+   "chars": 30797,
+   "estimate": 7699
+  },
+  "modeled-everything-support_lead": {
+   "tokens": 12337,
+   "chars": 30792,
+   "estimate": 7698
+  }
+ }
+}

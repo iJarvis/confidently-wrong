@@ -22,7 +22,7 @@ What context bought, in the same 120 runs:
 How:
 - **It knew about a delay no row shows.** App Store and Google Play renewals reach the warehouse up to a week late. On raw data every answer about paying subscribers came in 3.6% low, with caveats about other things: those 6 runs are all of raw's confidently wrong answers. With context the issue register named the delay and the modeled table allows for it.
 - **It used the agreed definitions.** Questions with two plausible metrics went from 0 of 9 right to 9 of 9. Raw stopped to ask what a metric meant 7 times on plain lookups; with context, never.
-- **It did half the work.** Most of the cost is what the analyst writes, which costs about 100 times as much per token as re-reading cached context. Context adds 6.6K tokens to the prompt (about $0.002 a question to re-read) and the analyst writes 1,342 fewer tokens (saving $0.027).
+- **It did half the work.** Most of the cost is what the analyst writes, which costs about 100 times as much per token as re-reading cached context. Context adds about 10K tokens to the prompt (about $0.002 a question to re-read) and the analyst writes 1,342 fewer tokens (saving $0.027).
 - **Where it made things worse:** with governed metrics in context it stopped asking on ambiguous questions ("What was revenue last month?" could be MRR or net revenue), 9 of 9 right on raw against 3 of 9.
 - **Where it didn't matter:** on why-questions raw data named the cause in 12 of 12 runs, the same as with context.
 
@@ -42,13 +42,13 @@ Once the analyst had its context, the smallest model did as well. Four other set
 | Sonnet 5.5, medium effort | 88% | 2% | $0.024 | 9 s / 14 s | $216 | Not yet clear |
 | Haiku 5.5, medium effort | 90% | 0% | $0.0025 | 11 s / 22 s | $22 | Passes (tied on all 20) |
 
-- **Haiku 5.5 matched Opus 5.5 on every question in every run.** It was usable on the same 18 questions and wrong but flagged on the same 2. Each usable answer cost 96% less (−96% to −95%), and the median answer took 11 s instead of 17 s. From Opus on raw data with no context ($0.131) to Haiku with context ($0.0025), a usable answer got about 53 times cheaper.
+- **Haiku 5.5 matched Opus 5.5 on every question in every run.** It was usable on the same 18 questions and wrong but flagged on the same 2. Each usable answer cost 96% less (−96% to −95%), and the median answer took 11 s instead of 17 s. From Opus on raw data with no context ($0.131) to Haiku with context ($0.0025), a usable answer got more than 50 times cheaper.
 - **Effort didn't change the answers.** Opus at high effort gave the same answers 8% slower (+2% to +23%). At low effort it was 28% faster (−32% to −19%), and 22% cheaper, which isn't clear yet (−40% to +2%).
 - **Sonnet 5.5 slipped once.** In one run of the Canada question it said 346 signups where the answer key says 314, with no warning. That puts the top of its confidently wrong interval on the 5-point bar, so it doesn't pass yet.
 
 **How sure:** the bar, written down before the runs, was no more than 10 points fewer usable answers and no more than 5 points more confidently wrong, on the same paired intervals as above. A tie on every question makes that interval 0 to 0, which overstates certainty. An exact bound, added after seeing the results, says a setup that was worse on none of 20 questions could still be worse on up to 17% of questions like these. So the tie is strong evidence, not proof at the 10-point bar. About 36 questions with no misses would settle it. These are also the questions the context was written for.
 
-**What's next:** Shiftnook's context is about 7.7K tokens, so all of it fits in the prompt. A real company's doesn't. The next test is how the analyst finds the part of the context each question needs. The plan is `eval/screens/m2-models.yml`, the results are `eval/screens/m2-models.json`, and the details are in [METHOD.md](METHOD.md#model-screen).
+**What's next:** Shiftnook's context is about 10K tokens, so all of it fits in the prompt. A real company's doesn't. The next test is how the analyst finds the part of the context each question needs. The plan is `eval/screens/m2-models.yml`, the results are `eval/screens/m2-models.json`, and the details are in [METHOD.md](METHOD.md#model-screen).
 
 ## Run it
 
