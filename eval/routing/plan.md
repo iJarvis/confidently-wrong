@@ -33,3 +33,14 @@ No test question is used. While checking the search index worked in step 4, I ra
 7. If Search's best score at the large size is under 90%, I'll propose adding embeddings, which needs a model download, before the pre-registration instead of adding them here.
 
 The chosen settings go into `config/context.yml`, and its hash goes into the pre-registration (step 7). The full sweep table is published with the results, whatever it shows.
+
+## Amendment 2: embeddings for Search (23 Dec, after the first sweep, before the second)
+
+The first sweep (`results.md`) met rule 7: Search's best at the large size was 77.1%. The go-ahead to add embeddings came the same day. This amendment is committed before the second sweep runs.
+
+- **Embeddings:** BAAI/bge-small-en-v1.5, quantized ONNX through fastembed 0.7.4 on onnxruntime 1.23.2, on the CPU (`cw/analyst/embed.py`). An item's text is its label and summary. A query gets bge's retrieval instruction in front. The score is the cosine.
+- **Search gets a mode:** lexical (BM25, as before), embedding (cosine alone), or hybrid. Hybrid merges the two rankings by reciprocal rank fusion with k = 60, the usual value, over each list's top 1,000. k isn't tuned.
+- **The Search sweep reruns** over mode, budget, candidates and near-duplicates: 36 settings, still with no Claude calls. Haiku picks doesn't rerun.
+- **Rule 6 now binds rule 4's tie-break:** no setting with a budget below the default's 16K can be chosen. In the first sweep the two rules disagreed, and rule 4 alone would have picked 8K on tokens. This was decided after seeing that sweep.
+- **Rule 7 has been used.** Whatever Search reaches now goes into the pre-registration as it is.
+- **Analyst looks it up** uses the mode and near-duplicate setting Search is frozen with.
