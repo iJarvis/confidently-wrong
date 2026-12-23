@@ -166,6 +166,23 @@ Opus at low and high effort and Haiku tied the baseline on every question, for b
 
 **Added after seeing the results: an exact bound.** When two setups tie on every question, the bootstrap interval is 0 to 0, because no resample can turn up a difference. That overstates certainty. So the screen also reports an exact (Clopper-Pearson) bound on the share of questions where a setup does worse, using only the count of such questions. With none worse out of 20, that share could still be as high as 17% (one-sided 97.5%, to match the two-sided 95% interval). Counting a question lost as the whole question lost, that is worse than the 10-point bar. So by the rule written in advance Haiku and both Opus settings pass, and by this bound none is yet proven within 10 points. About 36 questions with none worse would settle it. Sonnet, worse on 1 of 20, would need about 54.
 
+
+### Haiku without context
+
+**Plan, committed on 23 Dec before any run** (`eval/screens/m2-haiku-raw.yml`, commit 05b1de8). No small model had run without context, so the write-up's line that the context mattered more than the model was untested. Haiku 5.5 at medium effort ran the 20 dev questions on raw data with no context, 3 repeats, everything else as above. Two comparisons: Haiku against Opus 5.5, both on raw data, and Haiku on raw data against Haiku with context. The plan said that if the first difference wasn't clear, the write-up would drop that line.
+
+| | Usable answers | Confidently wrong | Cost per usable answer (est.) | SQL queries per question | Median time |
+|---|---|---|---|---|---|
+| Opus 5.5, raw data, no context | 68% | 10% | $0.131 | 5.4 | 34 s |
+| Haiku 5.5, raw data, no context | 52% | 17% | $0.012 | 9.9 | 28 s |
+| Haiku 5.5, with context | 90% | 0% | $0.0025 | 2.2 | 11 s |
+
+- **Haiku against Opus, both without context:** −17 points usable (−37 to +3) and +7 points confidently wrong (+0 to +17), neither clear. Cost per usable answer −91% (−93% to −87%). Haiku ran 82% more queries (+51% to +117%).
+- **Haiku without context against Haiku with it:** +38 points usable (+13 to +62, permutation p = 0.009) and −17 points confidently wrong (−33 to −3). Only 4 questions differ on confidently wrong, so the permutation p is 0.125 and the exact sign-flip test can't go lower. Cost per usable answer −80% (−88% to −68%).
+- **Repeats:** without context, Haiku's 3 runs of a question agreed on 11 of 20 questions. With context they agreed on 20 of 20, and Opus without context on 19 of 20. Its confidently wrong answers were on the two paying-subscriber questions (3 of 3 runs each, where it should have asked which definition), the Canada signups question (2 of 3) and the mobile churn question (2 of 3).
+
+So no model difference in usable answers was clear, with or without context, and the context's gain for the small model was. As the plan said, the write-up no longer says the context mattered more than the model.
+
 ## Limits
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.

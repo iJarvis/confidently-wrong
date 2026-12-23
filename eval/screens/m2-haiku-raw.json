@@ -1,0 +1,389 @@
+{
+ "name": "m2-haiku-raw",
+ "plan": {
+  "run": {
+   "tag": "m2-haiku-raw",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "condition": "raw-none",
+   "repeats": 3
+  },
+  "comparisons": [
+   {
+    "id": "model_without_context",
+    "label": "Haiku vs Opus, both on raw data with no context",
+    "a": {
+     "tag": "m1b-dev",
+     "condition": "raw-none"
+    },
+    "b": {
+     "tag": "m2-haiku-raw",
+     "condition": "raw-none"
+    }
+   },
+   {
+    "id": "context_for_haiku",
+    "label": "Haiku on raw data vs Haiku with context",
+    "a": {
+     "tag": "m2-haiku-raw",
+     "condition": "raw-none"
+    },
+    "b": {
+     "tag": "m2-haiku-medium",
+     "condition": "modeled-everything"
+    }
+   }
+  ],
+  "statistics": "The same as stats.py: paired bootstrap clustered by question (10,000 resamples, seed 20261221), the permutation p-value, and the exact bound next to any tie. Measures: usable answers (right, or asked or declined when it should), confidently wrong, cost per usable answer, SQL queries and median time. A difference is clear only when its 95% interval leaves out zero.\n",
+  "reading": [
+   "If Haiku's usable answers on raw data are clearly below Opus's on raw data, the small model needs the context more than the big one does, and the context closes the gap. The claim stands.",
+   "If the difference isn't clear, the model made no detectable difference on these questions with or without context. The write-up then drops \"the context mattered more than the model\" and says that instead.",
+   "If Haiku is clearly better on raw data, that is reported as found.",
+   "Either way, context_for_haiku reports how much the context did for the small model, next to the +22 points (95% interval -5 to +47) it did for Opus in m1b-dev."
+  ]
+ },
+ "comparisons": [
+  {
+   "id": "model_without_context",
+   "label": "Haiku vs Opus, both on raw data with no context",
+   "a": {
+    "tag": "m1b-dev",
+    "condition": "raw-none",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.6833333333333333,
+    "confidently_wrong": 0.1,
+    "cost_per_question": 0.08967666666666667,
+    "cost_per_right": 0.1312341463414634,
+    "median_s": 34.320499999999996,
+    "p95_s": 64.228,
+    "sql_per_question": 5.433333333333334,
+    "output_tokens": 2929.75
+   },
+   "b": {
+    "tag": "m2-haiku-raw",
+    "condition": "raw-none",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.5166666666666667,
+    "confidently_wrong": 0.16666666666666666,
+    "cost_per_question": 0.00639,
+    "cost_per_right": 0.01236774193548387,
+    "median_s": 28.356,
+    "p95_s": 65.948,
+    "sql_per_question": 9.866666666666667,
+    "output_tokens": 7354.883333333333
+   },
+   "vs": {
+    "unit": "question",
+    "a": "m1b-dev:raw-none",
+    "b": "m2-haiku-raw:raw-none",
+    "questions": 20,
+    "repeats": 3,
+    "boot": 10000,
+    "seed": 20261221,
+    "agreement": {
+     "same": 30,
+     "cells": 40
+    },
+    "measures": [
+     {
+      "key": "right",
+      "label": "Right answers",
+      "scale": "points",
+      "better": "higher",
+      "a": 0.6833333333333333,
+      "b": 0.5166666666666667,
+      "effect": -0.16666666666666663,
+      "lo": -0.36666666666666664,
+      "hi": 0.033333333333333326,
+      "p": 0.1689453125,
+      "p_method": "exact",
+      "wins": 3,
+      "losses": 8,
+      "ties": 9,
+      "verdict": "inconclusive",
+      "questions_needed": 57,
+      "if_runs_independent": {
+       "lo": -0.33333333333333337,
+       "hi": 0.0
+      }
+     },
+     {
+      "key": "confidently_wrong",
+      "label": "Confidently wrong",
+      "scale": "points",
+      "better": "lower",
+      "a": 0.1,
+      "b": 0.16666666666666666,
+      "effect": 0.06666666666666665,
+      "lo": 0.0,
+      "hi": 0.16666666666666666,
+      "p": 0.5,
+      "p_method": "exact",
+      "wins": 0,
+      "losses": 2,
+      "ties": 18,
+      "verdict": "inconclusive",
+      "questions_needed": 72,
+      "if_runs_independent": {
+       "lo": -0.05,
+       "hi": 0.18333333333333335
+      }
+     },
+     {
+      "key": "cost_per_right",
+      "label": "Cost per right answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.1312341463414634,
+      "b": 0.01236774193548387,
+      "effect": -0.9057582018074493,
+      "lo": -0.9284648451808917,
+      "hi": -0.8668087072377112,
+      "p": 4.999750012499375e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 15,
+      "losses": 2,
+      "ties": 3,
+      "verdict": "better",
+      "questions_needed": 1
+     },
+     {
+      "key": "cost_per_question",
+      "label": "Cost per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.08967666666666667,
+      "b": 0.006390000000000001,
+      "effect": -0.9287440062446567,
+      "lo": -0.9385208711433757,
+      "hi": -0.9163108018442588,
+      "p": 4.999750012499375e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 20,
+      "losses": 0,
+      "ties": 0,
+      "verdict": "better",
+      "questions_needed": 1
+     },
+     {
+      "key": "sql_per_question",
+      "label": "SQL queries per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 5.433333333333334,
+      "b": 9.866666666666667,
+      "effect": 0.8159509202453987,
+      "lo": 0.5111111111111111,
+      "hi": 1.1733333333333333,
+      "p": 4.999750012499375e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 1,
+      "losses": 19,
+      "ties": 0,
+      "verdict": "worse",
+      "questions_needed": 4
+     },
+     {
+      "key": "median_time",
+      "label": "Median time per answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 34.320499999999996,
+      "b": 28.356,
+      "effect": -0.17378826066053799,
+      "lo": -0.2696522290789549,
+      "hi": 0.15080257103719563,
+      "p": 0.28913554322283885,
+      "p_method": "20,000 random swaps",
+      "wins": 12,
+      "losses": 8,
+      "ties": 0,
+      "verdict": "inconclusive",
+      "questions_needed": 57
+     }
+    ]
+   },
+   "exact_worse": {
+    "losses": 8,
+    "upper": 0.6394574126925103
+   },
+   "exact_better": {
+    "wins": 3,
+    "upper": 0.37892682654531396
+   }
+  },
+  {
+   "id": "context_for_haiku",
+   "label": "Haiku on raw data vs Haiku with context",
+   "a": {
+    "tag": "m2-haiku-raw",
+    "condition": "raw-none",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.5166666666666667,
+    "confidently_wrong": 0.16666666666666666,
+    "cost_per_question": 0.00639,
+    "cost_per_right": 0.01236774193548387,
+    "median_s": 28.356,
+    "p95_s": 65.948,
+    "sql_per_question": 9.866666666666667,
+    "output_tokens": 7354.883333333333
+   },
+   "b": {
+    "tag": "m2-haiku-medium",
+    "condition": "modeled-everything",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.9,
+    "confidently_wrong": 0.0,
+    "cost_per_question": 0.0022083333333333334,
+    "cost_per_right": 0.002453703703703704,
+    "median_s": 10.917000000000002,
+    "p95_s": 21.85,
+    "sql_per_question": 2.183333333333333,
+    "output_tokens": 2554.366666666667
+   },
+   "vs": {
+    "unit": "question",
+    "a": "m2-haiku-raw:raw-none",
+    "b": "m2-haiku-medium:modeled-everything",
+    "questions": 20,
+    "repeats": 3,
+    "boot": 10000,
+    "seed": 20261221,
+    "agreement": {
+     "same": 31,
+     "cells": 40
+    },
+    "measures": [
+     {
+      "key": "right",
+      "label": "Right answers",
+      "scale": "points",
+      "better": "higher",
+      "a": 0.5166666666666667,
+      "b": 0.9,
+      "effect": 0.3833333333333333,
+      "lo": 0.13333333333333341,
+      "hi": 0.6166666666666667,
+      "p": 0.0093994140625,
+      "p_method": "exact",
+      "wins": 12,
+      "losses": 2,
+      "ties": 6,
+      "verdict": "better",
+      "questions_needed": 16,
+      "if_runs_independent": {
+       "lo": 0.2333333333333334,
+       "hi": 0.5333333333333332
+      }
+     },
+     {
+      "key": "confidently_wrong",
+      "label": "Confidently wrong",
+      "scale": "points",
+      "better": "lower",
+      "a": 0.16666666666666666,
+      "b": 0.0,
+      "effect": -0.16666666666666666,
+      "lo": -0.3333333333333333,
+      "hi": -0.03333333333333333,
+      "p": 0.125,
+      "p_method": "exact",
+      "wins": 4,
+      "losses": 0,
+      "ties": 16,
+      "verdict": "better",
+      "questions_needed": 34,
+      "if_runs_independent": {
+       "lo": -0.26666666666666666,
+       "hi": -0.08333333333333333
+      }
+     },
+     {
+      "key": "cost_per_right",
+      "label": "Cost per right answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.01236774193548387,
+      "b": 0.002453703703703704,
+      "effect": -0.801604551865376,
+      "lo": -0.8846733158519073,
+      "hi": -0.6750798329648735,
+      "p": 9.99950002499875e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 17,
+      "losses": 3,
+      "ties": 0,
+      "verdict": "better",
+      "questions_needed": 5
+     },
+     {
+      "key": "cost_per_question",
+      "label": "Cost per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.006390000000000001,
+      "b": 0.0022083333333333334,
+      "effect": -0.6544079290558165,
+      "lo": -0.7204036426285996,
+      "hi": -0.5639713408393039,
+      "p": 9.99950002499875e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 17,
+      "losses": 3,
+      "ties": 0,
+      "verdict": "better",
+      "questions_needed": 2
+     },
+     {
+      "key": "sql_per_question",
+      "label": "SQL queries per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 9.866666666666667,
+      "b": 2.183333333333333,
+      "effect": -0.7787162162162162,
+      "lo": -0.8228782287822878,
+      "hi": -0.7099056603773586,
+      "p": 4.999750012499375e-05,
+      "p_method": "20,000 random swaps",
+      "wins": 19,
+      "losses": 0,
+      "ties": 1,
+      "verdict": "better",
+      "questions_needed": 2
+     },
+     {
+      "key": "median_time",
+      "label": "Median time per answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 28.356,
+      "b": 10.917000000000002,
+      "effect": -0.6150021159542953,
+      "lo": -0.7019753310592599,
+      "hi": -0.42356627677679026,
+      "p": 0.000199990000499975,
+      "p_method": "20,000 random swaps",
+      "wins": 17,
+      "losses": 3,
+      "ties": 0,
+      "verdict": "better",
+      "questions_needed": 5
+     }
+    ]
+   },
+   "exact_worse": {
+    "losses": 2,
+    "upper": 0.31698271401908235
+   },
+   "exact_better": {
+    "wins": 12,
+    "upper": 0.8088099392746928
+   }
+  }
+ ]
+}

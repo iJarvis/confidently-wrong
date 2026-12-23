@@ -212,7 +212,7 @@ def screen(tag: str, qtext: dict[str, str]) -> dict | None:
     """The model screen whose baseline is this tag, as written by cw.bench.screen, trimmed for the page."""
     for path in sorted((ROOT / "eval" / "screens").glob("*.json")):
         res = json.loads(path.read_text())
-        if res["plan"]["baseline"]["tag"] != tag:
+        if res["plan"].get("baseline", {}).get("tag") != tag:
             continue
         configs = []
         for key, c in res["configs"].items():
@@ -226,6 +226,33 @@ def screen(tag: str, qtext: dict[str, str]) -> dict | None:
                 "repeats": res["plan"]["repeats"], "questions": res["configs"][next(iter(res["configs"]))]["runs"]
                 // res["plan"]["repeats"], "configs": configs}
     return None
+
+
+def agree(tag: str, cond: str) -> list[int]:
+    """[questions whose repeats all came out the same way, questions] for one setup."""
+    by = defaultdict(list)
+    for line in (ROOT / "eval" / "results" / tag / "graded.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if ST.condition(r) == cond:
+            by[r["question_id"]].append(r["grade"]["outcome"])
+    return [sum(len(set(v)) == 1 for v in by.values()), len(by)]
+
+
+def compare(tag: str) -> list[dict]:
+    """Screens that list comparisons between cells, where one cell is this tag, trimmed for the page."""
+    out = []
+    for path in sorted((ROOT / "eval" / "screens").glob("*.json")):
+        res = json.loads(path.read_text())
+        cs = [c for c in res.get("comparisons", []) if not c.get("missing")]
+        if not any(tag in (c["a"]["tag"], c["b"]["tag"]) for c in cs):
+            continue
+        side = lambda x: {k: x[k] for k in ("tag", "condition", "right", "confidently_wrong", "cost_per_right",
+                                           "median_s", "sql_per_question")} | {"agree": agree(x["tag"], x["condition"])}
+        out.append({"name": res["name"], "comparisons": [
+            {"id": c["id"], "label": c["label"], "a": side(c["a"]), "b": side(c["b"]),
+             "vs": {m["key"]: {k: m[k] for k in ("effect", "lo", "hi", "p", "verdict")} for m in c["vs"]["measures"]}}
+            for c in cs]})
+    return out
 
 
 def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
@@ -316,6 +343,7 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
             "questions": questions, "company": COMPANY, "story": story(graded, qs, summary, planted),
             "stats": ST.compare(graded, CONDITIONS[0]["id"], CONDITIONS[1]["id"]) if len(summary) == 2 else None,
             "screen": screen(tag, {q["id"]: q["text"] for q in qs}),
+            "compare": compare(tag),
             "issues": [{"title": i["title"], "description": i["description"]} for k, i in planted.items()
                        if k.startswith("pi.") or any(k in q.get("planted_issues", []) for q in qs)],
             "counts": {"questions": len(questions), "repeats": max(r["repeat"] for r in graded)}}
