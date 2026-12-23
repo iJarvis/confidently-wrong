@@ -331,7 +331,7 @@ def main() -> None:
     runs = [json.loads(line) for line in (out / "runs.jsonl").read_text().splitlines()]
     qs = Q.load(a.split)
     by_q = {q["id"]: q for q in qs}
-    planted = Q.planted()
+    planted = Q.planted(Q.DEFAULT_WORLD.get(a.split, "v1"))
     with ThreadPoolExecutor(a.concurrency) as pool:
         graded = list(pool.map(lambda r: grade_run(by_q[r["question_id"]], r, planted), runs))
     graded.sort(key=lambda r: r["run_id"])

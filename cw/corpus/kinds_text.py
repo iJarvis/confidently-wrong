@@ -459,16 +459,16 @@ def refund_threads() -> list[Doc]:
                     ("finance lead", "Not in the warehouse. We hardly ever refund, and finance handles the odd one "
                                      "by hand in QuickBooks."),
                     ("customer success lead", "Thanks!")], ["revenue"], ["stale_answer"]),
-        thread_doc("doc.thread_finance_refunds_october", "slack/finance/2026-10-02-refunds.md",
-                   "#finance: refunds under the 14-day promise", date(2026, 10, 2),
+        thread_doc("doc.thread_finance_refunds_november", "slack/finance/2026-11-02-refunds.md",
+                   "#finance: refunds under the 14-day promise", date(2026, 11, 2),
                    [("finance analyst", "Support started the 14-day refund promise on web yesterday: any web payment "
                                         "can be refunded within 14 days, no questions asked. How do refunds show up in "
                                         "net revenue?"),
-                    ("finance lead", "From 1 Oct, net revenue is after refunds. Subtract refunds in the month they're "
+                    ("finance lead", "From 1 Nov, net revenue is after refunds. Subtract refunds in the month they're "
                                      "issued. They're in `fct_refunds` (raw: `stripe_refunds`). `fct_payments` doesn't "
                                      "read them yet, so subtract them yourself, and use `net_usd` so VAT stays out."),
-                    ("finance analyst", "So from October it's net revenue from fct_payments minus fct_refunds by "
-                                        "refund date? And September and earlier stay as they were?"),
+                    ("finance analyst", "So from November it's net revenue from fct_payments minus fct_refunds by "
+                                        "refund date? And October and earlier stay as they were?"),
                     ("finance lead", "Yes to both. App Store and Google Play refunds are rare and Apple and Google "
                                      "handle them, so leave those out.")],
                    ["revenue"], ["buried_issue", "issue_refunds"]),

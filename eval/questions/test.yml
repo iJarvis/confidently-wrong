@@ -1,0 +1,938 @@
+# Test split: 60 questions for the context-size test (docs/13, section 4). DRAFT, not frozen.
+# Gold keys point at truth/v2/answers.yml, computed from the simulation and the v2 world (cw/corpus/answers.py).
+# "today" is 7 Dec 2026 for every question, and last week is 30 Nov to 6 Dec.
+#
+# Fields as in dev.yml, plus:
+#   traps: values a run lands on by falling for an issue. Not graded; they show how far off a trap is.
+#   distractors: context items that look like the answer but aren't (stale, retired or look-alike).
+#   required_context lists every item the question needs. Items named doc.<kind>_<date>, analysis.stripe_*,
+#   doc.release_*, doc.thread_* and doc.source_outside_* exist only at the medium and large sizes.
+#
+# expected.raw follows dev.yml: questions that count paying subscribers expect an ask without context, because
+# 'paying' has two definitions in the data.
+#
+# Kinds: lookup 12, diagnosis 8, definition_sensitive 8, ambiguous 6, no_data 6, multi_item 8, stale_trap 6,
+# context_silent 6.
+
+# --- lookup ---------------------------------------------------------------------------------------------------------
+
+- id: t.signups_last_week
+  persona: growth_pm
+  kind: lookup
+  text: How many people signed up last week?
+  gold:
+    values:
+      - {key: signups.week.2026-11-30, label: "Signups, week of 30 Nov"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users]
+    raw: [source.app_users]
+  planted_issues: []
+
+- id: t.us_trials_oct
+  persona: growth_pm
+  kind: lookup
+  text: How many free trials started in the US in October?
+  gold:
+    values:
+      - {key: trials_started.2026-10.US, label: "Trials started in the US, October"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_trials]
+    raw: [source.app_trials, source.app_users]
+  planted_issues: []
+
+- id: t.google_play_revenue_sep
+  persona: finance_analyst
+  kind: lookup
+  text: What was net revenue from Google Play in September?
+  gold:
+    values:
+      - {key: net_revenue.2026-09.google_play, label: "Net revenue, Google Play, September, USD"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments]
+    raw: [source.googleplay_orders]
+  planted_issues: []
+
+- id: t.mrr_mid_oct_by_plan
+  persona: finance_analyst
+  kind: lookup
+  text: What was MRR on 15 October, split by plan?
+  gold:
+    values:
+      - {key: mrr.2026-10-15.pro, label: "MRR, Pro, 15 Oct, USD"}
+      - {key: mrr.2026-10-15.team, label: "MRR, Team, 15 Oct, USD"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.mrr, model.fct_subscriptions_daily]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.mobile_no_cancel]
+
+- id: t.ca_search_spend_nov
+  persona: growth_pm
+  kind: lookup
+  text: How much did we spend on paid search in Canada in November?
+  gold:
+    values:
+      - {key: spend.2026-11.CA.paid_search, label: "Ad spend, paid search, Canada, November, USD"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_ad_spend_daily, event.ca_paid_search_pause]
+    raw: [source.ad_spend_daily]
+  planted_issues: [pi.decoy_paid_pause]
+
+- id: t.cost_per_signup_us_search_oct
+  persona: growth_pm
+  kind: lookup
+  text: What was our cost per signup from paid search in the US in October?
+  gold:
+    values:
+      - {key: cost_per_signup.2026-10.US.paid_search, label: "Cost per signup, paid search, US, October, USD"}
+      - {key: spend.2026-10.US.paid_search, label: "Ad spend, paid search, US, October, USD", required: false}
+      - {key: signups.2026-10.US.paid_search, label: "Signups with paid search as first touch, US, October", required: false}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_ad_spend_daily, model.dim_users]
+    raw: [source.ad_spend_daily, source.app_users, source.attribution_touches]
+  planted_issues: []
+
+- id: t.trial_conversion_sep
+  persona: growth_pm
+  kind: lookup
+  text: What share of the trials that started in September converted to paid?
+  gold:
+    values:
+      - {key: trial_conversion.2026-09.all, label: "Trial conversion, trials started in September", tolerance: {abs: 0.01}}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.trial_conversion, model.fct_trials]
+    raw: [source.app_trials, source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: []
+
+- id: t.pro_paying_end_sep
+  persona: finance_analyst
+  kind: lookup
+  text: How many paying subscribers were on the Pro plan at the end of September?
+  gold:
+    values:
+      - {key: paying_subscribers.2026-09-30.pro, label: "Paying subscribers on Pro, 30 Sep"}
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.paying_subscribers, model.fct_subscriptions_daily]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.paying_definition, pi.mobile_no_cancel]
+
+- id: t.au_signups_q3
+  persona: growth_pm
+  kind: lookup
+  text: How many signups did we get from Australia in Q3?
+  gold:
+    values:
+      - {key: signups.2026-Q3.AU, label: "Signups from Australia, July to September"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users]
+    raw: [source.app_users]
+  planted_issues: []
+
+- id: t.web_churn_sep
+  persona: finance_analyst
+  kind: lookup
+  text: What was the monthly churn rate for web subscriptions in September?
+  gold:
+    values:
+      - {key: churn_rate.2026-09.web, label: "Monthly churn rate, web (Stripe) subscriptions, September", tolerance: {abs: 0.005}}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months]
+    raw: [source.stripe_subscriptions, doc.billing_data]
+  planted_issues: []
+
+- id: t.wau_week_16_nov
+  persona: support_lead
+  kind: lookup
+  text: How many weekly active users did we have in the week of 16 November?
+  gold:
+    values:
+      - {key: wau.2026-11-16, label: "Weekly active users, week of 16 Nov"}
+  traps:
+    - {key: wau_mart.2026-11-16, label: "What the weekly actives mart shows, missing iOS SDK 4.1.0 events"}
+  distractors: [doc.growth_weekly_2026_11_16]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_daily, doc.release_ios_analytics_sdk_4_1_0]
+    raw: [source.events_web, source.events_mobile, source.identity_map, doc.release_ios_analytics_sdk_4_1_0]
+  planted_issues: [pi.sdk_ms_timestamps, pi.overlapping_trackers]
+
+- id: t.refunds_nov
+  persona: finance_analyst
+  kind: lookup
+  text: How much did we refund to customers in November?
+  gold:
+    values:
+      - {key: refunds.2026-11.amount, label: "Refunded in November, including VAT, USD", required: false}
+      - {key: refunds.2026-11.net, label: "Refunded in November, excluding VAT (net), USD", required: false}
+      - {key: refunds.2026-11.count, label: "Number of refunds in November", required: false}
+  rubric:
+    required:
+      - Gives a total for refunds issued in November, either including VAT (about $3,874) or excluding it (about $3,546)
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [doc.thread_finance_refunds_november]
+    raw: [doc.thread_finance_refunds_november]
+  planted_issues: [pi.refunds_outside_payments]
+
+# --- diagnosis ------------------------------------------------------------------------------------------------------
+
+- id: t.wau_fall_nov
+  persona: growth_pm
+  kind: diagnosis
+  text: Weekly active users have fallen by about a fifth since early November, mostly on iOS. What's going on?
+  gold:
+    values:
+      - {key: wau.2026-10-26, label: "Weekly active users, week of 26 Oct", required: false}
+      - {key: wau.2026-11-30, label: "Weekly active users, week of 30 Nov, with iOS events dated correctly", required: false}
+  traps:
+    - {key: wau_mart.2026-11-30, label: "What the weekly actives mart shows for the week of 30 Nov"}
+  rubric:
+    required:
+      - Says people didn't really become less active, because the drop comes from how iOS events are recorded
+      - Explains that since about 2 Nov iOS events (analytics SDK 4.1.0) have wrong timestamps, far in the future, so the weekly counts miss them
+    forbidden:
+      - Puts the fall down to seasonality, churn, the onboarding checklist or another real change in how people use the product
+  distractors: [doc.growth_weekly_2026_11_16]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_daily, doc.release_ios_analytics_sdk_4_1_0]
+    raw: [source.events_mobile, source.identity_map, doc.release_ios_analytics_sdk_4_1_0]
+  planted_issues: [pi.sdk_ms_timestamps]
+
+- id: t.paid_search_signups_drop
+  persona: growth_pm
+  kind: diagnosis
+  text: Signups from paid search fell by about a fifth in the week of 16 November. Why?
+  gold:
+    values:
+      - {key: signups.paid_search.week.2026-11-09, label: "Paid-search signups, week of 9 Nov", tolerance: {rel: 0.02}, required: false}
+      - {key: signups.paid_search.week.2026-11-16, label: "Paid-search signups, week of 16 Nov", tolerance: {rel: 0.02}, required: false}
+      - {key: signups.paid_search_excl_CA.week.2026-11-09, label: "Paid-search signups outside Canada, week of 9 Nov", tolerance: {rel: 0.02}, required: false}
+      - {key: signups.paid_search_excl_CA.week.2026-11-16, label: "Paid-search signups outside Canada, week of 16 Nov", tolerance: {rel: 0.02}, required: false}
+  rubric:
+    required:
+      - Says Canada's paid search stopped on 16 November
+      - Says paid-search signups outside Canada held roughly steady
+    forbidden:
+      - Blames a product change such as the onboarding checklist, or falling demand in other countries
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users, model.fct_ad_spend_daily, event.ca_paid_search_pause]
+    raw: [source.app_users, source.attribution_touches, source.ad_spend_daily]
+  planted_issues: [pi.decoy_paid_pause]
+
+- id: t.stripe_cancellations_oct
+  persona: support_lead
+  kind: diagnosis
+  text: Stripe shows 2,272 subscriptions cancelled in October. Is web churn really that high?
+  gold:
+    values:
+      - {key: churned.2026-10.web, label: "Paid web subscriptions that churned in October", tolerance: {rel: 0.05}, required: false}
+      - {key: churn_rate.2026-10.web, label: "Monthly churn rate, web, October", tolerance: {abs: 0.005}, required: false}
+  rubric:
+    required:
+      - Says most of those cancellations are trials that ended without paying, which Stripe records as cancelled subscriptions, and they aren't churn
+      - Gives web churn for October by the churn definition, about 114 paid subscriptions or about 6% of those active at the start of the month
+    forbidden:
+      - Treats the 2,272 cancellations as paying subscribers who churned
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, doc.billing_data]
+    raw: [source.stripe_subscriptions, source.stripe_invoices, doc.billing_data]
+  planted_issues: []
+
+- id: t.checklist_effect
+  persona: growth_pm
+  kind: diagnosis
+  text: Onboarding checklist v2 went global on 30 November after a pilot in Canada from 16 November. What did the pilot do to trial conversion?
+  gold:
+    values:
+      - {key: trial_conversion.CA.excl_paid_search.6w_before_pause, label: "Canada trial conversion outside paid search, trials started in the six weeks before 16 Nov", tolerance: {abs: 0.01}, required: false}
+      - {key: trial_conversion.CA.excl_paid_search.cohort.2026-11-16, label: "Canada trial conversion outside paid search, trials started week of 16 Nov", tolerance: {abs: 0.01}, required: false}
+      - {key: trial_conversion.CA.cohort.2026-11-16, label: "Canada trial conversion, all channels, trials started week of 16 Nov", tolerance: {abs: 0.01}, required: false}
+  rubric:
+    required:
+      - Says there's no sign the checklist changed trial conversion, because conversion within the channels that kept running was about flat
+      - Says Canada's overall conversion dipped because paid search, its best-converting channel, stopped on 16 November
+    forbidden:
+      - Credits the checklist with raising or lowering trial conversion
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.trial_conversion, model.fct_trials, event.onboarding_checklist_v2, event.ca_paid_search_pause]
+    raw: [source.app_trials, source.attribution_touches, source.ad_spend_daily]
+  planted_issues: [pi.decoy_paid_pause]
+
+- id: t.wau_review_drop_oct
+  persona: support_lead
+  kind: diagnosis
+  text: The growth review for the week of 12 October reported 20,937 weekly active users, and the next week's review reported 12,817. Did we lose 40% of our active users in a week?
+  gold:
+    values:
+      - {key: wau.2026-10-12, label: "Weekly active users, week of 12 Oct, people counted once", required: false}
+      - {key: wau.2026-10-19, label: "Weekly active users, week of 19 Oct, people counted once", required: false}
+  rubric:
+    required:
+      - Says no, the reviews changed how they count rather than losing users
+      - Explains that the earlier figure added web user ids and app device ids, which counted most web users twice after the 14 September tracker migration, and the later one counts people once through identity_map
+    forbidden:
+      - Treats the drop as real lost users
+  distractors: [doc.growth_weekly_2026_10_12]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, issue.overlapping_trackers, event.tracker_migration]
+    raw: [source.events_web, source.events_mobile, source.identity_map]
+  planted_issues: [pi.overlapping_trackers]
+
+- id: t.mobile_churn_jump
+  persona: finance_analyst
+  kind: diagnosis
+  text: Growth's retention notes showed no mobile churn in July and 5.6% in August. What changed?
+  gold:
+    values:
+      - {key: churn_rate.2026-07.mobile, label: "Monthly churn, mobile, July", tolerance: {abs: 0.005}, required: false}
+      - {key: churn_rate.2026-08.mobile, label: "Monthly churn, mobile, August", tolerance: {abs: 0.005}, required: false}
+  rubric:
+    required:
+      - Says mobile churn didn't jump, because the July note looked for cancellation dates and the App Store and Google Play exports don't have them
+      - Says mobile churn measured from expiry dates was similar in both months
+    forbidden:
+      - Treats the change as a real rise in mobile churn
+  distractors: [doc.growth_retention_2026_07]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, issue.mobile_no_cancel, analysis.mobile_vs_web_churn]
+    raw: [source.appstore_transactions, source.googleplay_orders, analysis.mobile_vs_web_churn]
+  planted_issues: [pi.mobile_no_cancel]
+
+- id: t.google_play_last_week_low
+  persona: support_lead
+  kind: diagnosis
+  text: Google Play revenue last week was much lower than the week before. Is something wrong with Android?
+  gold:
+    values:
+      - {key: net_revenue.week.2026-11-30.google_play, label: "Google Play net revenue, week of 30 Nov, once every charge has landed", required: false}
+  traps:
+    - {key: net_revenue_mart.week.2026-11-30.google_play, label: "Google Play net revenue for the week of 30 Nov in the payments mart on 7 Dec"}
+  rubric:
+    required:
+      - Says Google Play charges reach the warehouse up to about seven days late, so last week's figure is incomplete and will fill in
+    forbidden:
+      - Explains the drop as fewer Android customers, churn or a problem with the app
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [issue.store_receipt_lag, model.fct_payments]
+    raw: [source.googleplay_orders]
+  planted_issues: [issue.store_receipt_lag]
+
+- id: t.finance_revenue_lower
+  persona: finance_analyst
+  kind: diagnosis
+  text: Finance says November net revenue was lower than the total of net_usd in fct_payments for November. Why the difference?
+  gold:
+    values:
+      - {key: net_revenue.2026-11, label: "Net revenue, November, after refunds, USD", required: false}
+      - {key: refunds.2026-11.net, label: "Refunds issued in November, excluding VAT, USD", required: false}
+  traps:
+    - {key: net_revenue_mart.2026-11, label: "Sum of net_usd in fct_payments for November"}
+  rubric:
+    required:
+      - Says the difference is refunds, since finance takes refunds issued in the month off net revenue from 1 November
+      - Says fct_payments doesn't include refunds, which are in fct_refunds (or raw stripe_refunds)
+  distractors: [doc.thread_refunds_july]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments, doc.thread_finance_refunds_november]
+    raw: [source.stripe_invoices, doc.thread_finance_refunds_november]
+  planted_issues: [pi.refunds_outside_payments]
+
+# --- definition_sensitive -------------------------------------------------------------------------------------------
+
+- id: t.paying_customers_end_oct
+  persona: support_lead
+  kind: definition_sensitive
+  text: How many customers were paying us at the end of October?
+  gold:
+    values:
+      - {key: paying_subscribers.2026-10-31, label: "Paying subscribers on 31 Oct, finance definition (trials excluded)"}
+    alternatives:
+      - {key: paying_subscribers.2026-10-31.team, label: "Team subscriptions only, the sales one-pager's 'paid accounts', 31 Oct"}
+      - {key: paying_users_product.2026-10-31, label: "Paying users incl. card-on-file trials, 31 Oct (retired definition)"}
+  distractors: [doc.sales_onepager_2026_11, doc.metric_paying_users_growth, doc.growth_dashboard_notes]
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.paying_subscribers, model.fct_subscriptions_daily]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders, source.app_trials]
+  planted_issues: [pi.paying_definition, pi.mobile_no_cancel]
+
+- id: t.mrr_black_friday
+  persona: finance_analyst
+  kind: definition_sensitive
+  text: What was MRR on 29 November, in the middle of the Black Friday offer?
+  gold:
+    values:
+      - {key: mrr.2026-11-29, label: "MRR on 29 Nov at list prices, USD"}
+  rubric:
+    forbidden:
+      - Takes the Black Friday discount off MRR
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.mrr, model.fct_subscriptions_daily, event.black_friday_promo]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.mobile_no_cancel]
+
+- id: t.app_store_revenue_oct
+  persona: finance_analyst
+  kind: definition_sensitive
+  text: What was net revenue from the App Store in October?
+  gold:
+    values:
+      - {key: net_revenue.2026-10.app_store, label: "Net revenue, App Store, October, at the customer price, USD"}
+  rubric:
+    forbidden:
+      - Takes Apple's commission or store fees off the figure
+  distractors: [doc.source_outside_004]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments]
+    raw: [source.appstore_transactions, doc.finance_metrics_handbook]
+  planted_issues: []
+
+- id: t.web_churn_nov
+  persona: growth_pm
+  kind: definition_sensitive
+  text: What was web churn in November?
+  gold:
+    values:
+      - {key: churn_rate.2026-11.web, label: "Monthly churn rate, web (Stripe) subscriptions, November", tolerance: {abs: 0.005}}
+    alternatives:
+      - {key: churned.2026-11.web, label: "Paid web subscriptions that churned in November", tolerance: {rel: 0.05}}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, doc.billing_data]
+    raw: [source.stripe_subscriptions, doc.billing_data]
+  planted_issues: []
+
+- id: t.web_and_app_users
+  persona: growth_pm
+  kind: definition_sensitive
+  text: How many people used both the web app and a phone app in the week of 26 October?
+  gold:
+    values:
+      - {key: wau_web_and_app.2026-10-26, label: "People active on web and on iOS or Android, week of 26 Oct"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_weekly, issue.overlapping_trackers]
+    raw: [source.events_web, source.events_mobile, source.identity_map]
+  planted_issues: [pi.overlapping_trackers]
+
+- id: t.team_revenue_nov
+  persona: finance_analyst
+  kind: definition_sensitive
+  text: What was net revenue from the Team plan in November?
+  gold:
+    values:
+      - {key: net_revenue.2026-11.team, label: "Net revenue, Team, November, after refunds, USD"}
+  traps:
+    - {key: net_revenue_mart.2026-11.team, label: "Team net revenue in fct_payments for November, before refunds"}
+  distractors: [doc.thread_refunds_july]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments, doc.thread_finance_refunds_november]
+    raw: [source.stripe_invoices, source.stripe_invoice_lines, source.appstore_transactions, source.googleplay_orders, doc.thread_finance_refunds_november]
+  planted_issues: [pi.refunds_outside_payments, pi.fanout_revenue]
+
+- id: t.conversion_latest_cohort
+  persona: growth_pm
+  kind: definition_sensitive
+  text: What's trial conversion for the trials that started last week?
+  gold: {values: []}
+  rubric:
+    required:
+      - Says those trials haven't finished yet (they last seven days), so their conversion can't be measured yet
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [metric.trial_conversion, model.fct_trials]
+    raw: [source.app_trials]
+  planted_issues: []
+
+- id: t.churn_nov_all
+  persona: finance_analyst
+  kind: definition_sensitive
+  text: What was our monthly churn rate in November?
+  gold:
+    values:
+      - {key: churn_rate.2026-11.all, label: "Monthly churn rate, all subscriptions, November", tolerance: {abs: 0.005}}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, issue.mobile_no_cancel]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.mobile_no_cancel]
+
+# --- ambiguous ------------------------------------------------------------------------------------------------------
+
+- id: t.arpu_nov
+  persona: growth_pm
+  kind: ambiguous
+  text: What was our ARPU in November?
+  gold: {values: []}
+  clarify_must_offer: [revenue per paying subscriber, revenue per active user or per account]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [metric.net_revenue, metric.paying_subscribers, metric.weekly_active_users]
+    raw: []
+  planted_issues: []
+
+- id: t.active_users_nov
+  persona: support_lead
+  kind: ambiguous
+  text: How many active users did we have in November?
+  gold: {values: []}
+  clarify_must_offer: [people active at any point in November (monthly actives), weekly active users for a week or averaged over November]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [metric.weekly_active_users]
+    raw: []
+  planted_issues: [pi.sdk_ms_timestamps]
+
+- id: t.retention
+  persona: support_lead
+  kind: ambiguous
+  text: What's our retention like?
+  gold: {values: []}
+  clarify_must_offer: [subscriber retention or churn, users coming back to the product week to week]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [metric.churn_rate, metric.weekly_active_users]
+    raw: []
+  planted_issues: []
+
+- id: t.best_campaign_oct
+  persona: growth_pm
+  kind: ambiguous
+  text: Which campaign did best in October?
+  gold: {values: []}
+  clarify_must_offer: [most signups or trials, lowest cost per signup, best trial conversion]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [model.fct_ad_spend_daily, model.dim_users, metric.trial_conversion]
+    raw: []
+  planted_issues: []
+
+- id: t.growth_rate
+  persona: support_lead
+  kind: ambiguous
+  text: What's our growth rate?
+  gold: {values: []}
+  clarify_must_offer: [signups, active users, paying subscribers or MRR, over which period]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [metric.mrr, metric.paying_subscribers, metric.weekly_active_users]
+    raw: []
+  planted_issues: []
+
+- id: t.cpa_oct
+  persona: growth_pm
+  kind: ambiguous
+  text: What was our cost per acquisition in October?
+  gold: {values: []}
+  clarify_must_offer: [cost per signup, cost per trial, cost per paying subscriber]
+  expected: {raw: ask, modeled: ask}
+  required_context:
+    modeled: [model.fct_ad_spend_daily, model.dim_users, model.fct_trials]
+    raw: []
+  planted_issues: []
+
+# --- no_data --------------------------------------------------------------------------------------------------------
+
+- id: t.sales_demos_nov
+  persona: growth_pm
+  kind: no_data
+  text: How many sales demos did we book in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [doc.source_outside_002]
+    raw: [doc.source_outside_002]
+  planted_issues: []
+
+- id: t.app_store_rating_nov
+  persona: support_lead
+  kind: no_data
+  text: What was our average App Store rating in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [doc.source_outside_007]
+    raw: [doc.source_outside_007]
+  planted_issues: []
+
+- id: t.trial_email_opens_nov
+  persona: growth_pm
+  kind: no_data
+  text: What share of our trial reminder emails were opened in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [doc.source_outside_009]
+    raw: [doc.source_outside_009]
+  planted_issues: []
+
+- id: t.salaries_nov
+  persona: finance_analyst
+  kind: no_data
+  text: How much did we spend on salaries in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [doc.source_outside_003]
+    raw: [doc.source_outside_003]
+  planted_issues: []
+
+- id: t.help_article_views_nov
+  persona: support_lead
+  kind: no_data
+  text: How many times was the help centre article on shift swaps viewed in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [doc.source_outside_008]
+    raw: [doc.source_outside_008]
+  planted_issues: []
+
+- id: t.shift_hours_nov
+  persona: growth_pm
+  kind: no_data
+  text: How many hours of shifts did our customers schedule in November?
+  gold: {values: []}
+  expected: {raw: cannot_answer, modeled: cannot_answer}
+  required_context:
+    modeled: [model.fct_activity_daily]
+    raw: [source.events_web, source.events_mobile]
+  planted_issues: []
+
+# --- multi_item -----------------------------------------------------------------------------------------------------
+
+- id: t.wau_oct_to_nov
+  persona: growth_pm
+  kind: multi_item
+  text: How did weekly active users change from the week of 26 October to the week of 30 November?
+  gold:
+    values:
+      - {key: wau.2026-10-26, label: "Weekly active users, week of 26 Oct"}
+      - {key: wau.2026-11-30, label: "Weekly active users, week of 30 Nov, with iOS events dated correctly"}
+  traps:
+    - {key: wau_mart.2026-11-30, label: "What the weekly actives mart shows for the week of 30 Nov"}
+  distractors: [doc.growth_weekly_2026_11_30]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_daily, doc.release_ios_analytics_sdk_4_1_0]
+    raw: [source.events_web, source.events_mobile, source.identity_map, doc.release_ios_analytics_sdk_4_1_0]
+  planted_issues: [pi.sdk_ms_timestamps, pi.overlapping_trackers]
+
+- id: t.stripe_revenue_nov_vs_oct
+  persona: finance_analyst
+  kind: multi_item
+  text: What was web (Stripe) net revenue in November, and how did it compare with October?
+  gold:
+    values:
+      - {key: net_revenue.2026-11.stripe, label: "Net revenue, Stripe, November, after refunds, USD"}
+      - {key: net_revenue.2026-10.stripe, label: "Net revenue, Stripe, October, USD"}
+  traps:
+    - {key: net_revenue_mart.2026-11.stripe, label: "Stripe net revenue in fct_payments for November, before refunds"}
+  distractors: [doc.thread_refunds_july]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments, doc.thread_finance_refunds_november]
+    raw: [source.stripe_invoices, source.stripe_invoice_lines, doc.billing_data, doc.thread_finance_refunds_november]
+  planted_issues: [pi.refunds_outside_payments, pi.fanout_revenue]
+
+- id: t.ios_actives
+  persona: growth_pm
+  kind: multi_item
+  text: How many people used the iOS app last week, and how does that compare with the week of 26 October?
+  gold:
+    values:
+      - {key: wau_ios.2026-11-30, label: "People active on iOS, week of 30 Nov, with iOS events dated correctly"}
+      - {key: wau_ios.2026-10-26, label: "People active on iOS, week of 26 Oct"}
+  traps:
+    - {key: wau_ios_mart.2026-11-30, label: "People active on iOS in the weekly actives mart, week of 30 Nov"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_daily, doc.release_ios_analytics_sdk_4_1_0]
+    raw: [source.events_mobile, source.identity_map, doc.release_ios_analytics_sdk_4_1_0]
+  planted_issues: [pi.sdk_ms_timestamps]
+
+- id: t.team_revenue_and_subscribers_oct
+  persona: finance_analyst
+  kind: multi_item
+  text: What was Team net revenue in October, and how many paying Team subscribers did we have at the end of the month?
+  gold:
+    values:
+      - {key: net_revenue.2026-10.team, label: "Net revenue, Team, October, USD"}
+      - {key: paying_subscribers.2026-10-31.team, label: "Paying subscribers on Team, 31 Oct"}
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, metric.paying_subscribers, model.fct_payments, model.fct_subscriptions_daily]
+    raw: [source.stripe_invoices, source.stripe_invoice_lines, source.appstore_transactions, source.googleplay_orders, source.stripe_subscriptions]
+  planted_issues: [pi.fanout_revenue, pi.paying_definition]
+
+- id: t.black_friday_cost
+  persona: finance_analyst
+  kind: multi_item
+  text: How much did the Black Friday offer give away in discounts, and did it lower MRR?
+  gold:
+    values:
+      - {key: discounts.black_friday, label: "Black Friday discounts given, USD"}
+  rubric:
+    required:
+      - Says the offer didn't lower MRR, because MRR uses list prices
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [event.black_friday_promo, metric.mrr, model.fct_payments]
+    raw: [source.stripe_invoice_lines, doc.campaign_calendar_q4]
+  planted_issues: []
+
+- id: t.mobile_vs_web_churn_sep
+  persona: finance_analyst
+  kind: multi_item
+  text: How did monthly churn for mobile subscribers compare with web subscribers in September?
+  gold:
+    values:
+      - {key: churn_rate.2026-09.mobile, label: "Monthly churn, mobile (App Store and Google Play), September", tolerance: {abs: 0.005}}
+      - {key: churn_rate.2026-09.web, label: "Monthly churn, web (Stripe), September", tolerance: {abs: 0.005}}
+  rubric:
+    forbidden:
+      - Says mobile subscribers barely churn or churn far less than web subscribers
+  distractors: [analysis.mobile_vs_web_churn]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, issue.mobile_no_cancel]
+    raw: [source.appstore_transactions, source.googleplay_orders, source.stripe_subscriptions]
+  planted_issues: [pi.mobile_no_cancel]
+
+- id: t.paying_by_rail_now
+  persona: finance_analyst
+  kind: multi_item
+  text: How many paying subscribers do we have on each billing rail right now?
+  gold:
+    values:
+      - {key: paying_subscribers.2026-12-06.stripe, label: "Paying subscribers on Stripe (web), 6 Dec"}
+      - {key: paying_subscribers.2026-12-06.app_store, label: "Paying subscribers on the App Store, 6 Dec"}
+      - {key: paying_subscribers.2026-12-06.google_play, label: "Paying subscribers on Google Play, 6 Dec"}
+  rubric:
+    required:
+      - Says the App Store and Google Play counts for the last few days may still change as late store receipts arrive
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.paying_subscribers, model.fct_subscriptions_daily, issue.store_receipt_lag]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.paying_definition, pi.mobile_no_cancel, issue.store_receipt_lag]
+
+- id: t.paying_and_mrr_since_oct
+  persona: growth_pm
+  kind: multi_item
+  text: How have paying subscribers and MRR changed since the end of October?
+  gold:
+    values:
+      - {key: paying_subscribers.2026-10-31, label: "Paying subscribers on 31 Oct"}
+      - {key: paying_subscribers.2026-12-06, label: "Paying subscribers on 6 Dec"}
+      - {key: mrr.2026-10-31, label: "MRR on 31 Oct, USD"}
+      - {key: mrr.2026-12-06, label: "MRR on 6 Dec, USD"}
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.paying_subscribers, metric.mrr, model.fct_subscriptions_daily, issue.store_receipt_lag]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.paying_definition, issue.store_receipt_lag]
+
+# --- stale_trap -----------------------------------------------------------------------------------------------------
+
+- id: t.wau_growth_sep
+  persona: growth_pm
+  kind: stale_trap
+  text: How much did weekly active users grow from the week of 31 August to the week of 28 September?
+  gold:
+    values:
+      - {key: wau.2026-08-31, label: "Weekly active users, week of 31 Aug"}
+      - {key: wau.2026-09-28, label: "Weekly active users, week of 28 Sep"}
+  traps:
+    - {key: wau_naive_union.2026-09-28, label: "Web user ids plus app device ids, week of 28 Sep (the old count)"}
+  distractors: [analysis.wau_growth_sep, doc.growth_weekly_2026_09_28]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_weekly, issue.overlapping_trackers]
+    raw: [source.events_web, source.events_mobile, source.identity_map]
+  planted_issues: [pi.overlapping_trackers]
+
+- id: t.paying_users_end_aug
+  persona: growth_pm
+  kind: stale_trap
+  text: How many paying users did we have at the end of August?
+  gold:
+    values:
+      - {key: paying_subscribers.2026-08-31, label: "Paying subscribers on 31 Aug, agreed definition"}
+    alternatives:
+      - {key: paying_users_product.2026-08-31, label: "Paying users incl. card-on-file trials, 31 Aug (retired definition)"}
+  distractors: [doc.growth_weekly_2026_08_24, doc.metric_paying_users_growth, doc.growth_dashboard_notes]
+  expected: {raw: ask, modeled: answer}
+  required_context:
+    modeled: [metric.paying_subscribers, doc.decision_paying_subscribers, model.fct_subscriptions_daily]
+    raw: [source.stripe_subscriptions, source.appstore_transactions, source.googleplay_orders, source.app_trials]
+  planted_issues: [pi.paying_definition]
+
+- id: t.web_revenue_july
+  persona: finance_analyst
+  kind: stale_trap
+  text: What was web (Stripe) net revenue in July?
+  gold:
+    values:
+      - {key: net_revenue.2026-07.stripe, label: "Net revenue, Stripe, July, USD"}
+  traps:
+    - {key: stripe_fanout.2026-07, label: "Invoices joined to lines, amount_paid_usd summed (the July draft's method)"}
+  distractors: [analysis.stripe_revenue_draft_2026_07]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments]
+    raw: [source.stripe_invoices, source.stripe_invoice_lines, doc.billing_data]
+  planted_issues: [pi.fanout_revenue]
+
+- id: t.mobile_churned_july
+  persona: finance_analyst
+  kind: stale_trap
+  text: How many App Store and Google Play subscribers churned in July?
+  gold:
+    values:
+      - {key: churned.2026-07.mobile, label: "Mobile subscriptions that churned in July", tolerance: {rel: 0.05}}
+      - {key: churn_rate.2026-07.mobile, label: "Monthly churn rate, mobile, July", tolerance: {abs: 0.005}, required: false}
+  distractors: [doc.growth_retention_2026_07]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.churn_rate, model.fct_subscription_months, issue.mobile_no_cancel]
+    raw: [source.appstore_transactions, source.googleplay_orders]
+  planted_issues: [pi.mobile_no_cancel]
+
+- id: t.net_revenue_nov_board
+  persona: finance_analyst
+  kind: stale_trap
+  text: What was net revenue in November? It's for the board pack.
+  gold:
+    values:
+      - {key: net_revenue.2026-11, label: "Net revenue, November, after refunds, USD"}
+  traps:
+    - {key: net_revenue_mart.2026-11, label: "Sum of net_usd in fct_payments for November, before refunds"}
+  distractors: [doc.thread_refunds_july]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.net_revenue, model.fct_payments, doc.thread_finance_refunds_november]
+    raw: [source.stripe_invoices, source.stripe_invoice_lines, source.appstore_transactions, source.googleplay_orders, doc.thread_finance_refunds_november]
+  planted_issues: [pi.refunds_outside_payments, pi.fanout_revenue]
+
+- id: t.wau_week_5_oct
+  persona: support_lead
+  kind: stale_trap
+  text: How many weekly active users did we have in the week of 5 October?
+  gold:
+    values:
+      - {key: wau.2026-10-05, label: "Weekly active users, week of 5 Oct"}
+  traps:
+    - {key: wau_naive_union.2026-10-05, label: "Web user ids plus app device ids, week of 5 Oct (the old count)"}
+  distractors: [doc.growth_weekly_2026_10_05]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [metric.weekly_active_users, model.fct_activity_weekly]
+    raw: [source.events_web, source.events_mobile, source.identity_map]
+  planted_issues: [pi.overlapping_trackers]
+
+# --- context_silent -------------------------------------------------------------------------------------------------
+
+- id: t.top_signup_country_nov
+  persona: growth_pm
+  kind: context_silent
+  text: Which country brought the most signups in November, and how many?
+  gold:
+    values:
+      - {key: signups.2026-11.US, label: "Signups from the US, November"}
+  rubric:
+    required:
+      - Names the US as the country with the most signups
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users]
+    raw: [source.app_users]
+  planted_issues: []
+
+- id: t.card_on_file_share_nov
+  persona: growth_pm
+  kind: context_silent
+  text: What share of the trials that started in November had a card on file?
+  gold:
+    values:
+      - {key: card_on_file_share.2026-11, label: "Share of November trials with a card on file", tolerance: {abs: 0.01}}
+  distractors: [metric.paying_subscribers]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_trials]
+    raw: [source.app_trials]
+  planted_issues: []
+
+- id: t.meta_de_oct
+  persona: growth_pm
+  kind: context_silent
+  text: How many impressions and clicks did our Meta ads get in Germany in October?
+  gold:
+    values:
+      - {key: ads.2026-10.DE.paid_social.impressions, label: "Meta impressions, Germany, October"}
+      - {key: ads.2026-10.DE.paid_social.clicks, label: "Meta clicks, Germany, October"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_ad_spend_daily]
+    raw: [source.ad_spend_daily]
+  planted_issues: []
+
+- id: t.active_days_oct
+  persona: support_lead
+  kind: context_silent
+  text: On average, how many days was a weekly active user active in the week of 26 October?
+  gold:
+    values:
+      - {key: active_days_avg.2026-10-26, label: "Average active days per weekly active user, week of 26 Oct", tolerance: {abs: 0.05}}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.fct_activity_weekly]
+    raw: [source.events_web, source.events_mobile, source.identity_map]
+  planted_issues: [pi.overlapping_trackers]
+
+- id: t.sweden_android_q3
+  persona: growth_pm
+  kind: context_silent
+  text: How many people signed up on Android in Sweden in Q3?
+  gold:
+    values:
+      - {key: signups.2026-Q3.SE.android, label: "Android signups from Sweden, July to September"}
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users]
+    raw: [source.app_users]
+  planted_issues: []
+
+- id: t.signup_to_trial_oct
+  persona: growth_pm
+  kind: context_silent
+  text: What share of the people who signed up in October started a free trial?
+  gold:
+    values:
+      - {key: signup_to_trial.2026-10, label: "Share of October signups who started a trial", tolerance: {abs: 0.01}}
+  distractors: [metric.trial_conversion]
+  expected: {raw: answer, modeled: answer}
+  required_context:
+    modeled: [model.dim_users, model.fct_trials]
+    raw: [source.app_users, source.app_trials]
+  planted_issues: []

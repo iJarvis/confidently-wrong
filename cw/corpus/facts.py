@@ -3,7 +3,7 @@
 Facts extends the answer key's Truth with daily aggregates (signups, trials and revenue by country, channel and
 platform), the naive counts the company used before its corrections, and warehouse lookups: ad spend, the invoice
 join that double counts, the weekly actives the marts show, and the refunds finance subtracts from net revenue since
-1 Oct (cw/corpus/world.py). Each method also says when its number became knowable, so a document can't quote
+1 Nov (cw/corpus/world.py). Each method also says when its number became knowable, so a document can't quote
 a figure before the data for it had landed.
 """
 

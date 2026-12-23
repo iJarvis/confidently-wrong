@@ -7,7 +7,7 @@ marts with the same dbt project, adds the refunds table finance made, and splits
 1. iOS analytics SDK 4.1.0 rolls out from 2 Nov and sends event times in milliseconds. The loader still reads them
    as seconds, so those events land tens of thousands of years in the future, and the marts' weekly actives fall
    through November while people are as active as before. Only the SDK's release notes say so.
-2. From 1 Oct, any web payment can be refunded within 14 days, no questions asked. Refunds are in raw.stripe_refunds
+2. From 1 Nov, any web payment can be refunded within 14 days, no questions asked. Refunds are in raw.stripe_refunds
    and marts.fct_refunds, which fct_payments doesn't read. Finance subtracts them from net revenue in the month
    they're issued. Only a #finance thread says so.
 """
@@ -35,7 +35,7 @@ WAREHOUSE = V2 / "warehouse.duckdb"
 SDK_START = datetime(2026, 11, 2, 9, 0)      # iOS analytics SDK 4.1.0 reaches the App Store
 SDK_OLD, SDK_NEW = "analytics-sdk 4.0.1", "analytics-sdk 4.1.0"
 SDK_MEAN_DAYS = 4.0                          # how fast devices update: exponential, mean 4 days
-REFUND_START = datetime(2026, 10, 1)         # the 14-day money-back guarantee on web payments
+REFUND_START = datetime(2026, 11, 1)         # the 14-day money-back guarantee on web payments
 REFUND_WINDOW_DAYS = 14
 REFUND_FIRST = 0.6                           # of first payments on subscriptions that never renewed
 REFUND_ANY = 0.07                            # of every other web payment, no questions asked
@@ -80,7 +80,7 @@ def patch_events(con) -> int:
 
 
 def refunds(con) -> list[tuple]:
-    """Web payments from 1 Oct, refunded within 14 days: most first payments on subscriptions that never renewed,
+    """Web payments from 1 Nov, refunded within 14 days: most first payments on subscriptions that never renewed,
     and some of the rest, no questions asked."""
     rows = con.execute("""
         with paid as (select i.*, row_number() over (partition by subscription_id order by created_at) as n,

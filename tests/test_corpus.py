@@ -70,7 +70,7 @@ def test_writer_records_claims_and_checker_catches_strays(facts):
 def test_each_buried_issue_is_written_down_once(facts):
     docs = B.select(facts, "tiny")
     for marker, doc_id in [("milliseconds since 1970", "doc.release_ios_analytics_sdk_4_1_0"),
-                           ("fct_refunds", "doc.thread_finance_refunds_october")]:
+                           ("fct_refunds", "doc.thread_finance_refunds_november")]:
         assert [d.id for d in docs if marker in d.body] == [doc_id]
 
 
@@ -80,3 +80,20 @@ def test_v2_leaves_the_published_warehouse_alone(facts):
     n = v1.execute("select count(distinct user_id) from marts.fct_activity_weekly where week_start = '2026-11-16'").fetchone()[0]
     assert n == facts.wau_at("2026-11-16") > facts.wau_mart("2026-11-16")
     assert not v1.execute("select count(*) from information_schema.tables where table_name = 'fct_refunds'").fetchone()[0]
+
+
+def test_test_questions_check():
+    """The 60 test questions: plan mix, keys resolve, context exists at medium and large, every issue tripped 3+
+    times, traps are real, and the obvious correct query on the v2 marts lands on every gold value."""
+    from cw.corpus import questions as TQ
+
+    r = TQ.check()
+    assert r["problems"] == [], r["problems"]
+
+
+def test_dev_questions_unchanged_by_test_split():
+    from cw.bench import questions as Q
+
+    dev = {q["id"]: q for q in Q.load("dev")}
+    assert len(dev) == 20
+    assert dev["q.net_revenue_by_plan_nov"]["gold"]["values"][1]["value"] == Q.truth()["net_revenue.2026-11.team"]

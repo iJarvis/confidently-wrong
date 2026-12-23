@@ -153,7 +153,7 @@ def issues_check(facts) -> list[str]:
             problems.append(f"SDK workaround: week of {ws} gives {fixed:,} weekly actives, truth {true:,}")
         if ws > SDK_WEEK and naive / true - 1 > -0.01:
             problems.append(f"SDK issue too small: week of {ws} mart {naive:,} vs truth {true:,}")
-    for y, m in [(2026, 10), (2026, 11)]:
+    for y, m in [(2026, 11)]:
         a = date(y, m, 1)
         b = date(y, m + 1, 1)
         naive = float(con.execute("select sum(net_usd) from marts.fct_payments where period_start >= ? and period_start < ?",
