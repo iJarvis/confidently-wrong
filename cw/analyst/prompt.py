@@ -49,9 +49,12 @@ def _day(d: dt.date) -> str:
     return f"{d:%A} {d.day} {d:%B %Y}"
 
 
-def render(layer: str, strategy: str, persona: str) -> tuple[Path, list[str]]:
+PROMPTS = {"v1": "answer_system.md", "v2": "answer_system_v2.md"}  # v2 adds the ask rule (23 Dec)
+
+
+def render(layer: str, strategy: str, persona: str, version: str = "v1") -> tuple[Path, list[str]]:
     """Write the prompt file. Returns its path and the ids of the context items it carries."""
-    template = (ROOT / "prompts" / "answer_system.md").read_text()
+    template = (ROOT / "prompts" / PROMPTS[version]).read_text()
     base = template.format(persona=personas()[persona]['asker'], today=_day(C.AS_OF),
                            data_end=_day(C.END), tools_note="")
     parts = [base.strip(), "## Warehouse tables\n\n" + compact_schema(layer)]
@@ -71,7 +74,7 @@ def render(layer: str, strategy: str, persona: str) -> tuple[Path, list[str]]:
     elif strategy != "none":
         raise ValueError(f"strategy {strategy} arrives in M2")
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"{layer}-{strategy}-{persona}.md"
+    path = OUT / f"{layer}-{strategy}-{persona}{'' if version == 'v1' else '-' + version}.md"
     text = "\n\n".join(parts) + "\n"
     # Runs render in parallel threads, and Claude Code reads this file at start-up. Write a temp file and
     # rename it over the old one, so no reader ever sees a half-written prompt.

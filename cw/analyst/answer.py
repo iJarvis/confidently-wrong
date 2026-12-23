@@ -70,10 +70,12 @@ def read_log(path: Path) -> list[dict]:
 
 
 def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str, model: dict | None = None) -> dict:
-    """One answer. `model` ({model, effort}) overrides the pinned answer model, for model screens."""
+    """One answer. `model` ({model, effort, prompt}) overrides the pinned answer model and the prompt version
+    (v1 unless given), for model screens and prompt trials."""
     m = model or M
+    version = m.get("prompt") or "v1"
     persona = question["persona"]
-    sp_path, packed = prompt.render(layer, strategy, persona)
+    sp_path, packed = prompt.render(layer, strategy, persona, version)
     sp_text = sp_path.read_text()
     user_prompt = question["text"]
     tools = ["run_sql"]
@@ -148,7 +150,7 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str,
         "started": started,
         "question_id": question["id"], "repeat": repeat, "persona": persona, "as_of": str(C.AS_OF),
         "condition": {"layer": layer, "strategy": strategy, "size": "small", "budget": None},
-        "config": {"answer_model": m["model"], "effort": m["effort"], "scorer": None, "harness": first.get("harness") or harness,
+        "config": {"answer_model": m["model"], "effort": m["effort"], "prompt": version, "scorer": None, "harness": first.get("harness") or harness,
                    "auth": "subscription", "data_hash": data_hash(), "prompt_hash": text_sha(sp_text),
                    "max_sql_calls": LIMITS["max_sql_calls"]},
         "route": {"decision": strategy, "packed": packed, "tokens_packed": round(len(sp_text) / 4)},

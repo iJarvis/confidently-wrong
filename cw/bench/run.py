@@ -31,6 +31,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="only the first N questions")
     ap.add_argument("--model", default=None, help="answer model; default from config/models.yml")
     ap.add_argument("--effort", default=None, help="answer effort; default from config/models.yml")
+    ap.add_argument("--prompt", default="v1", help="answer prompt version: v1, or v2 with the ask rule")
     a = ap.parse_args()
 
     qs = Q.load(a.split)
@@ -48,8 +49,10 @@ def main() -> int:
             r = json.loads(line)
             done[r["run_id"]] = r
 
-    cfg = {"model": a.model or claude.CONFIG["answer"]["model"], "effort": a.effort or claude.CONFIG["answer"]["effort"]}
-    mixed = {(r["config"]["answer_model"], r["config"]["effort"]) for r in done.values()} - {(cfg["model"], cfg["effort"])}
+    cfg = {"model": a.model or claude.CONFIG["answer"]["model"], "effort": a.effort or claude.CONFIG["answer"]["effort"],
+           "prompt": a.prompt}
+    mixed = ({(r["config"]["answer_model"], r["config"]["effort"], r["config"].get("prompt", "v1")) for r in done.values()}
+             - {(cfg["model"], cfg["effort"], cfg["prompt"])})
     if mixed:
         print(f"refusing to mix answer configs in one tag: have {mixed}, running {cfg}", file=sys.stderr)
         return 2
@@ -69,7 +72,7 @@ def main() -> int:
                 if f"{q['id']}-{layer}-{strategy}-r{r}" not in done:
                     todo.append((q, layer, strategy, r))
     print(f"{len(done)} runs already in {runs_path.relative_to(ROOT)}, {len(todo)} to go "
-          f"({cfg['model']} at {cfg['effort']}, {harness})")
+          f"({cfg['model']} at {cfg['effort']}, prompt {cfg['prompt']}, {harness})")
 
     lock = threading.Lock()
     stop = threading.Event()

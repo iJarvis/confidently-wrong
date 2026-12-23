@@ -118,8 +118,41 @@ def frontier(points: dict[str, dict]) -> list[str]:
     return out
 
 
+def run_comparisons(name: str, plan: dict) -> dict:
+    """A plan with `comparisons`: each one pairs two (tag, condition) cells on the questions both answered."""
+    out = []
+    for c in plan["comparisons"]:
+        ra, rb = load(c["a"]["tag"], c["a"]["condition"]), load(c["b"]["tag"], c["b"]["condition"])
+        if not ra or not rb:
+            out.append({"id": c["id"], "label": c["label"], "missing": True})
+            continue
+        cmp = ST.compare_runs(ra, rb, f"{c['a']['tag']}:{c['a']['condition']}", f"{c['b']['tag']}:{c['b']['condition']}")
+        m = next(x for x in cmp["measures"] if x["key"] == "right")
+        out.append({"id": c["id"], "label": c["label"], "a": c["a"] | profile(ra), "b": c["b"] | profile(rb),
+                    "vs": cmp, "exact_worse": {"losses": m["losses"], "upper": binom_upper(m["losses"], cmp["questions"])},
+                    "exact_better": {"wins": m["wins"], "upper": binom_upper(m["wins"], cmp["questions"])}})
+    return {"name": name, "plan": plan, "comparisons": out}
+
+
+def print_comparisons(res: dict) -> None:
+    for c in res["comparisons"]:
+        print(f"\n{c['label']}" + (": not run yet" if c.get("missing") else ""))
+        if c.get("missing"):
+            continue
+        for m in c["vs"]["measures"]:
+            f = (lambda v: f"{v * 100:+.0f} pts") if m["scale"] == "points" else (lambda v: f"{v * 100:+.0f}%")
+            if m["effect"] is None or m["lo"] is None:
+                print(f"   {m['label']:<26} n/a")
+                continue
+            print(f"   {m['label']:<26} {f(m['a'])[1:] if m['scale'] == 'points' else ''}"
+                  f"{f(m['effect']):>9} [{f(m['lo'])}, {f(m['hi'])}]  better/worse/same {m['wins']}/{m['losses']}/{m['ties']}"
+                  f"  p={m['p']:.3f}  {m['verdict']}")
+
+
 def run(name: str) -> dict:
     plan = yaml.safe_load((SCREENS / f"{name}.yml").read_text())
+    if "comparisons" in plan:
+        return run_comparisons(name, plan)
     base = plan["baseline"]
     base_runs = load(base["tag"], plan["condition"])
     if not base_runs:
@@ -149,6 +182,9 @@ def main() -> None:
     ap.add_argument("name", nargs="?", default="m2-models")
     res = run(ap.parse_args().name)
     (SCREENS / f"{res['name']}.json").write_text(json.dumps(res, indent=1))
+    if "comparisons" in res:
+        print_comparisons(res)
+        return
     vol = res["plan"]["volume_per_month"]
     for k, r in res["configs"].items():
         if not r["prices"]["ok"]:

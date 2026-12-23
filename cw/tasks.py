@@ -5,7 +5,7 @@
   REPLAY=1 uv run python -m cw.tasks eval
 
 Variables come from the environment: TAG (default m1b-dev), REPEATS (3), REPLAY (unset = live), and for
-model screens MODEL, EFFORT and CONDITIONS (default: the pinned answer model, both setups).
+model screens and prompt trials MODEL, EFFORT, PROMPT and CONDITIONS (default: the pinned answer model, both setups).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ SMOKE = ("q.wau_last_week,q.mrr_end_nov,q.net_revenue_by_plan_nov,q.mobile_churn
 
 def tasks() -> dict[str, list[list[str]]]:
     tag, reps = os.environ.get("TAG", "m1b-dev"), os.environ.get("REPEATS", "3")
-    pick = [f"--{k.lower()}={os.environ[k]}" for k in ("MODEL", "EFFORT", "CONDITIONS") if os.environ.get(k)]
+    pick = [f"--{k.lower()}={os.environ[k]}" for k in ("MODEL", "EFFORT", "CONDITIONS", "PROMPT") if os.environ.get(k)]
     dbt = str(Path(sys.executable).parent / "dbt")
     return {
         "data": [PY + ["cw.generator"]],
