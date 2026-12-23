@@ -183,7 +183,12 @@ Opus at low and high effort and Haiku tied the baseline on every question, for b
 
 So no model difference in usable answers was clear, with or without context, and the context's gain for the small model was. As the plan said, the write-up no longer says the context mattered more than the model.
 
-## Limits
+### Ask-rule trial (prompt v2)
+
+**Plan, committed on 23 Dec before any v2 run** (`eval/screens/dev-ask-rule.yml`, commit 34b0c36). With context, every model answered "What was revenue last month?" and "What was our conversion rate last month?" where the answer key expects a question back. Prompt v2 (`prompts/answer_system_v2.md`) adds one rule: a governing definition settles what a named metric means, not which metric a loose word refers to, so when the words fit two or more metrics that give materially different numbers and nothing says which is meant, ask. Haiku 5.5 ran the 20 dev questions with context 3 times, and Opus 5.5 once. v2 would be adopted for the next test if Haiku's usable runs on the 3 ambiguous questions went up, no other question lost usable answers in most of its runs, and unneeded asks rose by no more than 2.
+
+**Result: v2 isn't adopted.** It changed no outcome on any question, for either model: 90% usable and 0% confidently wrong, the same 18 questions right and the same 2 answered instead of asked. Haiku's median answer took 21% longer (+7% to +30%). Reading the answers, both models took "revenue" to mean net revenue, the metric the context marks as agreed, and "conversion rate" to mean trial conversion, the only conversion metric the context defines. Each said which definition it used. Judged against this context, those are reasonable readings, so the miss sits in how these two questions were written as much as in the analyst. The dev answer key stays as it is. The next test counts a question as ambiguous only when the context itself leaves two readings open.
+
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
 - The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do.

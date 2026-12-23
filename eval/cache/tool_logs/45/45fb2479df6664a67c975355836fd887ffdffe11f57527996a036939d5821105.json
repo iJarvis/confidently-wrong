@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT COUNT(*) AS trials_started_ca_nov_2026, COUNT(*) FILTER (WHERE platform = 'android') AS android_trials, COUNT(*) FILTER (WHERE platform <> 'android') AS non_android_trials FROM marts.fct_trials WHERE country = 'CA' AND started_date >= DATE '2026-11-01' AND started_date < DATE '2026-12-01'", "rows": 1, "ms": 355, "error": null}]

@@ -1,0 +1,400 @@
+{
+ "name": "dev-ask-rule",
+ "plan": {
+  "runs": [
+   {
+    "tag": "dev-ask-haiku",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "prompt": "v2",
+    "condition": "modeled-everything",
+    "repeats": 3
+   },
+   {
+    "tag": "dev-ask-opus",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt": "v2",
+    "condition": "modeled-everything",
+    "repeats": 1
+   }
+  ],
+  "comparisons": [
+   {
+    "id": "haiku_v1_v2",
+    "label": "Haiku with context: prompt v1 vs v2",
+    "a": {
+     "tag": "m2-haiku-medium",
+     "condition": "modeled-everything"
+    },
+    "b": {
+     "tag": "dev-ask-haiku",
+     "condition": "modeled-everything"
+    }
+   },
+   {
+    "id": "opus_v1_v2",
+    "label": "Opus with context: prompt v1 vs v2",
+    "a": {
+     "tag": "m1b-dev",
+     "condition": "modeled-everything"
+    },
+    "b": {
+     "tag": "dev-ask-opus",
+     "condition": "modeled-everything"
+    }
+   }
+  ],
+  "statistics": "The same paired comparison as m2-haiku-raw, reported for completeness. With 3 ambiguous questions it can't be clear, so the rule below decides.",
+  "adopt_v2_if": [
+   "On the 3 ambiguous dev questions (revenue last month, how many users, conversion rate last month), Haiku's usable runs go up from v1.",
+   "No other dev question loses usable answers in a majority of its runs, for Haiku or for Opus.",
+   "Unneeded asks (asking when an answer was expected) don't rise by more than 2 runs in all for Haiku."
+  ],
+  "otherwise": "keep v1 for the next test, and report the trial as it came out."
+ },
+ "comparisons": [
+  {
+   "id": "haiku_v1_v2",
+   "label": "Haiku with context: prompt v1 vs v2",
+   "a": {
+    "tag": "m2-haiku-medium",
+    "condition": "modeled-everything",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.9,
+    "confidently_wrong": 0.0,
+    "cost_per_question": 0.0022083333333333334,
+    "cost_per_right": 0.002453703703703704,
+    "median_s": 10.917000000000002,
+    "p95_s": 21.85,
+    "sql_per_question": 2.183333333333333,
+    "output_tokens": 2554.366666666667
+   },
+   "b": {
+    "tag": "dev-ask-haiku",
+    "condition": "modeled-everything",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.9,
+    "confidently_wrong": 0.0,
+    "cost_per_question": 0.00241,
+    "cost_per_right": 0.002677777777777778,
+    "median_s": 13.1995,
+    "p95_s": 25.394,
+    "sql_per_question": 2.1166666666666667,
+    "output_tokens": 2562.266666666667
+   },
+   "vs": {
+    "unit": "question",
+    "a": "m2-haiku-medium:modeled-everything",
+    "b": "dev-ask-haiku:modeled-everything",
+    "questions": 20,
+    "repeats": 3,
+    "boot": 10000,
+    "seed": 20261221,
+    "agreement": {
+     "same": 40,
+     "cells": 40
+    },
+    "measures": [
+     {
+      "key": "right",
+      "label": "Right answers",
+      "scale": "points",
+      "better": "higher",
+      "a": 0.9,
+      "b": 0.9,
+      "effect": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0,
+      "p_method": "exact",
+      "wins": 0,
+      "losses": 0,
+      "ties": 20,
+      "verdict": "inconclusive",
+      "questions_needed": null,
+      "if_runs_independent": {
+       "lo": -0.09999999999999998,
+       "hi": 0.09999999999999998
+      }
+     },
+     {
+      "key": "confidently_wrong",
+      "label": "Confidently wrong",
+      "scale": "points",
+      "better": "lower",
+      "a": 0.0,
+      "b": 0.0,
+      "effect": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0,
+      "p_method": "exact",
+      "wins": 0,
+      "losses": 0,
+      "ties": 20,
+      "verdict": "inconclusive",
+      "questions_needed": null,
+      "if_runs_independent": {
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     {
+      "key": "cost_per_right",
+      "label": "Cost per right answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.002453703703703704,
+      "b": 0.002677777777777778,
+      "effect": 0.0913207547169812,
+      "lo": -0.04288377874456173,
+      "hi": 0.27423363711681836,
+      "p": 0.28338583070846457,
+      "p_method": "20,000 random swaps",
+      "wins": 5,
+      "losses": 10,
+      "ties": 5,
+      "verdict": "inconclusive",
+      "questions_needed": 112
+     },
+     {
+      "key": "cost_per_question",
+      "label": "Cost per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.0022083333333333334,
+      "b": 0.0024100000000000002,
+      "effect": 0.0913207547169812,
+      "lo": -0.04288377874456173,
+      "hi": 0.27423363711681836,
+      "p": 0.28338583070846457,
+      "p_method": "20,000 random swaps",
+      "wins": 7,
+      "losses": 10,
+      "ties": 3,
+      "verdict": "inconclusive",
+      "questions_needed": 112
+     },
+     {
+      "key": "sql_per_question",
+      "label": "SQL queries per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 2.183333333333333,
+      "b": 2.1166666666666667,
+      "effect": -0.030534351145038108,
+      "lo": -0.16666666666666652,
+      "hi": 0.09285714285714275,
+      "p": 0.75439453125,
+      "p_method": "exact",
+      "wins": 7,
+      "losses": 5,
+      "ties": 8,
+      "verdict": "inconclusive",
+      "questions_needed": 788
+     },
+     {
+      "key": "median_time",
+      "label": "Median time per answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 10.917000000000002,
+      "b": 13.1995,
+      "effect": 0.2090775854172391,
+      "lo": 0.07041605301914577,
+      "hi": 0.30105559465165377,
+      "p": 0.00039998000099995,
+      "p_method": "20,000 random swaps",
+      "wins": 5,
+      "losses": 15,
+      "ties": 0,
+      "verdict": "worse",
+      "questions_needed": 12
+     }
+    ]
+   },
+   "exact_worse": {
+    "losses": 0,
+    "upper": 0.16843347098308534
+   },
+   "exact_better": {
+    "wins": 0,
+    "upper": 0.16843347098308534
+   }
+  },
+  {
+   "id": "opus_v1_v2",
+   "label": "Opus with context: prompt v1 vs v2",
+   "a": {
+    "tag": "m1b-dev",
+    "condition": "modeled-everything",
+    "runs": 60,
+    "errors": 0,
+    "right": 0.9,
+    "confidently_wrong": 0.0,
+    "cost_per_question": 0.05260833333333333,
+    "cost_per_right": 0.0584537037037037,
+    "median_s": 17.4005,
+    "p95_s": 24.563,
+    "sql_per_question": 1.7666666666666666,
+    "output_tokens": 1588.0166666666667
+   },
+   "b": {
+    "tag": "dev-ask-opus",
+    "condition": "modeled-everything",
+    "runs": 20,
+    "errors": 0,
+    "right": 0.9,
+    "confidently_wrong": 0.0,
+    "cost_per_question": 0.06442,
+    "cost_per_right": 0.07157777777777778,
+    "median_s": 15.296,
+    "p95_s": 19.852,
+    "sql_per_question": 1.85,
+    "output_tokens": 1558.6
+   },
+   "vs": {
+    "unit": "question",
+    "a": "m1b-dev:modeled-everything",
+    "b": "dev-ask-opus:modeled-everything",
+    "questions": 20,
+    "repeats": 3,
+    "boot": 10000,
+    "seed": 20261221,
+    "agreement": {
+     "same": 40,
+     "cells": 40
+    },
+    "measures": [
+     {
+      "key": "right",
+      "label": "Right answers",
+      "scale": "points",
+      "better": "higher",
+      "a": 0.9,
+      "b": 0.9,
+      "effect": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0,
+      "p_method": "20,000 random swaps",
+      "wins": 0,
+      "losses": 0,
+      "ties": 20,
+      "verdict": "inconclusive",
+      "questions_needed": null,
+      "if_runs_independent": {
+       "lo": -0.16666666666666663,
+       "hi": 0.1333333333333333
+      }
+     },
+     {
+      "key": "confidently_wrong",
+      "label": "Confidently wrong",
+      "scale": "points",
+      "better": "lower",
+      "a": 0.0,
+      "b": 0.0,
+      "effect": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p": 1.0,
+      "p_method": "20,000 random swaps",
+      "wins": 0,
+      "losses": 0,
+      "ties": 20,
+      "verdict": "inconclusive",
+      "questions_needed": null,
+      "if_runs_independent": {
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     {
+      "key": "cost_per_right",
+      "label": "Cost per right answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.0584537037037037,
+      "b": 0.07157777777777778,
+      "effect": 0.22452083003326484,
+      "lo": -0.008082139512296416,
+      "hi": 0.5275582963962226,
+      "p": 0.22648867556622168,
+      "p_method": "20,000 random swaps",
+      "wins": 5,
+      "losses": 12,
+      "ties": 3,
+      "verdict": "inconclusive",
+      "questions_needed": 48
+     },
+     {
+      "key": "cost_per_question",
+      "label": "Cost per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 0.05260833333333333,
+      "b": 0.06442,
+      "effect": 0.22452083003326484,
+      "lo": -0.008082139512296638,
+      "hi": 0.5275582963962229,
+      "p": 0.061246937653117346,
+      "p_method": "20,000 random swaps",
+      "wins": 7,
+      "losses": 12,
+      "ties": 1,
+      "verdict": "inconclusive",
+      "questions_needed": 48
+     },
+     {
+      "key": "sql_per_question",
+      "label": "SQL queries per question",
+      "scale": "relative",
+      "better": "lower",
+      "a": 1.7666666666666666,
+      "b": 1.85,
+      "effect": 0.04716981132075482,
+      "lo": -0.0357142857142857,
+      "hi": 0.14432989690721643,
+      "p": 0.6594170291485426,
+      "p_method": "20,000 random swaps",
+      "wins": 3,
+      "losses": 6,
+      "ties": 11,
+      "verdict": "inconclusive",
+      "questions_needed": 144
+     },
+     {
+      "key": "median_time",
+      "label": "Median time per answer",
+      "scale": "relative",
+      "better": "lower",
+      "a": 17.4005,
+      "b": 15.296,
+      "effect": -0.12094480043676914,
+      "lo": -0.1611650485436893,
+      "hi": -0.00399101183888384,
+      "p": 0.10289485525723714,
+      "p_method": "20,000 random swaps",
+      "wins": 18,
+      "losses": 2,
+      "ties": 0,
+      "verdict": "better",
+      "questions_needed": 20
+     }
+    ]
+   },
+   "exact_worse": {
+    "losses": 0,
+    "upper": 0.16843347098308534
+   },
+   "exact_better": {
+    "wins": 0,
+    "upper": 0.16843347098308534
+   }
+  }
+ ]
+}
