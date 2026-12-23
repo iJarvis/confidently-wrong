@@ -20,6 +20,8 @@ No test question is used. While checking the search index worked in step 4, I ra
 
 **Near-duplicates** are items whose labels match once the bracket with date, author and status is removed, such as the many "How do I count weekly actives?" threads. Collapsing keeps the best-ranked one.
 
+> **Amended 23 Dec, before any sweep ran.** Matching labels alone merges too much. At the large size, 11,842 of 12,820 items share a label with another, mostly paperwork notes with the same title and different text. Each repeated thread title also covers 40 threads whose word overlap with the first runs from 0.18 to 0.83, and the low ones include the deliberately stale answers. So a near-duplicate now also needs at least 80% of its words in common (Jaccard, `cw/analyst/pack.py`). That collapses 145 items at medium and 6,447 at large, almost all templated paperwork notes, and keeps a thread's stale and current answers apart. This came from counting groups in the index, not from any recall figure.
+
 ## How the settings are chosen
 
 1. The plan's settings are the default: a 16K budget, 40 candidates, near-duplicates kept.
