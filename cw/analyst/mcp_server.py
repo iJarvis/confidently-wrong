@@ -1,4 +1,4 @@
-"""A minimal MCP server over stdio, named "eval", serving run_sql and fetch_context.
+"""A minimal MCP server over stdio, named "eval", serving run_sql, fetch_context and search_context.
 
 Hand-written JSON-RPC (newline-delimited, MCP stdio transport) so the project needs no compiled
 dependencies. Claude Code starts it from the run's mcp.json. Configured by environment:
@@ -6,6 +6,10 @@ dependencies. Claude Code starts it from the run's mcp.json. Configured by envir
   CW_LAYER        raw | modeled
   CW_LAYER_DB     path to that layer's DuckDB file
   CW_PERMITTED    path to a JSON file of permitted context items (fetch_context), optional
+  CW_INDEX        path to a context index (JSONL) to serve instead, filtered to CW_ROLES (comma-separated)
+  CW_SEARCH       path to that index's search file (cw/analyst/search.py), for search_context
+  CW_SEARCH_RESULTS  results per search_context call unless the analyst asks for more (default 10, max 20)
+  CW_MAX_CONTEXT  search_context plus fetch_context call cap per run (default 30)
   CW_TOOLS        comma-separated tool names to expose (default: run_sql)
   CW_TOOL_LOG     JSONL file every call is appended to; also how the 30-call SQL cap is counted
   CW_MAX_SQL      SQL call cap per run (default 30)
@@ -19,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-from cw.analyst import tools
+from cw.analyst import search, tools
 
 PROTOCOL = "2025-06-18"
 
@@ -40,7 +44,25 @@ TOOL_DEFS = {
         "inputSchema": {"type": "object", "properties": {"id": {"type": "string", "description": "Context item id, e.g. doc.finance_metrics_handbook"}},
                         "required": ["id"], "additionalProperties": False},
     },
+    "search_context": {
+        "name": "search_context",
+        "description": (
+            "Search everything the company has written down about its data: metric definitions, table docs, known "
+            "data issues, business events, documents, threads and past analyses. Returns the best matches' ids, labels "
+            "and opening lines, best first. Read an item in full with fetch_context."
+        ),
+        "inputSchema": {"type": "object", "properties": {
+            "query": {"type": "string", "description": "Words to search for"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "How many results (default 10)"}},
+            "required": ["query"], "additionalProperties": False},
+    },
 }
+
+
+def snippet(item: dict, n: int = 200) -> str:
+    lines = [ln for ln in (item.get("body") or item["summary"]).splitlines() if ln.strip() and not ln.startswith("#")]
+    text = " ".join(" ".join(lines).split())
+    return text[:n] + ("..." if len(text) > n else "")
 
 
 class Server:
@@ -52,11 +74,34 @@ class Server:
         self.max_sql = int(os.environ.get("CW_MAX_SQL", "30"))
         p = os.environ.get("CW_PERMITTED")
         self.permitted = {i["id"]: i for i in json.loads(Path(p).read_text())} if p else {}
+        if os.environ.get("CW_INDEX"):
+            roles = set(os.environ.get("CW_ROLES", "").split(","))
+            items = (json.loads(line) for line in Path(os.environ["CW_INDEX"]).read_text().splitlines())
+            self.permitted = {i["id"]: i for i in items if roles & set(i["access"])}
+        self.searcher = search.load("", "", Path(os.environ["CW_SEARCH"])) if os.environ.get("CW_SEARCH") else None
+        self.search_results = int(os.environ.get("CW_SEARCH_RESULTS", "10"))
+        self.max_context = int(os.environ.get("CW_MAX_CONTEXT", "30"))
 
-    def sql_calls(self) -> int:
+    def calls(self, *names: str) -> int:
         if not self.log or not self.log.exists():
             return 0
-        return sum(1 for line in self.log.read_text().splitlines() if '"tool": "run_sql"' in line)
+        lines = self.log.read_text().splitlines()
+        return sum(1 for line in lines for n in names if f'"tool": "{n}"' in line)
+
+    def sql_calls(self) -> int:
+        return self.calls("run_sql")
+
+    def run_search(self, query: str, limit: int) -> tuple[str, list[str]]:
+        if not query.strip():
+            raise tools.ToolError("Give some words to search for.")
+        hits = self.searcher.search(query, min(max(limit, 1), 20), allowed=set(self.permitted))
+        if not hits:
+            return f'No matches for "{query}".', []
+        out = [f'{len(hits)} results for "{query}", best first:', ""]
+        for n, (i, _) in enumerate(hits, 1):
+            it = self.permitted[i]
+            out += [f"{n}. {i} ({it['type']})", f"   {it['label']}", f"   {snippet(it)}"]
+        return "\n".join(out), [i for i, _ in hits]
 
     def record(self, entry: dict) -> None:
         if self.log:
@@ -76,6 +121,15 @@ class Server:
                 res, err, ms = tools.timed(tools.run_sql, sql, self.db, self.layer)
                 out, rows = (res if res else (None, None))
             entry |= {"rows": rows, "ms": ms, "error": err}
+        elif self.calls("search_context", "fetch_context") >= self.max_context:
+            entry |= {k: args.get(k) for k in ("id", "query") if k in args}
+            out, err, ms = None, f"Context call limit reached ({self.max_context}). Answer with what you have.", 0
+            entry |= {"ms": ms, "error": err}
+        elif name == "search_context":
+            entry["query"] = str(args.get("query", ""))
+            res, err, ms = tools.timed(self.run_search, entry["query"], int(args.get("limit") or self.search_results))
+            out, entry["results"] = (res if res else (None, []))
+            entry |= {"ms": ms, "error": err}
         else:
             entry["id"] = str(args.get("id", ""))
             out, err, ms = tools.timed(tools.fetch_context, entry["id"], self.permitted)

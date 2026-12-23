@@ -93,7 +93,10 @@ def pair_cells(runs_a: list[dict], runs_b: list[dict]) -> dict[str, tuple[Cell, 
 
 
 def condition(r: dict) -> str:
-    return f"{r['condition']['layer']}-{r['condition']['strategy']}"
+    """The runner's name for the run's setup: layer-strategy, plus the size for the medium and large companies."""
+    c = r["condition"]
+    name = f"{c['layer']}-{c['strategy']}"
+    return name if c.get("size", "small") == "small" else f"{name}-{c['size']}"
 
 
 def cells(graded: list[dict], a: str, b: str) -> dict[str, tuple[Cell, Cell]]:

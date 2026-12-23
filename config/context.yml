@@ -1,0 +1,10 @@
+# How each strategy finds context (docs/13, section 5). Tuned on the dev questions only, on context recall and
+# tokens (step 6), then frozen in the pre-registration. Every trace records these settings.
+budget_tokens: 16000        # packed context, outside the base prompt (doc 12, 1.4)
+menu_tokens: 1500           # one-line labels for items that were chosen but didn't fit
+search_candidates: 40       # Search: how many ranked items go to the packer
+search_results: 10          # search_context: results per call (the analyst may ask for up to 20)
+picks_max: 25               # Haiku picks: most ids it may return
+picker: {model: claude-haiku-5-5, effort: low}
+max_context_calls: 30       # search_context plus fetch_context calls per run, like the SQL cap
+chars_per_token: 2.9        # measured through Claude Code on 23 Dec: 2.87 at medium, 2.99 at large

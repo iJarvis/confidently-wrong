@@ -15,17 +15,42 @@ def flag(args, name, default=None):
     return args[args.index(name) + 1] if name in args else default
 
 
-def mcp_query(cfg_path, sql):
+def mcp_session(cfg_path, calls):
+    """Start the MCP server, make each (tool, arguments) call in turn, and return the reply texts."""
     srv = json.load(open(cfg_path))["mcpServers"]["eval"]
     p = subprocess.Popen([srv["command"], *srv["args"]], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                          env={**os.environ, **srv.get("env", {})})
     msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
             {"jsonrpc": "2.0", "method": "notifications/initialized"},
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
-            {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "run_sql", "arguments": {"sql": sql}}}]
-    out, _ = p.communicate("".join(json.dumps(m) + "\n" for m in msgs), timeout=60)
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}]
+    msgs += [{"jsonrpc": "2.0", "id": 3 + n, "method": "tools/call", "params": {"name": t, "arguments": a}}
+             for n, (t, a) in enumerate(calls)]
+    out, _ = p.communicate("".join(json.dumps(m) + "\n" for m in msgs), timeout=120)
     replies = [json.loads(line) for line in out.splitlines()]
-    return replies[-1]["result"]["content"][0]["text"]
+    return [r["result"]["content"][0]["text"] for r in replies[2:]]
+
+
+def mcp_query(cfg_path, sql, prompt=""):
+    """Like the real analyst on a lookup run: search and fetch first when it has those tools, then query."""
+    with open(cfg_path) as f:
+        tools = json.load(f)["mcpServers"]["eval"]["env"].get("CW_TOOLS", "run_sql").split(",")
+    calls = []
+    if "search_context" in tools:
+        found = mcp_session(cfg_path, [("search_context", {"query": prompt or "revenue"})])[0]
+        first = next((ln.split(". ", 1)[1].split(" ")[0] for ln in found.splitlines() if ln[:1].isdigit() and ". " in ln), None)
+        if first:
+            calls.append(("fetch_context", {"id": first}))
+    elif "fetch_context" in tools:
+        calls.append(("fetch_context", {"id": "metric.mrr"}))
+    calls.append(("run_sql", {"sql": sql}))
+    return mcp_session(cfg_path, calls)[-1]
+
+
+def picks(args):
+    """For a picker call: the first five ids in the catalog."""
+    with open(flag(args, "--system-prompt-file")) as f:
+        lines = f.read().splitlines()
+    return {"ids": [ln[2:].split(":", 1)[0] for ln in lines if ln.startswith("- ")][:5]}
 
 
 def answer(prompt, cfg):
@@ -39,7 +64,7 @@ def answer(prompt, cfg):
                 "clarification": {"question": "Which?", "options": [{"label": "MRR", "context_id": None},
                                                                      {"label": "Net revenue", "context_id": None}]}}
     sql = "select count(*) as n from information_schema.tables"
-    text = mcp_query(cfg, sql)
+    text = mcp_query(cfg, sql, prompt)
     n = float(text.splitlines()[1])
     return {"status": "answered", "answer_text": f"There are {n:.0f} tables.", "values": [
         {"metric": "tables", "value": n, "unit": "count", "period_start": None, "period_end": None, "segment": [], "sql_index": 0}],
@@ -67,7 +92,8 @@ def main():
     if "--resume" in args:
         out = answer("", cfg) if cfg else None
     else:
-        out = answer(prompt, cfg) if cfg else verdict(json.loads(prompt))
+        schema = flag(args, "--json-schema") or ""
+        out = answer(prompt, cfg) if cfg else (picks(args) if '"ids"' in schema else verdict(json.loads(prompt)))
     model = flag(args, "--model")
     print(json.dumps({
         "type": "result", "subtype": "success", "is_error": False, "result": json.dumps(out), "structured_output": out,

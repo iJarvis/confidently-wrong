@@ -19,6 +19,15 @@ def layer_db(layer: str) -> Path:
     return ROOT / "build" / f"layer_{layer}.duckdb"
 
 
+WORLDS = ("v1", "v2")
+
+
+def world_db(layer: str, world: str = "v1") -> Path:
+    """v1 is today's warehouse. v2 is the next test's copy with the two buried issues (cw/corpus/world.py)."""
+    assert world in WORLDS, world
+    return layer_db(layer) if world == "v1" else ROOT / "build" / "v2" / f"layer_{layer}.duckdb"
+
+
 def build(warehouse: Path = WAREHOUSE, path_for=layer_db) -> None:
     for layer, schemas in LAYER_SCHEMAS.items():
         out = path_for(layer)

@@ -14,9 +14,10 @@ from pathlib import Path
 
 import jsonschema
 
-from cw.analyst import claude, prompt
-from cw.analyst.index import index_path, sha as text_sha
-from cw.analyst.layers import layer_db
+from cw.analyst import claude, prompt, route, search
+from cw.analyst.index import SIZE, index_path
+from cw.analyst.index import sha as text_sha
+from cw.analyst.layers import layer_db, world_db
 from cw.generator import config as C
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,14 +28,30 @@ LIMITS = claude.CONFIG["limits"]
 HELPER_MAX_OUTPUT = 200  # output tokens another model may write before the run counts as not answered by M
 
 
-def data_hash() -> str:
+def data_hash(world: str = "v1", size: str = SIZE) -> str:
     """Changes whenever what the analyst can query or read changes: the answer key, both indexes, and the
-    code that builds the raw tables and the models. A cached answer from other data is never replayed."""
-    parts = [(ROOT / "truth" / "answers.yml").read_text(), index_path("raw").read_text(), index_path("modeled").read_text()]
-    for pattern in ["cw/generator/*.py", "dbt/dbt_project.yml", "dbt/models/**/*.sql", "dbt/models/**/*.yml",
-                    "dbt/macros/**/*.sql"]:
+    code that builds the raw tables and the models. A cached answer from other data is never replayed.
+
+    Today's warehouse at the small size hashes exactly as it always has, so published runs still replay. The v2
+    world adds its answer key and the corpus code (cw/corpus), which patches the warehouse and writes the documents."""
+    truth = ROOT / "truth" / ("answers.yml" if world == "v1" else f"{world}/answers.yml")
+    parts = [truth.read_text(), index_path("raw", size).read_text(), index_path("modeled", size).read_text()]
+    patterns = ["cw/generator/*.py", "dbt/dbt_project.yml", "dbt/models/**/*.sql", "dbt/models/**/*.yml",
+                "dbt/macros/**/*.sql"] + (["cw/corpus/*.py"] if world != "v1" else [])
+    for pattern in patterns:
         parts += [f"{p.relative_to(ROOT)}\n{p.read_text()}" for p in sorted(ROOT.glob(pattern))]
     return text_sha("\n".join(parts))
+
+
+def legacy(world: str, size: str, strategy: str) -> bool:
+    """M1 and the model screen's conditions, whose run ids and cache keys stay exactly as they were."""
+    return (world, size) == ("v1", SIZE) and strategy in ("none", "everything")
+
+
+def run_id(qid: str, layer: str, strategy: str, repeat: int, size: str = SIZE, world: str = "v1") -> str:
+    if legacy(world, size, strategy):
+        return f"{qid}-{layer}-{strategy}-r{repeat}"
+    return f"{qid}-{world}-{layer}-{strategy}-{size}-r{repeat}"
 
 
 def rule_failures(ans: dict) -> list[str]:
@@ -66,31 +83,50 @@ def read_log(path: Path) -> list[dict]:
     if not path.exists():
         return []
     calls = [json.loads(line) for line in path.read_text().splitlines()]
-    return [{k: c.get(k) for k in ("tool", "sql", "id", "rows", "ms", "error") if k in c} for c in calls]
+    return [{k: c.get(k) for k in ("tool", "sql", "id", "query", "results", "rows", "ms", "error") if k in c} for c in calls]
 
 
-def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str, model: dict | None = None) -> dict:
+def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str, model: dict | None = None,
+        size: str = SIZE, world: str = "v1") -> dict:
     """One answer. `model` ({model, effort, prompt}) overrides the pinned answer model and the prompt version
-    (v1 unless given), for model screens and prompt trials."""
+    (v1 unless given), for model screens and prompt trials. `size` and `world` pick the company (docs/13)."""
     m = model or M
     version = m.get("prompt") or "v1"
     persona = question["persona"]
-    sp_path, packed = prompt.render(layer, strategy, persona, version)
+    assert strategy in route.STRATEGIES, strategy
+    assert size == SIZE or world != "v1", "the medium and large companies are written on the v2 world"
+    if strategy in route.CHOOSING:
+        rt = route.route(question["text"], layer=layer, size=size, world=world, persona=persona, strategy=strategy)
+        sp_path = rt.pop("system_prompt")
+        packed = [p["id"] for p in rt["packed"]]
+    else:
+        sp_path, packed = prompt.render(layer, strategy, persona, version, size=size, world=world)
+        rt = None
     sp_text = sp_path.read_text()
     user_prompt = question["text"]
-    tools = ["run_sql"]
+    tools = route.TOOLS[strategy]
     allowed = [f"mcp__eval__{t}" for t in tools]
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    dhash = data_hash(world, size)
     key_parts = {"model": m["model"], "effort": m["effort"], "system": sp_text, "schema": SCHEMA_TEXT, "tools": tools,
-                 "layer": layer, "repeat": repeat, "data": data_hash(), "max_sql": LIMITS["max_sql_calls"]}
+                 "layer": layer, "repeat": repeat, "data": dhash, "max_sql": LIMITS["max_sql_calls"]}
+    env = {"PYTHONPATH": str(ROOT), "CW_LAYER": layer, "CW_LAYER_DB": str(layer_db(layer)),
+           "CW_TOOLS": ",".join(tools), "CW_MAX_SQL": str(LIMITS["max_sql_calls"])}
+    if not legacy(world, size, strategy):
+        key_parts |= {"world": world, "size": size, "context_code": route.code_hash()}
+        env |= {"CW_LAYER_DB": str(world_db(layer, world)), "CW_INDEX": str(index_path(layer, size)),
+                "CW_ROLES": ",".join(prompt.personas()[persona]["roles"]),
+                "CW_SEARCH_RESULTS": str(route.CFG["search_results"]), "CW_MAX_CONTEXT": str(route.CFG["max_context_calls"])}
+        if "search_context" in tools:
+            search.load(layer, size)  # builds the search file if the index changed
+            env["CW_SEARCH"] = str(search.path_for(layer, size))
 
     with tempfile.TemporaryDirectory(prefix="cw-run-") as tmp:
         tmp = Path(tmp)
         log = tmp / "tools.jsonl"
         (tmp / "mcp.json").write_text(json.dumps({"mcpServers": {"eval": {
             "type": "stdio", "command": sys.executable, "args": ["-m", "cw.analyst.mcp_server"],
-            "env": {"PYTHONPATH": str(ROOT), "CW_LAYER": layer, "CW_LAYER_DB": str(layer_db(layer)),
-                    "CW_TOOLS": ",".join(tools), "CW_TOOL_LOG": str(log), "CW_MAX_SQL": str(LIMITS["max_sql_calls"])}}}}))
+            "env": env | {"CW_TOOL_LOG": str(log)}}}}))
         args = ["--model", m["model"], "--effort", m["effort"], "--system-prompt-file", str(sp_path),
                 "--tools", "", "--mcp-config", str(tmp / "mcp.json"), "--strict-mcp-config",
                 "--allowedTools", *allowed, "--json-schema", SCHEMA_TEXT,
@@ -145,21 +181,32 @@ def run(question: dict, layer: str, strategy: str, repeat: int, *, harness: str,
         error = "invalid_answer: " + " ".join(failures)
     elif models and (len(helpers) == len(models) or sum(h["output"] for h in helpers.values()) > HELPER_MAX_OUTPUT):
         error = "other_model: " + ", ".join(models)
+    budget = route.CFG["budget_tokens"] if strategy in ("search", "picks") else None
+    config = {"answer_model": m["model"], "effort": m["effort"], "prompt": version, "scorer": None,
+              "harness": first.get("harness") or harness, "auth": "subscription", "data_hash": dhash,
+              "prompt_hash": text_sha(sp_text), "max_sql_calls": LIMITS["max_sql_calls"]}
+    if not legacy(world, size, strategy):
+        config |= {"context_code": route.code_hash(), "context_settings": route.CFG}
+    if rt is None:
+        rt = {"decision": strategy, "packed": packed, "tokens_packed": round(len(sp_text) / 4)}
+    rt["tokens_prompt"] = round(len(sp_text) / route.CFG["chars_per_token"])
+    menu = rt.get("menu", [])
     return {
-        "run_id": f"{question['id']}-{layer}-{strategy}-r{repeat}",
+        "run_id": run_id(question["id"], layer, strategy, repeat, size, world),
         "started": started,
         "question_id": question["id"], "repeat": repeat, "persona": persona, "as_of": str(C.AS_OF),
-        "condition": {"layer": layer, "strategy": strategy, "size": "small", "budget": None},
-        "config": {"answer_model": m["model"], "effort": m["effort"], "prompt": version, "scorer": None, "harness": first.get("harness") or harness,
-                   "auth": "subscription", "data_hash": data_hash(), "prompt_hash": text_sha(sp_text),
-                   "max_sql_calls": LIMITS["max_sql_calls"]},
-        "route": {"decision": strategy, "packed": packed, "tokens_packed": round(len(sp_text) / 4)},
+        "condition": {"layer": layer, "strategy": strategy, "size": size, "world": world, "budget": budget},
+        "config": config,
+        "route": rt,
+        "context": route.recall(question.get("required_context", {}).get(layer, []), packed, menu,
+                                [c for call in calls for c in call["tool_log"]]),
         "tool_calls": tool_calls, "sql_calls": sql_calls,
         "turns": sum(r.get("num_turns", 0) for r in results), "session_id": session,
         "models_used": models, "helper_models": helpers, "refused": refused, "retried_for": retried, "error": error,
         "usage": usage,
-        "cost_usd": {"api_equivalent": round(sum(r.get("total_cost_usd") or 0 for r in results), 4), "routing": None},
-        "latency_ms": {"route": 0, "total": sum(c["latency_ms"] for c in calls)},
+        "cost_usd": {"api_equivalent": round(sum(r.get("total_cost_usd") or 0 for r in results), 4),
+                     "routing": rt.get("cost_usd")},
+        "latency_ms": {"route": rt.get("latency_ms", 0), "total": sum(c["latency_ms"] for c in calls) + rt.get("latency_ms", 0)},
         "cached": all(c.get("cached") for c in calls),
         "answer": ans,
     }
