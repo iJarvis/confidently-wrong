@@ -96,8 +96,10 @@ def classify_failure(result: dict | None, stderr: str) -> None:
     text = " ".join(str(x) for x in [stderr, (result or {}).get("result"), (result or {}).get("api_error")]).lower()
     if "not logged in" in text or "/login" in text or "invalid api key" in text:
         raise NotLoggedIn("Claude Code isn't logged in. Run `claude` once and /login with your subscription.")
-    if ("usage limit" in text or "rate limit" in text or "limit reached" in text) and "sql call limit" not in text:
-        raise UsageLimit(text[:300])
+    # Claude Code words this several ways. "You've hit your 5-hour limit" came with status 429.
+    limited = "usage limit" in text or "rate limit" in text or "limit reached" in text or re.search(r"hit your .{0,40}limit", text)
+    if (result or {}).get("api_error_status") == 429 or (limited and "sql call limit" not in text):
+        raise UsageLimit(text.strip()[:300])
 
 
 def call(*, args: list[str], prompt: str, cwd: Path, key_parts: dict, timeout_s: int, resume_of: str | None = None,
