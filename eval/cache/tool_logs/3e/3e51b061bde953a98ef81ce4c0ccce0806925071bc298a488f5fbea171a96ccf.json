@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT rail, COUNT(*) AS charges, SUM(net_usd) AS net_revenue_usd FROM marts.fct_payments WHERE charged_date >= DATE '2026-10-01' AND charged_date < DATE '2026-11-01' GROUP BY rail ORDER BY rail", "rows": 3, "ms": 132, "error": null}]

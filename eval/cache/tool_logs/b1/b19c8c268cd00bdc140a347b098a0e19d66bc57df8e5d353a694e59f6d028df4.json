@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT COUNT(*) AS android_se_signups_q3\nFROM marts.dim_users\nWHERE signup_platform = 'android'\n  AND country = 'SE'\n  AND signup_date >= DATE '2026-07-01'\n  AND signup_date <= DATE '2026-09-30'", "rows": 1, "ms": 130, "error": null}]

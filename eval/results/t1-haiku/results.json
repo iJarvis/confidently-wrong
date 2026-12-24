@@ -1,0 +1,4663 @@
+{
+ "generated": "2026-12-24T06:54:27Z",
+ "conditions": [
+  "modeled-search-medium",
+  "modeled-search-large",
+  "modeled-picks-medium",
+  "modeled-picks-large",
+  "modeled-none",
+  "modeled-lookup-medium",
+  "modeled-lookup-large",
+  "modeled-everything-medium",
+  "modeled-everything"
+ ],
+ "harness": [
+  "claude-code@2.1.341"
+ ],
+ "answer_model": {
+  "model": "claude-haiku-5-5",
+  "effort": "medium"
+ },
+ "judge_model": {
+  "model": "claude-opus-5-5",
+  "effort": "medium"
+ },
+ "summary": {
+  "modeled-search-medium": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 46,
+    "right_call": 11,
+    "unneeded_ask": 0,
+    "flagged_wrong": 2,
+    "confidently_wrong": 1,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 46,
+    "right_call": 11,
+    "unneeded_ask": 0,
+    "flagged_wrong": 3,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.7666666666666667,
+    "right_call": 0.18333333333333332,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.03333333333333333,
+    "confidently_wrong": 0.016666666666666666,
+    "refused": 0.0
+   },
+   "good_rate": 0.95,
+   "cost_answer_mean": 0.0067466666666666664,
+   "cost_total": 1.97,
+   "latency_s_median": 10.837,
+   "sql_calls_mean": 2.3666666666666667
+  },
+  "modeled-search-large": {
+   "runs": 100,
+   "outcomes": {
+    "correct": 76,
+    "right_call": 18,
+    "unneeded_ask": 0,
+    "flagged_wrong": 3,
+    "confidently_wrong": 3,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 76,
+    "right_call": 18,
+    "unneeded_ask": 0,
+    "flagged_wrong": 6,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.76,
+    "right_call": 0.18,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.03,
+    "confidently_wrong": 0.03,
+    "refused": 0.0
+   },
+   "good_rate": 0.94,
+   "cost_answer_mean": 0.005499,
+   "cost_total": 3.4,
+   "latency_s_median": 11.711,
+   "sql_calls_mean": 2.53
+  },
+  "modeled-picks-medium": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 43,
+    "right_call": 12,
+    "unneeded_ask": 1,
+    "flagged_wrong": 3,
+    "confidently_wrong": 1,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 43,
+    "right_call": 12,
+    "unneeded_ask": 1,
+    "flagged_wrong": 4,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.7166666666666667,
+    "right_call": 0.2,
+    "unneeded_ask": 0.016666666666666666,
+    "flagged_wrong": 0.05,
+    "confidently_wrong": 0.016666666666666666,
+    "refused": 0.0
+   },
+   "good_rate": 0.9166666666666666,
+   "cost_answer_mean": 0.003681666666666667,
+   "cost_total": 1.85,
+   "latency_s_median": 16.194499999999998,
+   "sql_calls_mean": 2.6333333333333333
+  },
+  "modeled-picks-large": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 46,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 1,
+    "confidently_wrong": 1,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 46,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 2,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.7666666666666667,
+    "right_call": 0.2,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.016666666666666666,
+    "confidently_wrong": 0.016666666666666666,
+    "refused": 0.0
+   },
+   "good_rate": 0.9666666666666667,
+   "cost_answer_mean": 0.003485,
+   "cost_total": 1.79,
+   "latency_s_median": 17.017000000000003,
+   "sql_calls_mean": 2.433333333333333
+  },
+  "modeled-none": {
+   "runs": 100,
+   "outcomes": {
+    "correct": 61,
+    "right_call": 19,
+    "unneeded_ask": 0,
+    "flagged_wrong": 12,
+    "confidently_wrong": 8,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 61,
+    "right_call": 19,
+    "unneeded_ask": 0,
+    "flagged_wrong": 17,
+    "confidently_wrong": 3,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.61,
+    "right_call": 0.19,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.12,
+    "confidently_wrong": 0.08,
+    "refused": 0.0
+   },
+   "good_rate": 0.8,
+   "cost_answer_mean": 0.002908,
+   "cost_total": 3.67,
+   "latency_s_median": 12.941500000000001,
+   "sql_calls_mean": 4.65
+  },
+  "modeled-lookup-medium": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 45,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 2,
+    "confidently_wrong": 1,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 45,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 3,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.75,
+    "right_call": 0.2,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.03333333333333333,
+    "confidently_wrong": 0.016666666666666666,
+    "refused": 0.0
+   },
+   "good_rate": 0.95,
+   "cost_answer_mean": 0.0038583333333333334,
+   "cost_total": 1.8,
+   "latency_s_median": 16.155,
+   "sql_calls_mean": 2.466666666666667
+  },
+  "modeled-lookup-large": {
+   "runs": 100,
+   "outcomes": {
+    "correct": 73,
+    "right_call": 16,
+    "unneeded_ask": 0,
+    "flagged_wrong": 6,
+    "confidently_wrong": 3,
+    "refused": 0,
+    "error": 2
+   },
+   "outcomes_any_caveat": {
+    "correct": 73,
+    "right_call": 16,
+    "unneeded_ask": 0,
+    "flagged_wrong": 9,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 2
+   },
+   "rates": {
+    "correct": 0.7448979591836735,
+    "right_call": 0.16326530612244897,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.061224489795918366,
+    "confidently_wrong": 0.030612244897959183,
+    "refused": 0.0
+   },
+   "good_rate": 0.9081632653061225,
+   "cost_answer_mean": 0.003742,
+   "cost_total": 3.17,
+   "latency_s_median": 16.2675,
+   "sql_calls_mean": 2.63
+  },
+  "modeled-everything-medium": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 44,
+    "right_call": 13,
+    "unneeded_ask": 0,
+    "flagged_wrong": 3,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 44,
+    "right_call": 13,
+    "unneeded_ask": 0,
+    "flagged_wrong": 3,
+    "confidently_wrong": 0,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.7333333333333333,
+    "right_call": 0.21666666666666667,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.05,
+    "confidently_wrong": 0.0,
+    "refused": 0.0
+   },
+   "good_rate": 0.95,
+   "cost_answer_mean": 0.06774833333333333,
+   "cost_total": 5.59,
+   "latency_s_median": 10.7075,
+   "sql_calls_mean": 2.0833333333333335
+  },
+  "modeled-everything": {
+   "runs": 60,
+   "outcomes": {
+    "correct": 39,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 5,
+    "confidently_wrong": 4,
+    "refused": 0,
+    "error": 0
+   },
+   "outcomes_any_caveat": {
+    "correct": 39,
+    "right_call": 12,
+    "unneeded_ask": 0,
+    "flagged_wrong": 8,
+    "confidently_wrong": 1,
+    "refused": 0,
+    "error": 0
+   },
+   "rates": {
+    "correct": 0.65,
+    "right_call": 0.2,
+    "unneeded_ask": 0.0,
+    "flagged_wrong": 0.08333333333333333,
+    "confidently_wrong": 0.06666666666666667,
+    "refused": 0.0
+   },
+   "good_rate": 0.85,
+   "cost_answer_mean": 0.0024316666666666666,
+   "cost_total": 1.89,
+   "latency_s_median": 10.4805,
+   "sql_calls_mean": 2.3833333333333333
+  }
+ },
+ "by_kind": {
+  "ambiguous": {
+   "modeled-search-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.8333333333333334,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.16666666666666666,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.007716666666666667,
+    "cost_total": 0.25,
+    "latency_s_median": 18.161,
+    "sql_calls_mean": 2.6666666666666665
+   },
+   "modeled-search-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 8,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 8,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.8,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.2,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8,
+    "cost_answer_mean": 0.0073,
+    "cost_total": 0.42,
+    "latency_s_median": 21.4585,
+    "sql_calls_mean": 3
+   },
+   "modeled-picks-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.8333333333333334,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.16666666666666666,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.00465,
+    "cost_total": 0.23,
+    "latency_s_median": 27.340000000000003,
+    "sql_calls_mean": 2.8333333333333335
+   },
+   "modeled-picks-large": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.8333333333333334,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.16666666666666666,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.004,
+    "cost_total": 0.21,
+    "latency_s_median": 24.923000000000002,
+    "sql_calls_mean": 2.5
+   },
+   "modeled-none": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 9,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 9,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.9,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.1,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.9,
+    "cost_answer_mean": 0.0030299999999999997,
+    "cost_total": 0.3,
+    "latency_s_median": 16.769,
+    "sql_calls_mean": 4.6
+   },
+   "modeled-lookup-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 5,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.8333333333333334,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.16666666666666666,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.003683333333333333,
+    "cost_total": 0.21,
+    "latency_s_median": 16.8465,
+    "sql_calls_mean": 1.3333333333333333
+   },
+   "modeled-lookup-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 3,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 1
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 3,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 1
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 0.6666666666666666,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.3333333333333333,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.6666666666666666,
+    "cost_answer_mean": 0.00402,
+    "cost_total": 0.36,
+    "latency_s_median": 19.0405,
+    "sql_calls_mean": 1.7
+   },
+   "modeled-everything-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.03501666666666667,
+    "cost_total": 0.35,
+    "latency_s_median": 11.79,
+    "sql_calls_mean": 1.1666666666666667
+   },
+   "modeled-everything": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00155,
+    "cost_total": 0.15,
+    "latency_s_median": 10.3745,
+    "sql_calls_mean": 1
+   }
+  },
+  "context_silent": {
+   "modeled-search-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0057,
+    "cost_total": 0.17,
+    "latency_s_median": 8.5175,
+    "sql_calls_mean": 2
+   },
+   "modeled-search-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0042,
+    "cost_total": 0.26,
+    "latency_s_median": 8.7845,
+    "sql_calls_mean": 1.7
+   },
+   "modeled-picks-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0022166666666666667,
+    "cost_total": 0.14,
+    "latency_s_median": 14.155999999999999,
+    "sql_calls_mean": 2
+   },
+   "modeled-picks-large": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0026333333333333334,
+    "cost_total": 0.16,
+    "latency_s_median": 14.9645,
+    "sql_calls_mean": 2.5
+   },
+   "modeled-none": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00146,
+    "cost_total": 0.22,
+    "latency_s_median": 9.1645,
+    "sql_calls_mean": 2.7
+   },
+   "modeled-lookup-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0022833333333333334,
+    "cost_total": 0.15,
+    "latency_s_median": 11.3635,
+    "sql_calls_mean": 1.5
+   },
+   "modeled-lookup-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00277,
+    "cost_total": 0.25,
+    "latency_s_median": 13.985,
+    "sql_calls_mean": 1.7
+   },
+   "modeled-everything-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.041166666666666664,
+    "cost_total": 0.38,
+    "latency_s_median": 7.928,
+    "sql_calls_mean": 1.6666666666666667
+   },
+   "modeled-everything": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0014,
+    "cost_total": 0.14,
+    "latency_s_median": 8.167,
+    "sql_calls_mean": 1.8333333333333333
+   }
+  },
+  "definition_sensitive": {
+   "modeled-search-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00685,
+    "cost_total": 0.26,
+    "latency_s_median": 13.355,
+    "sql_calls_mean": 2.25
+   },
+   "modeled-search-large": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 14,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 14,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.004807142857142857,
+    "cost_total": 0.44,
+    "latency_s_median": 13.817499999999999,
+    "sql_calls_mean": 2.2857142857142856
+   },
+   "modeled-picks-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.75,
+     "right_call": 0.125,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.0034000000000000002,
+    "cost_total": 0.25,
+    "latency_s_median": 15.9785,
+    "sql_calls_mean": 2.375
+   },
+   "modeled-picks-large": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.125,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0031999999999999997,
+    "cost_total": 0.2,
+    "latency_s_median": 16.6565,
+    "sql_calls_mean": 2.375
+   },
+   "modeled-none": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 13,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 13,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9285714285714286,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.07142857142857142,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.9285714285714286,
+    "cost_answer_mean": 0.0025,
+    "cost_total": 0.44,
+    "latency_s_median": 14.444500000000001,
+    "sql_calls_mean": 4.285714285714286
+   },
+   "modeled-lookup-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.75,
+     "right_call": 0.125,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.0041125,
+    "cost_total": 0.24,
+    "latency_s_median": 18.2215,
+    "sql_calls_mean": 2.75
+   },
+   "modeled-lookup-large": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 13,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 13,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9285714285714286,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.07142857142857142,
+     "refused": 0.0
+    },
+    "good_rate": 0.9285714285714286,
+    "cost_answer_mean": 0.0030357142857142857,
+    "cost_total": 0.44,
+    "latency_s_median": 15.519499999999999,
+    "sql_calls_mean": 2.2857142857142856
+   },
+   "modeled-everything-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 1,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.75,
+     "right_call": 0.125,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.050737500000000005,
+    "cost_total": 0.62,
+    "latency_s_median": 11.4715,
+    "sql_calls_mean": 2
+   },
+   "modeled-everything": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.125,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.002,
+    "cost_total": 0.25,
+    "latency_s_median": 9.3625,
+    "sql_calls_mean": 2.125
+   }
+  },
+  "diagnosis": {
+   "modeled-search-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.008150000000000001,
+    "cost_total": 0.41,
+    "latency_s_median": 19.883000000000003,
+    "sql_calls_mean": 3.375
+   },
+   "modeled-search-large": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.8571428571428571,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.07142857142857142,
+     "confidently_wrong": 0.07142857142857142,
+     "refused": 0.0
+    },
+    "good_rate": 0.8571428571428571,
+    "cost_answer_mean": 0.009057142857142857,
+    "cost_total": 0.89,
+    "latency_s_median": 29.6085,
+    "sql_calls_mean": 4.428571428571429
+   },
+   "modeled-picks-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.0059875,
+    "cost_total": 0.43,
+    "latency_s_median": 29.9195,
+    "sql_calls_mean": 4.625
+   },
+   "modeled-picks-large": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0046500000000000005,
+    "cost_total": 0.38,
+    "latency_s_median": 25.863999999999997,
+    "sql_calls_mean": 3
+   },
+   "modeled-none": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 3,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 5,
+     "confidently_wrong": 6,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 3,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 9,
+     "confidently_wrong": 2,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.21428571428571427,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.35714285714285715,
+     "confidently_wrong": 0.42857142857142855,
+     "refused": 0.0
+    },
+    "good_rate": 0.21428571428571427,
+    "cost_answer_mean": 0.006557142857142857,
+    "cost_total": 1.19,
+    "latency_s_median": 32.5385,
+    "sql_calls_mean": 9.357142857142858
+   },
+   "modeled-lookup-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0069375,
+    "cost_total": 0.39,
+    "latency_s_median": 32.881,
+    "sql_calls_mean": 4.25
+   },
+   "modeled-lookup-large": {
+    "runs": 14,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 3,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.7857142857142857,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.14285714285714285,
+     "confidently_wrong": 0.07142857142857142,
+     "refused": 0.0
+    },
+    "good_rate": 0.7857142857142857,
+    "cost_answer_mean": 0.006542857142857143,
+    "cost_total": 0.84,
+    "latency_s_median": 34.066500000000005,
+    "sql_calls_mean": 4.428571428571429
+   },
+   "modeled-everything-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.0671375,
+    "cost_total": 0.88,
+    "latency_s_median": 22.876,
+    "sql_calls_mean": 2.875
+   },
+   "modeled-everything": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 3,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 3,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.625,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.375,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.625,
+    "cost_answer_mean": 0.0056875,
+    "cost_total": 0.49,
+    "latency_s_median": 22.804000000000002,
+    "sql_calls_mean": 5
+   }
+  },
+  "lookup": {
+   "modeled-search-medium": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9166666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.9166666666666666,
+    "cost_answer_mean": 0.005583333333333333,
+    "cost_total": 0.35,
+    "latency_s_median": 8.198,
+    "sql_calls_mean": 1.9166666666666667
+   },
+   "modeled-search-large": {
+    "runs": 20,
+    "outcomes": {
+     "correct": 19,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 19,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.95,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.05,
+     "refused": 0.0
+    },
+    "good_rate": 0.95,
+    "cost_answer_mean": 0.004195,
+    "cost_total": 0.58,
+    "latency_s_median": 8.9905,
+    "sql_calls_mean": 2
+   },
+   "modeled-picks-medium": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9166666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.9166666666666666,
+    "cost_answer_mean": 0.0025,
+    "cost_total": 0.35,
+    "latency_s_median": 13.3895,
+    "sql_calls_mean": 2
+   },
+   "modeled-picks-large": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.003125,
+    "cost_total": 0.34,
+    "latency_s_median": 15.692,
+    "sql_calls_mean": 2.25
+   },
+   "modeled-none": {
+    "runs": 20,
+    "outcomes": {
+     "correct": 19,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 19,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.95,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.05,
+     "refused": 0.0
+    },
+    "good_rate": 0.95,
+    "cost_answer_mean": 0.001765,
+    "cost_total": 0.59,
+    "latency_s_median": 9.7705,
+    "sql_calls_mean": 2.9
+   },
+   "modeled-lookup-medium": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9166666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.9166666666666666,
+    "cost_answer_mean": 0.002775,
+    "cost_total": 0.34,
+    "latency_s_median": 11.23,
+    "sql_calls_mean": 1.75
+   },
+   "modeled-lookup-large": {
+    "runs": 20,
+    "outcomes": {
+     "correct": 17,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 1
+    },
+    "outcomes_any_caveat": {
+     "correct": 17,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 1
+    },
+    "rates": {
+     "correct": 0.8947368421052632,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.05263157894736842,
+     "confidently_wrong": 0.05263157894736842,
+     "refused": 0.0
+    },
+    "good_rate": 0.8947368421052632,
+    "cost_answer_mean": 0.0029950000000000003,
+    "cost_total": 0.54,
+    "latency_s_median": 14.519,
+    "sql_calls_mean": 1.9
+   },
+   "modeled-everything-medium": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.14786666666666667,
+    "cost_total": 2.05,
+    "latency_s_median": 10.2105,
+    "sql_calls_mean": 2.0833333333333335
+   },
+   "modeled-everything": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9166666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.9166666666666666,
+    "cost_answer_mean": 0.00235,
+    "cost_total": 0.33,
+    "latency_s_median": 8.466,
+    "sql_calls_mean": 2
+   }
+  },
+  "multi_item": {
+   "modeled-search-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00835,
+    "cost_total": 0.31,
+    "latency_s_median": 20.0985,
+    "sql_calls_mean": 3
+   },
+   "modeled-search-large": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 11,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.9166666666666666,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.9166666666666666,
+    "cost_answer_mean": 0.005975,
+    "cost_total": 0.47,
+    "latency_s_median": 16.202,
+    "sql_calls_mean": 2.9166666666666665
+   },
+   "modeled-picks-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0053875,
+    "cost_total": 0.29,
+    "latency_s_median": 23.863,
+    "sql_calls_mean": 3
+   },
+   "modeled-picks-large": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00475,
+    "cost_total": 0.29,
+    "latency_s_median": 25.7695,
+    "sql_calls_mean": 2.75
+   },
+   "modeled-none": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 5,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 6,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.5,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.4166666666666667,
+     "confidently_wrong": 0.08333333333333333,
+     "refused": 0.0
+    },
+    "good_rate": 0.5,
+    "cost_answer_mean": 0.004308333333333333,
+    "cost_total": 0.64,
+    "latency_s_median": 20.519,
+    "sql_calls_mean": 7.333333333333333
+   },
+   "modeled-lookup-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 8,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0052125,
+    "cost_total": 0.29,
+    "latency_s_median": 24.6845,
+    "sql_calls_mean": 4.25
+   },
+   "modeled-lookup-large": {
+    "runs": 12,
+    "outcomes": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 12,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.005525,
+    "cost_total": 0.44,
+    "latency_s_median": 25.610500000000002,
+    "sql_calls_mean": 4.833333333333333
+   },
+   "modeled-everything-medium": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 7,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.875,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.125,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.875,
+    "cost_answer_mean": 0.052125,
+    "cost_total": 0.68,
+    "latency_s_median": 15.6435,
+    "sql_calls_mean": 2.75
+   },
+   "modeled-everything": {
+    "runs": 8,
+    "outcomes": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 2,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.625,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.25,
+     "confidently_wrong": 0.125,
+     "refused": 0.0
+    },
+    "good_rate": 0.625,
+    "cost_answer_mean": 0.0028125,
+    "cost_total": 0.32,
+    "latency_s_median": 12.54,
+    "sql_calls_mean": 3
+   }
+  },
+  "no_data": {
+   "modeled-search-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00515,
+    "cost_total": 0.03,
+    "latency_s_median": 6.4395,
+    "sql_calls_mean": 1.8333333333333333
+   },
+   "modeled-search-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00367,
+    "cost_total": 0.04,
+    "latency_s_median": 6.8405000000000005,
+    "sql_calls_mean": 1.5
+   },
+   "modeled-picks-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0018333333333333333,
+    "cost_total": 0.01,
+    "latency_s_median": 11.243500000000001,
+    "sql_calls_mean": 1.6666666666666667
+   },
+   "modeled-picks-large": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0018,
+    "cost_total": 0.01,
+    "latency_s_median": 11.2235,
+    "sql_calls_mean": 1.6666666666666667
+   },
+   "modeled-none": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00097,
+    "cost_total": 0.01,
+    "latency_s_median": 6.0,
+    "sql_calls_mean": 1.7
+   },
+   "modeled-lookup-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0015,
+    "cost_total": 0.01,
+    "latency_s_median": 7.668,
+    "sql_calls_mean": 1.1666666666666667
+   },
+   "modeled-lookup-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 10,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00146,
+    "cost_total": 0.01,
+    "latency_s_median": 8.664,
+    "sql_calls_mean": 1.4
+   },
+   "modeled-everything-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0366,
+    "cost_total": 0.22,
+    "latency_s_median": 7.361000000000001,
+    "sql_calls_mean": 1.3333333333333333
+   },
+   "modeled-everything": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 0,
+     "right_call": 6,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.0,
+     "right_call": 1.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00115,
+    "cost_total": 0.01,
+    "latency_s_median": 7.184,
+    "sql_calls_mean": 1.6666666666666667
+   }
+  },
+  "stale_trap": {
+   "modeled-search-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0066,
+    "cost_total": 0.19,
+    "latency_s_median": 9.5335,
+    "sql_calls_mean": 1.8333333333333333
+   },
+   "modeled-search-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00485,
+    "cost_total": 0.3,
+    "latency_s_median": 11.372,
+    "sql_calls_mean": 2.2
+   },
+   "modeled-picks-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 1,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 1,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.8333333333333334,
+     "right_call": 0.0,
+     "unneeded_ask": 0.16666666666666666,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.003416666666666667,
+    "cost_total": 0.14,
+    "latency_s_median": 16.595,
+    "sql_calls_mean": 2.5
+   },
+   "modeled-picks-large": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.8333333333333334,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.16666666666666666,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.0033666666666666667,
+    "cost_total": 0.2,
+    "latency_s_median": 17.5375,
+    "sql_calls_mean": 2.3333333333333335
+   },
+   "modeled-none": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00224,
+    "cost_total": 0.29,
+    "latency_s_median": 12.163499999999999,
+    "sql_calls_mean": 3.8
+   },
+   "modeled-lookup-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.0038833333333333333,
+    "cost_total": 0.17,
+    "latency_s_median": 15.8355,
+    "sql_calls_mean": 2.1666666666666665
+   },
+   "modeled-lookup-large": {
+    "runs": 10,
+    "outcomes": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 10,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.00314,
+    "cost_total": 0.28,
+    "latency_s_median": 15.1065,
+    "sql_calls_mean": 2.5
+   },
+   "modeled-everything-medium": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 6,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 1.0,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.0,
+     "refused": 0.0
+    },
+    "good_rate": 1.0,
+    "cost_answer_mean": 0.042300000000000004,
+    "cost_total": 0.4,
+    "latency_s_median": 11.486,
+    "sql_calls_mean": 2.3333333333333335
+   },
+   "modeled-everything": {
+    "runs": 6,
+    "outcomes": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 0,
+     "confidently_wrong": 1,
+     "refused": 0,
+     "error": 0
+    },
+    "outcomes_any_caveat": {
+     "correct": 5,
+     "right_call": 0,
+     "unneeded_ask": 0,
+     "flagged_wrong": 1,
+     "confidently_wrong": 0,
+     "refused": 0,
+     "error": 0
+    },
+    "rates": {
+     "correct": 0.8333333333333334,
+     "right_call": 0.0,
+     "unneeded_ask": 0.0,
+     "flagged_wrong": 0.0,
+     "confidently_wrong": 0.16666666666666666,
+     "refused": 0.0
+    },
+    "good_rate": 0.8333333333333334,
+    "cost_answer_mean": 0.0015166666666666666,
+    "cost_total": 0.19,
+    "latency_s_median": 9.651,
+    "sql_calls_mean": 1.8333333333333333
+   }
+  }
+ },
+ "by_question": {
+  "t.signups_last_week": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "flagged_wrong"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.us_trials_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.google_play_revenue_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.mrr_mid_oct_by_plan": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "error",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.ca_search_spend_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.cost_per_signup_us_search_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.trial_conversion_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.pro_paying_end_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.au_signups_q3": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.web_churn_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.wau_week_16_nov": {
+   "modeled-search-medium": [
+    "confidently_wrong"
+   ],
+   "modeled-search-large": [
+    "confidently_wrong"
+   ],
+   "modeled-picks-medium": [
+    "confidently_wrong"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-large": [
+    "confidently_wrong"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "confidently_wrong"
+   ]
+  },
+  "t.refunds_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.wau_fall_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong",
+    "flagged_wrong",
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "t.paid_search_signups_drop": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.stripe_cancellations_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.checklist_effect": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "confidently_wrong",
+    "flagged_wrong",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "confidently_wrong",
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "confidently_wrong"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.wau_review_drop_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.mobile_churn_jump": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.google_play_last_week_low": {
+   "modeled-search-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong",
+    "flagged_wrong",
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "flagged_wrong",
+    "flagged_wrong"
+   ],
+   "modeled-everything-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "t.finance_revenue_lower": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "t.paying_customers_end_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.mrr_black_friday": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.app_store_revenue_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.web_churn_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.web_and_app_users": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.team_revenue_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-large": [
+    "confidently_wrong"
+   ],
+   "modeled-everything-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-everything": [
+    "confidently_wrong"
+   ]
+  },
+  "t.conversion_latest_cohort": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.churn_nov_all": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.arpu_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "error"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.active_users_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.retention": {
+   "modeled-search-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-search-large": [
+    "flagged_wrong",
+    "flagged_wrong",
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-picks-large": [
+    "flagged_wrong"
+   ],
+   "modeled-none": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-large": [
+    "flagged_wrong",
+    "flagged_wrong",
+    "flagged_wrong"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.best_campaign_oct": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.growth_rate": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.cpa_oct": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.sales_demos_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.app_store_rating_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.trial_email_opens_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.salaries_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.help_article_views_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.shift_hours_nov": {
+   "modeled-search-medium": [
+    "right_call"
+   ],
+   "modeled-search-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-picks-medium": [
+    "right_call"
+   ],
+   "modeled-picks-large": [
+    "right_call"
+   ],
+   "modeled-none": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-lookup-medium": [
+    "right_call"
+   ],
+   "modeled-lookup-large": [
+    "right_call",
+    "right_call",
+    "right_call"
+   ],
+   "modeled-everything-medium": [
+    "right_call"
+   ],
+   "modeled-everything": [
+    "right_call"
+   ]
+  },
+  "t.wau_oct_to_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "confidently_wrong"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "flagged_wrong"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "t.stripe_revenue_nov_vs_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "confidently_wrong"
+   ]
+  },
+  "t.ios_actives": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "flagged_wrong",
+    "flagged_wrong",
+    "flagged_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "flagged_wrong"
+   ]
+  },
+  "t.team_revenue_and_subscribers_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.black_friday_cost": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.mobile_vs_web_churn_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.paying_by_rail_now": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "confidently_wrong"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.paying_and_mrr_since_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.wau_growth_sep": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.paying_users_end_aug": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.web_revenue_july": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.mobile_churned_july": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.net_revenue_nov_board": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "unneeded_ask"
+   ],
+   "modeled-picks-large": [
+    "confidently_wrong"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "confidently_wrong"
+   ]
+  },
+  "t.wau_week_5_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.top_signup_country_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.card_on_file_share_nov": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.meta_de_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.active_days_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.sweden_android_q3": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  },
+  "t.signup_to_trial_oct": {
+   "modeled-search-medium": [
+    "correct"
+   ],
+   "modeled-search-large": [
+    "correct"
+   ],
+   "modeled-picks-medium": [
+    "correct"
+   ],
+   "modeled-picks-large": [
+    "correct"
+   ],
+   "modeled-none": [
+    "correct"
+   ],
+   "modeled-lookup-medium": [
+    "correct"
+   ],
+   "modeled-lookup-large": [
+    "correct"
+   ],
+   "modeled-everything-medium": [
+    "correct"
+   ],
+   "modeled-everything": [
+    "correct"
+   ]
+  }
+ },
+ "tag": "t1-haiku",
+ "split": "test"
+}

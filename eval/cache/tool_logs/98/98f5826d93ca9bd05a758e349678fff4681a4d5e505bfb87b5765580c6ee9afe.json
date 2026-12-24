@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select rail, count(*) as at_start, count(*) filter (where churned_in_month) as churned, avg(case when churned_in_month then 1.0 else 0 end) as rate, bool_and(is_complete_month) as complete from marts.fct_subscription_months where month_start = date '2026-07-01' group by rail order by rail", "rows": 3, "ms": 136, "error": null}]

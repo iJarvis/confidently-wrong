@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT table_schema, table_name, column_name FROM information_schema.columns WHERE lower(table_name) LIKE '%demo%' OR lower(column_name) LIKE '%demo%' OR lower(table_name) LIKE '%hubspot%' OR lower(table_name) LIKE '%deal%' OR lower(table_name) LIKE '%lead%' OR lower(table_name) LIKE '%pipeline%'", "rows": 0, "ms": 147, "error": null}]

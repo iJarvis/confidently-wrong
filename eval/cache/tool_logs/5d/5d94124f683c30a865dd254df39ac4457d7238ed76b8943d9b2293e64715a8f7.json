@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT sum(net_usd) net, sum(gross_usd) gross, sum(discount_usd) disc, sum(tax_usd) tax, count(*) n FROM marts.fct_payments WHERE rail='stripe' AND charged_date BETWEEN '2026-07-01' AND '2026-07-31'", "rows": 1, "ms": 164, "error": null}]

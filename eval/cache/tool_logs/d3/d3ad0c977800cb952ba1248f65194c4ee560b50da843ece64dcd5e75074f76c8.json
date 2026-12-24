@@ -1,0 +1,1 @@
+[{"tool": "search_context", "query": "salaries payroll expenses", "results": ["doc.source_outside_003", "doc.note_01149", "doc.note_10827", "doc.note_01070", "doc.note_08530"], "ms": 1305, "error": null}, {"tool": "fetch_context", "id": "doc.source_outside_003", "ms": 0, "error": null}]

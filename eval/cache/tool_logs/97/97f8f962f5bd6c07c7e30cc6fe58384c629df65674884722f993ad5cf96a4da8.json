@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT table_schema, table_name FROM information_schema.tables WHERE lower(table_name) LIKE '%email%' OR lower(table_name) LIKE '%campaign%' OR lower(table_name) LIKE '%open%' OR lower(table_name) LIKE '%customerio%' OR lower(table_name) LIKE '%message%'", "rows": 0, "ms": 167, "error": null}]

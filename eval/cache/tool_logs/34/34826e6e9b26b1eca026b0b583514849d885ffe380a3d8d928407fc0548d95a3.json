@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select ad_platform, country, count(*) n, count(distinct date) d, sum(impressions) imp, sum(clicks) clk, sum(spend_usd) spend from marts.fct_ad_spend_daily where date between '2026-10-01' and '2026-10-31' and (country ilike '%de%' or country ilike '%germ%') group by 1,2", "rows": 2, "ms": 140, "error": null}]

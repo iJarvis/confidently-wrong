@@ -1,0 +1,3383 @@
+{
+ "cells": {
+  "H-none-small": {
+   "id": "H-none-small",
+   "model": "haiku",
+   "condition": "modeled-none",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.1711,
+   "routing_cost": 0,
+   "recall": 0.0,
+   "recall_shown": 0.0,
+   "prompt_tokens": 1388.7333333333333,
+   "input_tokens": 21514.616666666665,
+   "median_s": 12.459,
+   "p95_s": 41.138,
+   "sql_calls": 4.633333333333334,
+   "context_calls": 0,
+   "usable": {
+    "n": 60,
+    "k": 48,
+    "rate": 0.8
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 5,
+    "rate": 0.08333333333333333
+   },
+   "outcomes": {
+    "correct": 37,
+    "flagged_wrong": 7,
+    "right_call": 11,
+    "confidently_wrong": 5
+   },
+   "cost_per_usable": 0.0035645833333333332
+  },
+  "H-everything-small": {
+   "id": "H-everything-small",
+   "model": "haiku",
+   "condition": "modeled-everything",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.1459,
+   "routing_cost": 0,
+   "recall": 0.85556,
+   "recall_shown": 0.85556,
+   "prompt_tokens": 10704.2,
+   "input_tokens": 38468.433333333334,
+   "median_s": 10.4805,
+   "p95_s": 23.524,
+   "sql_calls": 2.3833333333333333,
+   "context_calls": 0,
+   "usable": {
+    "n": 60,
+    "k": 51,
+    "rate": 0.85
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 4,
+    "rate": 0.06666666666666667
+   },
+   "outcomes": {
+    "correct": 39,
+    "right_call": 12,
+    "flagged_wrong": 5,
+    "confidently_wrong": 4
+   },
+   "cost_per_usable": 0.0028607843137254904
+  },
+  "H-search-medium": {
+   "id": "H-search-medium",
+   "model": "haiku",
+   "condition": "modeled-search-medium",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.4048,
+   "routing_cost": 0,
+   "recall": 0.7805566666666667,
+   "recall_shown": 0.7861116666666667,
+   "prompt_tokens": 18052.15,
+   "input_tokens": 62316.433333333334,
+   "median_s": 10.837,
+   "p95_s": 28.263,
+   "sql_calls": 2.3666666666666667,
+   "context_calls": 0.06666666666666667,
+   "usable": {
+    "n": 60,
+    "k": 57,
+    "rate": 0.95
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 1,
+    "rate": 0.016666666666666666
+   },
+   "outcomes": {
+    "correct": 46,
+    "right_call": 11,
+    "flagged_wrong": 2,
+    "confidently_wrong": 1
+   },
+   "cost_per_usable": 0.007101754385964912
+  },
+  "H-lookup-medium": {
+   "id": "H-lookup-medium",
+   "model": "haiku",
+   "condition": "modeled-lookup-medium",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.2315,
+   "routing_cost": 0,
+   "recall": 0.66528,
+   "recall_shown": 0.8430566666666667,
+   "prompt_tokens": 1836.5333333333333,
+   "input_tokens": 42826.316666666666,
+   "median_s": 16.155,
+   "p95_s": 36.44,
+   "sql_calls": 2.466666666666667,
+   "context_calls": 5.033333333333333,
+   "usable": {
+    "n": 60,
+    "k": 57,
+    "rate": 0.95
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 1,
+    "rate": 0.016666666666666666
+   },
+   "outcomes": {
+    "correct": 45,
+    "right_call": 12,
+    "flagged_wrong": 2,
+    "confidently_wrong": 1
+   },
+   "cost_per_usable": 0.00406140350877193
+  },
+  "H-picks-medium": {
+   "id": "H-picks-medium",
+   "model": "haiku",
+   "condition": "modeled-picks-medium",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.3306,
+   "routing_cost": 0.1097,
+   "recall": 0.9305583333333334,
+   "recall_shown": 0.9305583333333334,
+   "prompt_tokens": 5332.35,
+   "input_tokens": 25552.633333333335,
+   "median_s": 16.194499999999998,
+   "p95_s": 35.822,
+   "sql_calls": 2.6333333333333333,
+   "context_calls": 0.03333333333333333,
+   "usable": {
+    "n": 60,
+    "k": 55,
+    "rate": 0.9166666666666666
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 1,
+    "rate": 0.016666666666666666
+   },
+   "outcomes": {
+    "correct": 43,
+    "right_call": 12,
+    "flagged_wrong": 3,
+    "unneeded_ask": 1,
+    "confidently_wrong": 1
+   },
+   "cost_per_usable": 0.006010909090909091
+  },
+  "H-search-large": {
+   "id": "H-search-large",
+   "model": "haiku",
+   "condition": "modeled-search-large",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 0.4081,
+   "routing_cost": 0,
+   "recall": 0.6930583333333333,
+   "recall_shown": 0.6986133333333333,
+   "prompt_tokens": 17954.4,
+   "input_tokens": 62903.73333333333,
+   "median_s": 10.905000000000001,
+   "p95_s": 31.979,
+   "sql_calls": 2.6,
+   "context_calls": 0.16666666666666666,
+   "usable": {
+    "n": 60,
+    "k": 56,
+    "rate": 0.9333333333333333
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 3,
+    "rate": 0.05
+   },
+   "outcomes": {
+    "correct": 45,
+    "right_call": 11,
+    "confidently_wrong": 3,
+    "flagged_wrong": 1
+   },
+   "cost_per_usable": 0.007287500000000001
+  },
+  "H-lookup-large": {
+   "id": "H-lookup-large",
+   "model": "haiku",
+   "condition": "modeled-lookup-large",
+   "runs": 60,
+   "failed": {
+    "t.arpu_nov-v2-modeled-lookup-large-r1": "claude_error: error_max_structured_output_retries",
+    "t.mrr_mid_oct_by_plan-v2-modeled-lookup-large-r1": "claude_error: error_max_structured_output_retries"
+   },
+   "flagged": false,
+   "cost": 0.21989999999999998,
+   "routing_cost": 0,
+   "recall": 0.6000016666666667,
+   "recall_shown": 0.8222233333333333,
+   "prompt_tokens": 1836.5333333333333,
+   "input_tokens": 43472.76666666667,
+   "median_s": 17.298000000000002,
+   "p95_s": 37.375,
+   "sql_calls": 2.4833333333333334,
+   "context_calls": 5.15,
+   "usable": {
+    "n": 58,
+    "k": 55,
+    "rate": 0.9482758620689655
+   },
+   "confidently_wrong": {
+    "n": 58,
+    "k": 2,
+    "rate": 0.034482758620689655
+   },
+   "outcomes": {
+    "correct": 45,
+    "right_call": 10,
+    "error": 2,
+    "flagged_wrong": 1,
+    "confidently_wrong": 2
+   },
+   "cost_per_usable": 0.003998181818181818
+  },
+  "H-picks-large": {
+   "id": "H-picks-large",
+   "model": "haiku",
+   "condition": "modeled-picks-large",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 3.3567,
+   "routing_cost": 3.1476,
+   "recall": 0.93889,
+   "recall_shown": 0.93889,
+   "prompt_tokens": 5514.633333333333,
+   "input_tokens": 24223.066666666666,
+   "median_s": 17.017000000000003,
+   "p95_s": 33.406,
+   "sql_calls": 2.433333333333333,
+   "context_calls": 0.016666666666666666,
+   "usable": {
+    "n": 60,
+    "k": 58,
+    "rate": 0.9666666666666667
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 1,
+    "rate": 0.016666666666666666
+   },
+   "outcomes": {
+    "correct": 46,
+    "right_call": 12,
+    "confidently_wrong": 1,
+    "flagged_wrong": 1
+   },
+   "cost_per_usable": 0.057874137931034485
+  },
+  "H-everything-medium": {
+   "id": "H-everything-medium",
+   "model": "haiku",
+   "condition": "modeled-everything-medium",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 4.0649,
+   "routing_cost": 0,
+   "recall": 1.0,
+   "recall_shown": 1.0,
+   "prompt_tokens": 309560.5333333333,
+   "input_tokens": 766760.9166666666,
+   "median_s": 10.7075,
+   "p95_s": 24.264,
+   "sql_calls": 2.0833333333333335,
+   "context_calls": 0,
+   "usable": {
+    "n": 60,
+    "k": 57,
+    "rate": 0.95
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 0,
+    "rate": 0.0
+   },
+   "outcomes": {
+    "correct": 44,
+    "right_call": 13,
+    "flagged_wrong": 3
+   },
+   "cost_per_usable": 0.07131403508771929
+  },
+  "O-search-large": {
+   "id": "O-search-large",
+   "model": "opus",
+   "condition": "modeled-search-large",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 13.2631,
+   "routing_cost": 0,
+   "recall": 0.7069466666666666,
+   "recall_shown": 0.7125016666666667,
+   "prompt_tokens": 17954.4,
+   "input_tokens": 63793.88333333333,
+   "median_s": 16.4925,
+   "p95_s": 30.377,
+   "sql_calls": 1.85,
+   "context_calls": 0.26666666666666666,
+   "usable": {
+    "n": 60,
+    "k": 57,
+    "rate": 0.95
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 1,
+    "rate": 0.016666666666666666
+   },
+   "outcomes": {
+    "correct": 45,
+    "right_call": 12,
+    "flagged_wrong": 2,
+    "confidently_wrong": 1
+   },
+   "cost_per_usable": 0.2326859649122807
+  },
+  "O-lookup-large": {
+   "id": "O-lookup-large",
+   "model": "opus",
+   "condition": "modeled-lookup-large",
+   "runs": 60,
+   "failed": {
+    "t.mobile_churn_jump-v2-modeled-lookup-large-r1": "other_model: claude-haiku-5-5, claude-opus-5-5"
+   },
+   "flagged": false,
+   "cost": 5.462,
+   "routing_cost": 0,
+   "recall": 0.6972266666666667,
+   "recall_shown": 0.8902783333333333,
+   "prompt_tokens": 1836.5333333333333,
+   "input_tokens": 37075.183333333334,
+   "median_s": 23.2435,
+   "p95_s": 36.017,
+   "sql_calls": 1.8166666666666667,
+   "context_calls": 4.85,
+   "usable": {
+    "n": 59,
+    "k": 57,
+    "rate": 0.9661016949152542
+   },
+   "confidently_wrong": {
+    "n": 59,
+    "k": 0,
+    "rate": 0.0
+   },
+   "outcomes": {
+    "correct": 45,
+    "right_call": 12,
+    "flagged_wrong": 2,
+    "error": 1
+   },
+   "cost_per_usable": 0.09582456140350877
+  },
+  "O-everything-medium": {
+   "id": "O-everything-medium",
+   "model": "opus",
+   "condition": "modeled-everything-medium",
+   "runs": 60,
+   "failed": {},
+   "flagged": false,
+   "cost": 14.0224,
+   "routing_cost": 0,
+   "recall": 1.0,
+   "recall_shown": 1.0,
+   "prompt_tokens": 309560.5333333333,
+   "input_tokens": 743615.1,
+   "median_s": 22.796,
+   "p95_s": 40.529,
+   "sql_calls": 1.5833333333333333,
+   "context_calls": 0,
+   "usable": {
+    "n": 60,
+    "k": 59,
+    "rate": 0.9833333333333333
+   },
+   "confidently_wrong": {
+    "n": 60,
+    "k": 0,
+    "rate": 0.0
+   },
+   "outcomes": {
+    "correct": 47,
+    "right_call": 12,
+    "flagged_wrong": 1
+   },
+   "cost_per_usable": 0.23766779661016948
+  }
+ },
+ "comparisons": [
+  {
+   "set": "H1",
+   "x": "H-search-medium",
+   "y": "H-everything-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.95,
+     "effect": 0.0,
+     "lo": -0.06666666666666665,
+     "hi": 0.06666666666666665,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 2,
+     "ties": 56,
+     "verdict": "inconclusive",
+     "questions_needed": null,
+     "if_runs_independent": {
+      "lo": -0.08333333333333326,
+      "hi": 0.08333333333333326
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.016666666666666666,
+     "effect": 0.016666666666666666,
+     "lo": 0.0,
+     "hi": 0.05,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 1,
+     "ties": 59,
+     "verdict": "inconclusive",
+     "questions_needed": 458,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.05
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.07131403508771929,
+     "b": 0.007101754385964912,
+     "effect": -0.9004157543851017,
+     "lo": -0.9243798067722799,
+     "hi": -0.8653351740143853,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 57,
+     "losses": 2,
+     "ties": 1,
+     "verdict": "better",
+     "questions_needed": 2
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.06774833333333333,
+     "b": 0.0067466666666666664,
+     "effect": -0.9004157543851017,
+     "lo": -0.9248866471220205,
+     "hi": -0.8649422482511795,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 60,
+     "losses": 0,
+     "ties": 0,
+     "verdict": "better",
+     "questions_needed": 3
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.0833333333333335,
+     "b": 2.3666666666666667,
+     "effect": 0.1359999999999999,
+     "lo": 0.0,
+     "hi": 0.30327868852459017,
+     "p": 0.08264586770661467,
+     "p_method": "20,000 random swaps",
+     "wins": 11,
+     "losses": 20,
+     "ties": 29,
+     "verdict": "inconclusive",
+     "questions_needed": 132
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.7075,
+     "b": 10.837,
+     "effect": 0.012094326406724365,
+     "lo": -0.1426413632842758,
+     "hi": 0.30261693997000916,
+     "p": 0.8859057047147643,
+     "p_method": "20,000 random swaps",
+     "wins": 32,
+     "losses": 28,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 34452
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.retention",
+      "t.wau_week_16_nov"
+     ],
+     "better": [
+      "t.team_revenue_nov",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.wau_week_16_nov"
+     ],
+     "better": [],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H1",
+   "x": "H-lookup-medium",
+   "y": "H-everything-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.95,
+     "effect": 0.0,
+     "lo": -0.06666666666666665,
+     "hi": 0.06666666666666665,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 2,
+     "ties": 56,
+     "verdict": "inconclusive",
+     "questions_needed": null,
+     "if_runs_independent": {
+      "lo": -0.08333333333333326,
+      "hi": 0.08333333333333326
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.016666666666666666,
+     "effect": 0.016666666666666666,
+     "lo": 0.0,
+     "hi": 0.05,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 1,
+     "ties": 59,
+     "verdict": "inconclusive",
+     "questions_needed": 458,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.05
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.07131403508771929,
+     "b": 0.00406140350877193,
+     "effect": -0.9430490294964206,
+     "lo": -0.957820124906236,
+     "hi": -0.9218821666093338,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 57,
+     "losses": 2,
+     "ties": 1,
+     "verdict": "better",
+     "questions_needed": 2
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.06774833333333333,
+     "b": 0.0038583333333333334,
+     "effect": -0.9430490294964206,
+     "lo": -0.958288959886404,
+     "hi": -0.9213091922005571,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 60,
+     "losses": 0,
+     "ties": 0,
+     "verdict": "better",
+     "questions_needed": 2
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.0833333333333335,
+     "b": 2.466666666666667,
+     "effect": 0.18399999999999994,
+     "lo": 0.015151515151515138,
+     "hi": 0.36936936936936915,
+     "p": 0.05539723013849308,
+     "p_method": "20,000 random swaps",
+     "wins": 14,
+     "losses": 23,
+     "ties": 23,
+     "verdict": "worse",
+     "questions_needed": 98
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.7075,
+     "b": 16.155,
+     "effect": 0.5087555451786132,
+     "lo": 0.25027793836438805,
+     "hi": 0.7124113850386202,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 12,
+     "losses": 48,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 17
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.retention",
+      "t.wau_week_16_nov"
+     ],
+     "better": [
+      "t.google_play_last_week_low",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.wau_week_16_nov"
+     ],
+     "better": [],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H1",
+   "x": "H-picks-medium",
+   "y": "H-everything-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.9166666666666666,
+     "effect": -0.033333333333333326,
+     "lo": -0.1166666666666667,
+     "hi": 0.04999999999999993,
+     "p": 0.6875,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 4,
+     "ties": 54,
+     "verdict": "inconclusive",
+     "questions_needed": 700,
+     "if_runs_independent": {
+      "lo": -0.1166666666666667,
+      "hi": 0.050000000000000044
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.016666666666666666,
+     "effect": 0.016666666666666666,
+     "lo": 0.0,
+     "hi": 0.05,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 1,
+     "ties": 59,
+     "verdict": "inconclusive",
+     "questions_needed": 458,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.05
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.07131403508771929,
+     "b": 0.006010909090909091,
+     "effect": -0.915712116366499,
+     "lo": -0.9314956602858475,
+     "hi": -0.8925638375139747,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 55,
+     "losses": 4,
+     "ties": 1,
+     "verdict": "better",
+     "questions_needed": 2
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.06774833333333333,
+     "b": 0.00551,
+     "effect": -0.9186695859676745,
+     "lo": -0.9344857585959072,
+     "hi": -0.8969088954757174,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 60,
+     "losses": 0,
+     "ties": 0,
+     "verdict": "better",
+     "questions_needed": 2
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.0833333333333335,
+     "b": 2.6333333333333333,
+     "effect": 0.2639999999999998,
+     "lo": 0.1015625,
+     "hi": 0.44094488188976366,
+     "p": 0.0019499025048747563,
+     "p_method": "20,000 random swaps",
+     "wins": 4,
+     "losses": 26,
+     "ties": 30,
+     "verdict": "worse",
+     "questions_needed": 40
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.7075,
+     "b": 16.194499999999998,
+     "effect": 0.5124445482138686,
+     "lo": 0.32056814095649044,
+     "hi": 0.846460798984265,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 2,
+     "losses": 58,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 20
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.finance_revenue_lower",
+      "t.net_revenue_nov_board",
+      "t.retention",
+      "t.wau_week_16_nov"
+     ],
+     "better": [
+      "t.google_play_last_week_low",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.16198675519772893,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.wau_week_16_nov"
+     ],
+     "better": [],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H2",
+   "x": "H-search-large",
+   "y": "H-everything-small",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.85,
+     "b": 0.9333333333333333,
+     "effect": 0.08333333333333337,
+     "lo": -0.016666666666666607,
+     "hi": 0.18333333333333335,
+     "p": 0.1796875,
+     "p_method": "exact",
+     "wins": 7,
+     "losses": 2,
+     "ties": 51,
+     "verdict": "inconclusive",
+     "questions_needed": 163,
+     "if_runs_independent": {
+      "lo": -0.033333333333333326,
+      "hi": 0.19999999999999996
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.06666666666666667,
+     "b": 0.05,
+     "effect": -0.016666666666666663,
+     "lo": -0.08333333333333334,
+     "hi": 0.05,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 2,
+     "ties": 55,
+     "verdict": "inconclusive",
+     "questions_needed": 2326,
+     "if_runs_independent": {
+      "lo": -0.1,
+      "hi": 0.06666666666666667
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0028607843137254904,
+     "b": 0.007287500000000001,
+     "effect": 1.547378341329678,
+     "lo": 0.9594472519118107,
+     "hi": 2.2888996921082483,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 7,
+     "losses": 51,
+     "ties": 2,
+     "verdict": "worse",
+     "questions_needed": 10
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0024316666666666666,
+     "b": 0.006801666666666667,
+     "effect": 1.7971213159698425,
+     "lo": 1.2956621004566213,
+     "hi": 2.4177545691906004,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 1,
+     "losses": 59,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 5
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.3833333333333333,
+     "b": 2.6,
+     "effect": 0.09090909090909105,
+     "lo": -0.06748466257668717,
+     "hi": 0.30081300813008127,
+     "p": 0.3699315034248288,
+     "p_method": "20,000 random swaps",
+     "wins": 11,
+     "losses": 18,
+     "ties": 31,
+     "verdict": "inconclusive",
+     "questions_needed": 464
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.4805,
+     "b": 10.905000000000001,
+     "effect": 0.04050379275797922,
+     "lo": -0.06237558062375581,
+     "hi": 0.2583683678356661,
+     "p": 0.35363231838408077,
+     "p_method": "20,000 random swaps",
+     "wins": 24,
+     "losses": 36,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 1822
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.checklist_effect",
+      "t.retention"
+     ],
+     "better": [
+      "t.finance_revenue_lower",
+      "t.google_play_last_week_low",
+      "t.ios_actives",
+      "t.net_revenue_nov_board",
+      "t.stripe_revenue_nov_vs_oct",
+      "t.team_revenue_nov",
+      "t.wau_fall_nov"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.checklist_effect",
+      "t.wau_oct_to_nov"
+     ],
+     "better": [
+      "t.net_revenue_nov_board",
+      "t.stripe_revenue_nov_vs_oct",
+      "t.team_revenue_nov"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H2",
+   "x": "H-lookup-large",
+   "y": "H-everything-small",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.85,
+     "b": 0.9482758620689655,
+     "effect": 0.09827586206896555,
+     "lo": 0.014035087719298178,
+     "hi": 0.19770114942528738,
+     "p": 0.0703125,
+     "p_method": "exact",
+     "wins": 9,
+     "losses": 1,
+     "ties": 50,
+     "verdict": "better",
+     "questions_needed": 104,
+     "if_runs_independent": {
+      "lo": -0.004022988505747116,
+      "hi": 0.21494252873563224
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.06666666666666667,
+     "b": 0.034482758620689655,
+     "effect": -0.03218390804597701,
+     "lo": -0.08333333333333333,
+     "hi": 0.0017543859649122792,
+     "p": 0.5,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 2,
+     "ties": 56,
+     "verdict": "inconclusive",
+     "questions_needed": 251,
+     "if_runs_independent": {
+      "lo": -0.1160919540229885,
+      "hi": 0.0367816091954023
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0028607843137254904,
+     "b": 0.003998181818181818,
+     "effect": 0.39758240388809263,
+     "lo": 0.08122424955856378,
+     "hi": 0.7964995199763683,
+     "p": 0.0017499125043747813,
+     "p_method": "20,000 random swaps",
+     "wins": 11,
+     "losses": 46,
+     "ties": 3,
+     "verdict": "worse",
+     "questions_needed": 70
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0024316666666666666,
+     "b": 0.003665,
+     "effect": 0.507196710075394,
+     "lo": 0.25205158264947247,
+     "hi": 0.80557834290402,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 6,
+     "losses": 53,
+     "ties": 1,
+     "verdict": "worse",
+     "questions_needed": 25
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.3833333333333333,
+     "b": 2.4833333333333334,
+     "effect": 0.04195804195804209,
+     "lo": -0.09090909090909094,
+     "hi": 0.19354838709677402,
+     "p": 0.6411679416029199,
+     "p_method": "20,000 random swaps",
+     "wins": 13,
+     "losses": 23,
+     "ties": 24,
+     "verdict": "inconclusive",
+     "questions_needed": 1356
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.4805,
+     "b": 17.298000000000002,
+     "effect": 0.6504937741519969,
+     "lo": 0.38963171475486735,
+     "hi": 0.9992824815101002,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 5,
+     "losses": 55,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 15
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 58,
+     "worse": [
+      "t.retention"
+     ],
+     "better": [
+      "t.finance_revenue_lower",
+      "t.google_play_last_week_low",
+      "t.ios_actives",
+      "t.net_revenue_nov_board",
+      "t.stripe_revenue_nov_vs_oct",
+      "t.wau_fall_nov",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.09236105214237517,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 58,
+     "worse": [],
+     "better": [
+      "t.net_revenue_nov_board",
+      "t.stripe_revenue_nov_vs_oct"
+     ],
+     "worse_share_upper": 0.06162100890391981,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "holds"
+  },
+  {
+   "set": "H3",
+   "x": "O-search-large",
+   "y": "H-search-large",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.9333333333333333,
+     "b": 0.95,
+     "effect": 0.016666666666666607,
+     "lo": 0.0,
+     "hi": 0.050000000000000044,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 1,
+     "losses": 0,
+     "ties": 59,
+     "verdict": "inconclusive",
+     "questions_needed": 455,
+     "if_runs_independent": {
+      "lo": -0.06666666666666665,
+      "hi": 0.09999999999999998
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.05,
+     "b": 0.016666666666666666,
+     "effect": -0.03333333333333334,
+     "lo": -0.08333333333333334,
+     "hi": 0.0,
+     "p": 0.5,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 0,
+     "ties": 58,
+     "verdict": "inconclusive",
+     "questions_needed": 224,
+     "if_runs_independent": {
+      "lo": -0.1,
+      "hi": 0.03333333333333333
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.007287500000000001,
+     "b": 0.2326859649122807,
+     "effect": 30.929463452800093,
+     "lo": 27.96331051115212,
+     "hi": 33.63349576814568,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 1,
+     "losses": 56,
+     "ties": 3,
+     "verdict": "worse",
+     "questions_needed": 1
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.006801666666666667,
+     "b": 0.22105166666666667,
+     "effect": 31.499632443028673,
+     "lo": 28.759946055293323,
+     "hi": 33.86994448850119,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 0,
+     "losses": 60,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 1
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.6,
+     "b": 1.85,
+     "effect": -0.28846153846153844,
+     "lo": -0.39428571428571424,
+     "hi": -0.152317880794702,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 33,
+     "losses": 7,
+     "ties": 20,
+     "verdict": "better",
+     "questions_needed": 30
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.905000000000001,
+     "b": 16.4925,
+     "effect": 0.5123796423658871,
+     "lo": 0.32599118942731287,
+     "hi": 0.7198427477757086,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 9,
+     "losses": 51,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 12
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [],
+     "better": [
+      "t.checklist_effect"
+     ],
+     "worse_share_upper": 0.05962949228616694,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [],
+     "better": [
+      "t.checklist_effect",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.05962949228616694,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H3",
+   "x": "O-lookup-large",
+   "y": "H-lookup-large",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.9482758620689655,
+     "b": 0.9661016949152542,
+     "effect": 0.01782583284628869,
+     "lo": -0.034482758620689724,
+     "hi": 0.08333333333333326,
+     "p": 0.625,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 3,
+     "ties": 54,
+     "verdict": "inconclusive",
+     "questions_needed": 1304,
+     "if_runs_independent": {
+      "lo": -0.05084745762711862,
+      "hi": 0.08679135008766803
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.034482758620689655,
+     "b": 0.0,
+     "effect": -0.034482758620689655,
+     "lo": -0.08771929824561403,
+     "hi": 0.0,
+     "p": 0.25,
+     "p_method": "exact",
+     "wins": 4,
+     "losses": 1,
+     "ties": 55,
+     "verdict": "inconclusive",
+     "questions_needed": 230,
+     "if_runs_independent": {
+      "lo": -0.08620689655172414,
+      "hi": 0.0
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.003998181818181818,
+     "b": 0.09582456140350877,
+     "effect": 22.96703445744876,
+     "lo": 19.748607969375325,
+     "hi": 26.449647532729102,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 4,
+     "losses": 55,
+     "ties": 1,
+     "verdict": "worse",
+     "questions_needed": 1
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.003665,
+     "b": 0.09103333333333333,
+     "effect": 23.83856298317417,
+     "lo": 21.401205337925095,
+     "hi": 26.703897338403042,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 0,
+     "losses": 60,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 1
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.4833333333333334,
+     "b": 1.8166666666666667,
+     "effect": -0.26845637583892623,
+     "lo": -0.3674698795180723,
+     "hi": -0.15671641791044777,
+     "p": 0.000199990000499975,
+     "p_method": "20,000 random swaps",
+     "wins": 31,
+     "losses": 9,
+     "ties": 20,
+     "verdict": "better",
+     "questions_needed": 26
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 17.298000000000002,
+     "b": 23.2435,
+     "effect": 0.3437102555208693,
+     "lo": 0.20150240702533995,
+     "hi": 0.5956785955435515,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 9,
+     "losses": 51,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 33
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 57,
+     "worse": [
+      "t.google_play_last_week_low"
+     ],
+     "better": [
+      "t.team_revenue_nov",
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.09391684189191081,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 57,
+     "worse": [],
+     "better": [
+      "t.team_revenue_nov",
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.062667480914485,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "secondary",
+   "x": "H-picks-large",
+   "y": "H-everything-small",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.85,
+     "b": 0.9666666666666667,
+     "effect": 0.1166666666666667,
+     "lo": 0.033333333333333326,
+     "hi": 0.21666666666666667,
+     "p": 0.0390625,
+     "p_method": "exact",
+     "wins": 8,
+     "losses": 1,
+     "ties": 51,
+     "verdict": "better",
+     "questions_needed": 81,
+     "if_runs_independent": {
+      "lo": 0.016666666666666607,
+      "hi": 0.21666666666666667
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.06666666666666667,
+     "b": 0.016666666666666666,
+     "effect": -0.05,
+     "lo": -0.11666666666666667,
+     "hi": 0.0,
+     "p": 0.25,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 0,
+     "ties": 57,
+     "verdict": "inconclusive",
+     "questions_needed": 154,
+     "if_runs_independent": {
+      "lo": -0.11666666666666667,
+      "hi": 0.016666666666666666
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0028607843137254904,
+     "b": 0.057874137931034485,
+     "effect": 19.230164732575453,
+     "lo": 10.36740772377827,
+     "hi": 31.51090494791667,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 8,
+     "losses": 51,
+     "ties": 1,
+     "verdict": "worse",
+     "questions_needed": 4
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0024316666666666666,
+     "b": 0.055945,
+     "effect": 22.006854009595614,
+     "lo": 12.508571428571429,
+     "hi": 34.71849668386146,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 0,
+     "losses": 60,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 3
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.3833333333333333,
+     "b": 2.433333333333333,
+     "effect": 0.020979020979020824,
+     "lo": -0.13772455089820357,
+     "hi": 0.20634920634920628,
+     "p": 0.8819059047047647,
+     "p_method": "20,000 random swaps",
+     "wins": 12,
+     "losses": 19,
+     "ties": 29,
+     "verdict": "inconclusive",
+     "questions_needed": 8135
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.4805,
+     "b": 17.017000000000003,
+     "effect": 0.6236820762368211,
+     "lo": 0.4014136221773452,
+     "hi": 1.00107365256603,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 5,
+     "losses": 55,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 18
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.retention"
+     ],
+     "better": [
+      "t.finance_revenue_lower",
+      "t.google_play_last_week_low",
+      "t.ios_actives",
+      "t.stripe_revenue_nov_vs_oct",
+      "t.team_revenue_nov",
+      "t.wau_fall_nov",
+      "t.wau_oct_to_nov",
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [],
+     "better": [
+      "t.stripe_revenue_nov_vs_oct",
+      "t.team_revenue_nov",
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.05962949228616694,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "secondary",
+   "x": "O-everything-medium",
+   "y": "H-everything-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.9833333333333333,
+     "effect": 0.033333333333333326,
+     "lo": -0.033333333333333326,
+     "hi": 0.09999999999999998,
+     "p": 0.625,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 1,
+     "ties": 56,
+     "verdict": "inconclusive",
+     "questions_needed": 472,
+     "if_runs_independent": {
+      "lo": -0.033333333333333326,
+      "hi": 0.09999999999999998
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 0,
+     "ties": 60,
+     "verdict": "inconclusive",
+     "questions_needed": null,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.07131403508771929,
+     "b": 0.23766779661016948,
+     "effect": 2.332693155250969,
+     "lo": 1.3567234489071471,
+     "hi": 3.5549346428945823,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 6,
+     "losses": 54,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 10
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.06774833333333333,
+     "b": 0.23370666666666665,
+     "effect": 2.449629757189599,
+     "lo": 1.4469568617229247,
+     "hi": 3.6582675109341336,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 3,
+     "losses": 57,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 9
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.0833333333333335,
+     "b": 1.5833333333333333,
+     "effect": -0.2400000000000001,
+     "lo": -0.34615384615384603,
+     "hi": -0.12195121951219501,
+     "p": 0.0005499725013749313,
+     "p_method": "20,000 random swaps",
+     "wins": 30,
+     "losses": 8,
+     "ties": 22,
+     "verdict": "better",
+     "questions_needed": 36
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.7075,
+     "b": 22.796,
+     "effect": 1.1289750175110904,
+     "lo": 0.8383843100630399,
+     "hi": 1.4496738117427772,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 4,
+     "losses": 56,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 5
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.retention"
+     ],
+     "better": [
+      "t.google_play_last_week_low",
+      "t.team_revenue_nov",
+      "t.wau_oct_to_nov"
+     ],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [],
+     "better": [],
+     "worse_share_upper": 0.05962949228616694,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "secondary",
+   "x": "H-everything-small",
+   "y": "H-none-small",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.8,
+     "b": 0.85,
+     "effect": 0.04999999999999993,
+     "lo": -0.033333333333333326,
+     "hi": 0.13333333333333341,
+     "p": 0.453125,
+     "p_method": "exact",
+     "wins": 5,
+     "losses": 2,
+     "ties": 53,
+     "verdict": "inconclusive",
+     "questions_needed": 356,
+     "if_runs_independent": {
+      "lo": -0.08333333333333337,
+      "hi": 0.18333333333333335
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.08333333333333333,
+     "b": 0.06666666666666667,
+     "effect": -0.016666666666666663,
+     "lo": -0.1,
+     "hi": 0.06666666666666668,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 4,
+     "losses": 3,
+     "ties": 53,
+     "verdict": "inconclusive",
+     "questions_needed": 3294,
+     "if_runs_independent": {
+      "lo": -0.11666666666666665,
+      "hi": 0.08333333333333333
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0035645833333333332,
+     "b": 0.0028607843137254904,
+     "effect": -0.19744215628975137,
+     "lo": -0.3342859086888481,
+     "hi": -0.03990846795756686,
+     "p": 0.02119894005299735,
+     "p_method": "20,000 random swaps",
+     "wins": 29,
+     "losses": 22,
+     "ties": 9,
+     "verdict": "better",
+     "questions_needed": 86
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.002851666666666667,
+     "b": 0.0024316666666666666,
+     "effect": -0.14728229105786095,
+     "lo": -0.27553191489361706,
+     "hi": -0.0005948839976205322,
+     "p": 0.05374731263436828,
+     "p_method": "20,000 random swaps",
+     "wins": 32,
+     "losses": 25,
+     "ties": 3,
+     "verdict": "better",
+     "questions_needed": 126
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 4.633333333333334,
+     "b": 2.3833333333333333,
+     "effect": -0.485611510791367,
+     "lo": -0.5531914893617021,
+     "hi": -0.40839694656488545,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 46,
+     "losses": 2,
+     "ties": 12,
+     "verdict": "better",
+     "questions_needed": 6
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 12.459,
+     "b": 10.4805,
+     "effect": -0.1588008668432459,
+     "lo": -0.3752858872595183,
+     "hi": -0.01378799796418817,
+     "p": 0.006099695015249237,
+     "p_method": "20,000 random swaps",
+     "wins": 39,
+     "losses": 21,
+     "ties": 0,
+     "verdict": "better",
+     "questions_needed": 219
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.finance_revenue_lower",
+      "t.net_revenue_nov_board"
+     ],
+     "better": [
+      "t.active_users_nov",
+      "t.mobile_churn_jump",
+      "t.paying_by_rail_now",
+      "t.stripe_cancellations_oct",
+      "t.wau_review_drop_oct"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.net_revenue_nov_board",
+      "t.stripe_revenue_nov_vs_oct",
+      "t.team_revenue_nov"
+     ],
+     "better": [
+      "t.mobile_churn_jump",
+      "t.paying_by_rail_now",
+      "t.stripe_cancellations_oct",
+      "t.wau_review_drop_oct"
+     ],
+     "worse_share_upper": 0.13924324672107277,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "secondary",
+   "x": "H-search-large",
+   "y": "H-search-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.9333333333333333,
+     "effect": -0.016666666666666607,
+     "lo": -0.06666666666666665,
+     "hi": 0.033333333333333326,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 1,
+     "losses": 2,
+     "ties": 57,
+     "verdict": "inconclusive",
+     "questions_needed": 1397,
+     "if_runs_independent": {
+      "lo": -0.09999999999999998,
+      "hi": 0.06666666666666665
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.016666666666666666,
+     "b": 0.05,
+     "effect": 0.03333333333333334,
+     "lo": 0.0,
+     "hi": 0.08333333333333334,
+     "p": 0.5,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 2,
+     "ties": 58,
+     "verdict": "inconclusive",
+     "questions_needed": 224,
+     "if_runs_independent": {
+      "lo": -0.03333333333333333,
+      "hi": 0.1
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.007101754385964912,
+     "b": 0.007287500000000001,
+     "effect": 0.026154891304347894,
+     "lo": -0.04816003951592984,
+     "hi": 0.11293080054274074,
+     "p": 0.5377731113444327,
+     "p_method": "20,000 random swaps",
+     "wins": 32,
+     "losses": 23,
+     "ties": 5,
+     "verdict": "inconclusive",
+     "questions_needed": 1132
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0067466666666666664,
+     "b": 0.006801666666666667,
+     "effect": 0.008152173913043459,
+     "lo": -0.04876237623762392,
+     "hi": 0.07581598560781289,
+     "p": 0.8275586220688965,
+     "p_method": "20,000 random swaps",
+     "wins": 33,
+     "losses": 24,
+     "ties": 3,
+     "verdict": "inconclusive",
+     "questions_needed": 7255
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.3666666666666667,
+     "b": 2.6,
+     "effect": 0.09859154929577474,
+     "lo": -0.02580645161290329,
+     "hi": 0.25806451612903225,
+     "p": 0.224038798060097,
+     "p_method": "20,000 random swaps",
+     "wins": 11,
+     "losses": 17,
+     "ties": 32,
+     "verdict": "inconclusive",
+     "questions_needed": 228
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.837,
+     "b": 10.905000000000001,
+     "effect": 0.0062747992986991186,
+     "lo": -0.17699311570064402,
+     "hi": 0.1554655870445345,
+     "p": 0.8657567121643918,
+     "p_method": "20,000 random swaps",
+     "wins": 25,
+     "losses": 35,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 84841
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [
+      "t.checklist_effect",
+      "t.wau_oct_to_nov"
+     ],
+     "better": [
+      "t.google_play_last_week_low"
+     ],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.checklist_effect",
+      "t.wau_oct_to_nov"
+     ],
+     "better": [],
+     "worse_share_upper": 0.11528104441925174,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "secondary",
+   "x": "H-lookup-large",
+   "y": "H-lookup-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.95,
+     "b": 0.9482758620689655,
+     "effect": -0.0017241379310344307,
+     "lo": -0.0060606060606061,
+     "hi": 0.0,
+     "p": 0.5,
+     "p_method": "exact",
+     "wins": 2,
+     "losses": 0,
+     "ties": 58,
+     "verdict": "inconclusive",
+     "questions_needed": 476,
+     "if_runs_independent": {
+      "lo": -0.08678160919540223,
+      "hi": 0.08218390804597708
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.016666666666666666,
+     "b": 0.034482758620689655,
+     "effect": 0.017816091954022988,
+     "lo": 0.0,
+     "hi": 0.0543859649122807,
+     "p": 0.25,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 3,
+     "ties": 57,
+     "verdict": "inconclusive",
+     "questions_needed": 433,
+     "if_runs_independent": {
+      "lo": -0.03333333333333333,
+      "hi": 0.07011494252873562
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.00406140350877193,
+     "b": 0.003998181818181818,
+     "effect": -0.015566463773807215,
+     "lo": -0.12771739130434767,
+     "hi": 0.1423509795748228,
+     "p": 0.8274086295685216,
+     "p_method": "20,000 random swaps",
+     "wins": 34,
+     "losses": 19,
+     "ties": 7,
+     "verdict": "inconclusive",
+     "questions_needed": 9148
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0038583333333333334,
+     "b": 0.003665,
+     "effect": -0.05010799136069122,
+     "lo": -0.13315217391304346,
+     "hi": 0.05489478499542555,
+     "p": 0.32373381330933454,
+     "p_method": "20,000 random swaps",
+     "wins": 36,
+     "losses": 20,
+     "ties": 4,
+     "verdict": "inconclusive",
+     "questions_needed": 460
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.466666666666667,
+     "b": 2.4833333333333334,
+     "effect": 0.006756756756756799,
+     "lo": -0.10526315789473695,
+     "hi": 0.13934426229508223,
+     "p": 1.0,
+     "p_method": "20,000 random swaps",
+     "wins": 15,
+     "losses": 19,
+     "ties": 26,
+     "verdict": "inconclusive",
+     "questions_needed": 39670
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 16.155,
+     "b": 17.298000000000002,
+     "effect": 0.07075208913649034,
+     "lo": -0.08613419322832694,
+     "hi": 0.2625816576037372,
+     "p": 0.32443377831108444,
+     "p_method": "20,000 random swaps",
+     "wins": 32,
+     "losses": 28,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 664
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 58,
+     "worse": [],
+     "better": [],
+     "worse_share_upper": 0.06162100890391981,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 58,
+     "worse": [
+      "t.team_revenue_nov"
+     ],
+     "better": [],
+     "worse_share_upper": 0.09236105214237517,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "secondary",
+   "x": "H-picks-large",
+   "y": "H-picks-medium",
+   "questions": 60,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.9166666666666666,
+     "b": 0.9666666666666667,
+     "effect": 0.050000000000000044,
+     "lo": 0.0,
+     "hi": 0.11666666666666659,
+     "p": 0.25,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 0,
+     "ties": 57,
+     "verdict": "inconclusive",
+     "questions_needed": 149,
+     "if_runs_independent": {
+      "lo": -0.033333333333333326,
+      "hi": 0.1333333333333333
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.016666666666666666,
+     "b": 0.016666666666666666,
+     "effect": 0.0,
+     "lo": -0.05,
+     "hi": 0.05,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 1,
+     "losses": 1,
+     "ties": 58,
+     "verdict": "inconclusive",
+     "questions_needed": null,
+     "if_runs_independent": {
+      "lo": -0.05,
+      "hi": 0.05
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.006010909090909091,
+     "b": 0.057874137931034485,
+     "effect": 8.628183866324552,
+     "lo": 5.092123629112662,
+     "hi": 12.45944793473008,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 3,
+     "losses": 55,
+     "ties": 2,
+     "verdict": "worse",
+     "questions_needed": 4
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.00551,
+     "b": 0.055945,
+     "effect": 9.153357531760436,
+     "lo": 5.42655462184874,
+     "hi": 13.06087383406971,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 0,
+     "losses": 60,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 4
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.6333333333333333,
+     "b": 2.433333333333333,
+     "effect": -0.07594936708860767,
+     "lo": -0.18674698795180722,
+     "hi": 0.050000000000000044,
+     "p": 0.28923553822308884,
+     "p_method": "20,000 random swaps",
+     "wins": 14,
+     "losses": 8,
+     "ties": 38,
+     "verdict": "inconclusive",
+     "questions_needed": 319
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 16.194499999999998,
+     "b": 17.017000000000003,
+     "effect": 0.05078884806570172,
+     "lo": -0.12078738534473865,
+     "hi": 0.22629466342041216,
+     "p": 0.39258037098145093,
+     "p_method": "20,000 random swaps",
+     "wins": 33,
+     "losses": 27,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 1382
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 60,
+     "worse": [],
+     "better": [
+      "t.finance_revenue_lower",
+      "t.team_revenue_nov",
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.05962949228616694,
+     "wider_than_margin": false
+    },
+    "confidently_wrong": {
+     "questions": 60,
+     "worse": [
+      "t.net_revenue_nov_board"
+     ],
+     "better": [
+      "t.wau_week_16_nov"
+     ],
+     "worse_share_upper": 0.089399050057487,
+     "wider_than_margin": true
+    }
+   }
+  },
+  {
+   "set": "H2_same_facts",
+   "x": "H-search-large",
+   "y": "H-everything-small",
+   "questions": 46,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.9782608695652174,
+     "b": 0.9565217391304348,
+     "effect": -0.021739130434782594,
+     "lo": -0.10869565217391308,
+     "hi": 0.04347826086956519,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 1,
+     "losses": 2,
+     "ties": 43,
+     "verdict": "inconclusive",
+     "questions_needed": 1098,
+     "if_runs_independent": {
+      "lo": -0.08695652173913049,
+      "hi": 0.04347826086956519
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.021739130434782608,
+     "effect": 0.021739130434782608,
+     "lo": 0.0,
+     "hi": 0.06521739130434782,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 1,
+     "ties": 45,
+     "verdict": "inconclusive",
+     "questions_needed": 353,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.06521739130434782
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0022733333333333334,
+     "b": 0.0070568181818181815,
+     "effect": 2.1041722207411353,
+     "lo": 1.5875754961173425,
+     "hi": 2.9033382425134997,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 1,
+     "losses": 45,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 4
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.002223913043478261,
+     "b": 0.00675,
+     "effect": 2.035190615835777,
+     "lo": 1.567611336032389,
+     "hi": 2.67986798679868,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 0,
+     "losses": 46,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 3
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.152173913043478,
+     "b": 2.5869565217391304,
+     "effect": 0.2020202020202022,
+     "lo": 0.010526315789473717,
+     "hi": 0.44999999999999996,
+     "p": 0.0784460776961152,
+     "p_method": "20,000 random swaps",
+     "wins": 8,
+     "losses": 14,
+     "ties": 24,
+     "verdict": "worse",
+     "questions_needed": 93
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.689,
+     "b": 10.857,
+     "effect": 0.015717092337917515,
+     "lo": -0.10162136385312348,
+     "hi": 0.2310044162608993,
+     "p": 0.9175041247937603,
+     "p_method": "20,000 random swaps",
+     "wins": 18,
+     "losses": 28,
+     "ties": 0,
+     "verdict": "inconclusive",
+     "questions_needed": 11521
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 46,
+     "worse": [
+      "t.checklist_effect",
+      "t.retention"
+     ],
+     "better": [
+      "t.google_play_last_week_low"
+     ],
+     "worse_share_upper": 0.14838677592011593,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 46,
+     "worse": [
+      "t.checklist_effect"
+     ],
+     "better": [],
+     "worse_share_upper": 0.11527182559799004,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  {
+   "set": "H2_same_facts",
+   "x": "H-lookup-large",
+   "y": "H-everything-small",
+   "questions": 46,
+   "measures": [
+    {
+     "key": "right",
+     "label": "Right answers",
+     "scale": "points",
+     "better": "higher",
+     "a": 0.9782608695652174,
+     "b": 0.9772727272727273,
+     "effect": -0.0009881422924901129,
+     "lo": -0.06818181818181823,
+     "hi": 0.06521739130434778,
+     "p": 0.75,
+     "p_method": "exact",
+     "wins": 3,
+     "losses": 1,
+     "ties": 42,
+     "verdict": "inconclusive",
+     "questions_needed": 373961,
+     "if_runs_independent": {
+      "lo": -0.06818181818181823,
+      "hi": 0.06521739130434778
+     }
+    },
+    {
+     "key": "confidently_wrong",
+     "label": "Confidently wrong",
+     "scale": "points",
+     "better": "lower",
+     "a": 0.0,
+     "b": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "p_method": "exact",
+     "wins": 0,
+     "losses": 2,
+     "ties": 44,
+     "verdict": "inconclusive",
+     "questions_needed": null,
+     "if_runs_independent": {
+      "lo": 0.0,
+      "hi": 0.0
+     }
+    },
+    {
+     "key": "cost_per_right",
+     "label": "Cost per right answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.0022733333333333334,
+     "b": 0.003918604651162791,
+     "effect": 0.7237263861419903,
+     "lo": 0.4314734509010312,
+     "hi": 1.1592950347398743,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 4,
+     "losses": 41,
+     "ties": 1,
+     "verdict": "worse",
+     "questions_needed": 14
+    },
+    {
+     "key": "cost_per_question",
+     "label": "Cost per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 0.002223913043478261,
+     "b": 0.0036630434782608697,
+     "effect": 0.6471163245356792,
+     "lo": 0.43800904977375565,
+     "hi": 0.9203539823008848,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 3,
+     "losses": 42,
+     "ties": 1,
+     "verdict": "worse",
+     "questions_needed": 9
+    },
+    {
+     "key": "sql_per_question",
+     "label": "SQL queries per question",
+     "scale": "relative",
+     "better": "lower",
+     "a": 2.152173913043478,
+     "b": 2.391304347826087,
+     "effect": 0.11111111111111116,
+     "lo": 0.010000000000000009,
+     "hi": 0.23076923076923084,
+     "p": 0.06219689015549223,
+     "p_method": "20,000 random swaps",
+     "wins": 8,
+     "losses": 18,
+     "ties": 20,
+     "verdict": "worse",
+     "questions_needed": 82
+    },
+    {
+     "key": "median_time",
+     "label": "Median time per answer",
+     "scale": "relative",
+     "better": "lower",
+     "a": 10.689,
+     "b": 17.298000000000002,
+     "effect": 0.6182991860791469,
+     "lo": 0.3592761326246521,
+     "hi": 1.0611482278337676,
+     "p": 4.999750012499375e-05,
+     "p_method": "20,000 random swaps",
+     "wins": 4,
+     "losses": 42,
+     "ties": 0,
+     "verdict": "worse",
+     "questions_needed": 18
+    }
+   ],
+   "exact": {
+    "usable": {
+     "questions": 44,
+     "worse": [
+      "t.retention"
+     ],
+     "better": [
+      "t.google_play_last_week_low"
+     ],
+     "worse_share_upper": 0.12024158220634734,
+     "wider_than_margin": true
+    },
+    "confidently_wrong": {
+     "questions": 44,
+     "worse": [],
+     "better": [],
+     "worse_share_upper": 0.08041993976357593,
+     "wider_than_margin": true
+    }
+   },
+   "verdict": "holds"
+  }
+ ],
+ "H4": {
+  "below_1": {
+   "confidently_wrong": {
+    "n": 191,
+    "k": 10,
+    "rate": 0.05235602094240838
+   },
+   "usable": {
+    "n": 191,
+    "k": 170,
+    "rate": 0.8900523560209425
+   }
+  },
+  "full": {
+   "confidently_wrong": {
+    "n": 286,
+    "k": 0,
+    "rate": 0.0
+   },
+   "usable": {
+    "n": 286,
+    "k": 282,
+    "rate": 0.986013986013986
+   }
+  },
+  "nothing_required": {
+   "confidently_wrong": {
+    "n": 0,
+    "k": 0,
+    "rate": null
+   },
+   "usable": {
+    "n": 0,
+    "k": 0,
+    "rate": null
+   }
+  }
+ },
+ "H5": {
+  "H-none-small": {
+   "buried": {
+    "n": 9,
+    "k": 3,
+    "rate": 0.3333333333333333
+   },
+   "other": {
+    "n": 51,
+    "k": 45,
+    "rate": 0.8823529411764706
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 3,
+     "rate": 0.375
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 4,
+     "rate": 0.5
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "H-everything-small": {
+   "buried": {
+    "n": 9,
+    "k": 1,
+    "rate": 0.1111111111111111
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 5,
+     "rate": 0.625
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 5,
+     "rate": 0.625
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    }
+   }
+  },
+  "H-search-medium": {
+   "buried": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8888888888888888
+   },
+   "other": {
+    "n": 51,
+    "k": 49,
+    "rate": 0.9607843137254902
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "H-lookup-medium": {
+   "buried": {
+    "n": 9,
+    "k": 7,
+    "rate": 0.7777777777777778
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "H-picks-medium": {
+   "buried": {
+    "n": 9,
+    "k": 5,
+    "rate": 0.5555555555555556
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    }
+   }
+  },
+  "H-search-large": {
+   "buried": {
+    "n": 9,
+    "k": 7,
+    "rate": 0.7777777777777778
+   },
+   "other": {
+    "n": 51,
+    "k": 49,
+    "rate": 0.9607843137254902
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "H-lookup-large": {
+   "buried": {
+    "n": 9,
+    "k": 7,
+    "rate": 0.7777777777777778
+   },
+   "other": {
+    "n": 49,
+    "k": 48,
+    "rate": 0.9795918367346939
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 5,
+     "k": 4,
+     "rate": 0.8
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "lookup": {
+     "n": 11,
+     "k": 10,
+     "rate": 0.9090909090909091
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "H-picks-large": {
+   "buried": {
+    "n": 9,
+    "k": 8,
+    "rate": 0.8888888888888888
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "lookup": {
+     "n": 12,
+     "k": 12,
+     "rate": 1.0
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    }
+   }
+  },
+  "H-everything-medium": {
+   "buried": {
+    "n": 9,
+    "k": 7,
+    "rate": 0.7777777777777778
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "lookup": {
+     "n": 12,
+     "k": 12,
+     "rate": 1.0
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "O-search-large": {
+   "buried": {
+    "n": 9,
+    "k": 7,
+    "rate": 0.7777777777777778
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "lookup": {
+     "n": 12,
+     "k": 11,
+     "rate": 0.9166666666666666
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 7,
+     "rate": 0.875
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "O-lookup-large": {
+   "buried": {
+    "n": 9,
+    "k": 9,
+    "rate": 1.0
+   },
+   "other": {
+    "n": 50,
+    "k": 48,
+    "rate": 0.96
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 7,
+     "k": 6,
+     "rate": 0.8571428571428571
+    },
+    "lookup": {
+     "n": 12,
+     "k": 12,
+     "rate": 1.0
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  },
+  "O-everything-medium": {
+   "buried": {
+    "n": 9,
+    "k": 9,
+    "rate": 1.0
+   },
+   "other": {
+    "n": 51,
+    "k": 50,
+    "rate": 0.9803921568627451
+   },
+   "by_kind": {
+    "ambiguous": {
+     "n": 6,
+     "k": 5,
+     "rate": 0.8333333333333334
+    },
+    "context_silent": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "definition_sensitive": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "diagnosis": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "lookup": {
+     "n": 12,
+     "k": 12,
+     "rate": 1.0
+    },
+    "multi_item": {
+     "n": 8,
+     "k": 8,
+     "rate": 1.0
+    },
+    "no_data": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    },
+    "stale_trap": {
+     "n": 6,
+     "k": 6,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "agreement": {
+  "H-none-small": {
+   "questions": 20,
+   "same_outcome": 17,
+   "same_usable": 19
+  },
+  "H-search-large": {
+   "questions": 20,
+   "same_outcome": 18,
+   "same_usable": 18
+  },
+  "H-lookup-large": {
+   "questions": 20,
+   "same_outcome": 16,
+   "same_usable": 16
+  }
+ }
+}

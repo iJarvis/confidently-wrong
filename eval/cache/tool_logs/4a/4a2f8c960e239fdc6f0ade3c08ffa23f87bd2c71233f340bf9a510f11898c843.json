@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT platform, count(*) trials, sum(case when card_on_file then 1 else 0 end) with_card, avg(case when card_on_file then 1.0 else 0 end) share\nFROM marts.fct_trials WHERE started_date BETWEEN '2026-11-01' AND '2026-11-30'\nGROUP BY ROLLUP(platform) ORDER BY platform NULLS LAST", "rows": 4, "ms": 133, "error": null}]

@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "SELECT cohort_week, count(*) trials, sum(case when is_complete then 1 else 0 end) complete, sum(case when is_complete and converted then 1 else 0 end) conv, max(ends_at) max_end FROM marts.fct_trials WHERE cohort_week >= DATE '2026-11-09' GROUP BY 1 ORDER BY 1", "rows": 4, "ms": 133, "error": null}]

@@ -1,0 +1,1 @@
+[{"tool": "run_sql", "sql": "select campaign, channel, count(distinct country) c, sum(spend_usd) spend, sum(clicks) clicks from marts.fct_ad_spend_daily where date between '2026-10-01' and '2026-10-31' group by 1,2 order by spend desc", "rows": 16, "ms": 132, "error": null}]

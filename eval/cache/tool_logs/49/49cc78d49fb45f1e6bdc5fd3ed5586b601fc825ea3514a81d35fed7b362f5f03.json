@@ -1,0 +1,1 @@
+[{"tool": "fetch_context", "id": "doc.finance_metrics_handbook", "ms": 0, "error": null}, {"tool": "run_sql", "sql": "SELECT table_schema, table_name FROM information_schema.tables WHERE table_schema IN ('marts') ORDER BY 1,2", "rows": 10, "ms": 141, "error": null}]
