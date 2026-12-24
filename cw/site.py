@@ -71,6 +71,9 @@ def pct(x: float) -> int:
 
 
 GOOD = {"correct", "right_call"}
+# Every other outcome a graded run can have, as the table by kind of question words it.
+REST = {"confidently_wrong": "confidently wrong", "flagged_wrong": "wrong, but flagged",
+        "unneeded_ask": "asked when it didn't need to", "refused": "refused"}
 # Why the raw data can't show an issue, for the issues that only context reveals. Keyed by issue id.
 UNSEEN = {"issue.store_receipt_lag": "App Store and Google Play renewals reach the warehouse up to a week after the "
                                      "charge, and nothing in a row shows the delay, so a subscription that renewed looks "
@@ -363,8 +366,11 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
             if not st:
                 continue
             scored = st["runs"] - st["outcomes"]["error"]
-            cells[c["id"]] = {"bad": pct(st["outcomes"]["confidently_wrong"] / scored) if scored else 0,
-                              "good": pct((st["outcomes"]["correct"] + st["outcomes"]["right_call"]) / scored) if scored else 0}
+            if not scored:
+                continue
+            o = st["outcomes"]
+            cells[c["id"]] = {"good": pct(sum(o.get(x, 0) for x in GOOD) / scored),
+                              "rest": [{"outcome": x, "text": t, "pct": pct(o[x] / scored)} for x, t in REST.items() if o.get(x)]}
         kinds.append({"kind": k, "label": KIND_LABELS[k], "n": sum(1 for q in qs if q["kind"] == k), "cells": cells})
 
     questions = []
