@@ -2,9 +2,9 @@
 
 An AI analyst on messy data gives confident, wrong answers. This repo measures how often, and what fixes it.
 
-It simulates a made-up company, Shiftnook (a team-scheduling app), with data problems planted on purpose and the true answer to every question known from the simulation. The same model (Claude Opus 5.5) then answers the same questions on the raw exports with no context, and on a dbt-modeled layer with its documentation, issue register and company docs. Every answer is graded against the answer key. A second test, the model screen, keeps the context and swaps in cheaper models and effort levels.
+It simulates a made-up company, Shiftnook (a team-scheduling app), with data problems planted on purpose and the true answer to every question known from the simulation. The same model (Claude Opus 5.5) then answers the same questions on the raw exports with no context, and on a dbt-modeled layer with its documentation, issue register and company docs. Every answer is graded against the answer key. A second test, the model screen, keeps the context and swaps in cheaper models and effort levels. A third grows the context until it no longer fits in the prompt, and compares ways of finding the part each question needs.
 
-**Status: M1 has run, on harder traps, and so has a model screen.** 20 dev questions × 2 setups × 3 repeats on Claude Code 2.1.341 (Opus 5.5), graded in `eval/results/m1b-dev/`. The first run, on easier traps, is in `eval/results/m1-dev/`.
+**Status: three tests have run.** They cover what context buys, whether it takes the biggest model, and what to do when the context doesn't fit in the prompt. The first used 20 dev questions × 2 setups × 3 repeats on Claude Code 2.1.341 (Opus 5.5), graded in `eval/results/m1b-dev/`. An earlier run of that test, on easier traps, is in `eval/results/m1-dev/`.
 
 What context bought, in the same 120 runs:
 
@@ -49,7 +49,34 @@ Once the analyst had its context, the smallest model did as well. Four other set
 
 **How sure:** the bar, written down before the runs, was no more than 10 points fewer usable answers and no more than 5 points more confidently wrong, on the same paired intervals as above. A tie on every question makes that interval 0 to 0, which overstates certainty. An exact bound, added after seeing the results, says a setup that was worse on none of 20 questions could still be worse on up to 17% of questions like these. So the tie is strong evidence, not proof at the 10-point bar. About 36 questions with no misses would settle it. These are also the questions the context was written for.
 
-**What's next:** Shiftnook's context is about 10K tokens, so all of it fits in the prompt. A real company's doesn't. The next test is how the analyst finds the part of the context each question needs. The plan is `eval/screens/m2-models.yml`, the results are `eval/screens/m2-models.json`, and the details are in [METHOD.md](METHOD.md#model-screen).
+**The limit of this test:** Shiftnook's context is about 10K tokens, so all of it fits in the prompt. The next section grows it until it doesn't. The plan is `eval/screens/m2-models.yml`, the results are `eval/screens/m2-models.json`, and the details are in [METHOD.md](METHOD.md#model-screen).
+
+## What if the context doesn't fit?
+
+A real company's context is far bigger than a prompt. This test grew Shiftnook's from 55 items to 1,294 and then 12,820, about 3.4 million tokens (est.), and compared ways of finding the part each question needs. The 60 questions were frozen, and the plan was [pushed before any run](eval/prereg.md). Every row uses modeled data, so "no context" here isn't the raw-data setup above.
+
+| Setup and size | Usable answers | Confidently wrong | Cost per usable answer (est.) | Needed items that reached the model |
+|---|---|---|---|---|
+| Haiku, no context, small | 80% | 8% | $0.0036 | 0% |
+| Haiku, everything in the prompt, small | 85% | 7% | $0.0029 | 86% |
+| Haiku, everything in the prompt, medium | 95% | 0% | $0.071 | 100% |
+| Haiku, Search, medium | 95% | 2% | $0.0071 | 78% |
+| Haiku, looks it up, medium | 95% | 2% | $0.0041 | 67% |
+| Haiku, with Haiku's picks, medium | 92% | 2% | $0.0060 | 93% |
+| Haiku, Search, large | 93% | 5% | $0.0073 | 69% |
+| Haiku, looks it up, large | 95% | 3% | $0.0040 | 60% |
+| Haiku, with Haiku's picks, large | 97% | 2% | $0.058 | 94% |
+| Opus, everything in the prompt, medium | 98% | 0% | $0.238 | 100% |
+| Opus, Search, large | 95% | 2% | $0.233 | 71% |
+| Opus, looks it up, large | 97% | 0% | $0.096 | 70% |
+
+- **The small model can find its own context.** Looking things up among 12,820 items, Haiku gave 95% usable answers at $0.0040 each. It's the only comparison that passed the bar set in advance: against everything in the prompt at small size, it had to stay within 10 points on usable answers and 5 on confidently wrong ones. It passes on the 46 questions whose facts both sizes have, too. The exact bound on confidently wrong is 6%, a little over that 5-point margin.
+- **At medium size, finding it cost 90% to 94% less than sending everything.** Whether it's as safe is inconclusive. Search and lookup tied with everything on usable answers. The confidently wrong interval had to stay below 5 points and landed exactly on 5, because of one question. Haiku's picks also missed the usable margin.
+- **Opus was about 2 points ahead of Haiku at large size, which isn't clear,** and cost 24 to 32 times as much.
+- **Confident errors came with missing items.** When everything a question needed reached the model, 0 of 286 answers were confidently wrong. When something was missing, 10 of 191 were.
+- **One release note decided a question.** A new iOS version logged dates wrongly, and only its release note said so. The 4 setups that read it gave the true 13,875 weekly actives. The other 8 said 10,667, with no warning. Two of those are at small size, which doesn't have the note.
+
+Verdicts, intervals and limits are in [METHOD.md](METHOD.md#finding-the-context-the-test-set). The analysis is `eval/test/analysis.json`.
 
 ## Run it
 
@@ -65,6 +92,7 @@ REPLAY=1 TAG=m1b-dev uv run python -m cw.tasks eval   # rebuild published result
 uv run python -m cw.bench.stats --tag m1b-dev        # intervals and tests only, from graded.jsonl
 MODEL=claude-haiku-5-5 EFFORT=medium CONDITIONS=modeled-everything TAG=m2-haiku-medium uv run python -m cw.tasks eval
 uv run python -m cw.bench.screen m2-models          # the model screen against the baseline, from graded.jsonl
+uv run python -m cw.bench.prereg                    # the pre-registered analysis of the test set, from graded.jsonl
 ```
 
 `make <task>` does the same where `make` works. `CW_CLAUDE_BIN` points at the Claude Code binary if it isn't on your PATH.
@@ -81,6 +109,7 @@ uv run python -m cw.bench.screen m2-models          # the model screen against t
 | `eval/questions/` | Question files; gold values point at keys in `truth/answers.yml` |
 | `eval/results/<tag>/` | `runs.jsonl` (answers), `graded.jsonl`, `results.json`, `stats.json` |
 | `eval/screens/` | The model screen: its plan (`m2-models.yml`) and results (`m2-models.json`) |
+| `eval/prereg.md`, `eval/test/` | The test set's pre-registration and its analysis |
 | `site/` | The results page, built by `cw/site.py` |
 
 How it works, what changed after seeing results, and the limits: [METHOD.md](METHOD.md).

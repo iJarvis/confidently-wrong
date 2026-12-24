@@ -47,11 +47,11 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand svg{width:38px;height:38px;flex:none}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-name{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:18.5px;color:var(--ink)}
+.brand-name{white-space:nowrap;font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:18.5px;color:var(--ink)}
 .brand-tag{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a:not(.btn){color:var(--ink2);text-decoration:none;font-weight:500;font-size:16px;padding:8px 12px;border-radius:999px;white-space:nowrap}
-@media (max-width:1180px) and (min-width:961px){.nav a:not(.btn){padding:8px 9px;font-size:15px}.brand-tag{display:none}}
+@media (max-width:1180px) and (min-width:961px){.nav a:not(.btn){padding:8px 7px;font-size:15px}.brand-tag{display:none}}
 .nav a:not(.btn):hover{background:var(--alt);color:var(--ink)}
 .nav .btn{margin-left:8px}
 .nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
@@ -190,6 +190,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
 @media (min-width:601px){td:first-child{white-space:nowrap}}
 #sure .says{display:grid;gap:12px;margin-top:24px;max-width:72ch}#sure .says p{color:var(--ink2)}
 #models .says{display:grid;gap:12px;margin-top:24px;max-width:72ch}#models .says p{color:var(--ink2)}#models .scroll{margin-top:24px}#modt td:last-child{white-space:normal;min-width:120px}
+#finding .says{display:grid;gap:12px;margin-top:24px;max-width:72ch}#finding .says p{color:var(--ink2)}#finding .scroll{margin-top:24px}#finding .sub{margin-top:40px}#finding .sub+.scroll{margin-top:14px}#finv td:first-child{white-space:normal;min-width:200px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:step}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative}
 .step b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -244,7 +245,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
       <span class="brand-text"><span class="brand-name">Confidently wrong</span><span class="brand-tag">An AI analyst experiment by Aqhib Ahmed</span></span>
     </a>
     <button class="nav-toggle" id="navtoggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav class="nav" id="site-nav" aria-label="Sections"><a href="#how">How</a><a href="#sure">How sure</a><a href="#models">Models</a><a href="#questions">Questions</a><a href="#method">Method</a><a href="https://github.com/iJarvis/confidently-wrong">GitHub</a><a class="btn btn--primary btn--sm" href="https://aqhib.com/notes/ai-analyst-context">Read the write-up</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Sections"><a href="#how">How</a><a href="#sure">How sure</a><a href="#models">Models</a><a href="#finding">Finding it</a><a href="#questions">Questions</a><a href="#method">Method</a><a href="https://github.com/iJarvis/confidently-wrong">GitHub</a><a class="btn btn--primary btn--sm" href="https://aqhib.com/notes/ai-analyst-context">Read the write-up</a></nav>
   </div>
 </header>
 
@@ -290,7 +291,19 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   <p class="note" id="modnote"></p>
 </div></section>
 
-<section class="band" id="detail"><div class="wrap">
+<section class="band" id="finding"><div class="wrap">
+  <span class="eyebrow">Finding context</span>
+  <h2>What if the context doesn't fit?</h2>
+  <p class="intro" id="finintro"></p>
+  <div class="steps" id="finsteps"></div>
+  <div class="scroll"><table id="fint" class="stack"><thead><tr><th>Setup</th><th>Items to draw on</th><th>Usable answers</th><th>Confidently wrong</th><th>Cost per usable answer</th><th>Needed items it read</th><th>Median / p95 time</th><th>A month at 10,000 questions</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="sub">Against the bar set in advance</h3>
+  <div class="scroll"><table id="finv" class="stack"><thead><tr><th>Comparison</th><th>Usable answers (95% interval)</th><th>Confidently wrong (95% interval)</th><th>Cost per usable answer (95% interval)</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  <div class="says" id="finsays"></div>
+  <p class="note" id="finnote"></p>
+</div></section>
+
+<section class="band alt" id="detail"><div class="wrap">
   <div class="costs" style="margin-top:0">
     <div>
       <span class="eyebrow">Breakdown</span>
@@ -306,7 +319,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   </div>
 </div></section>
 
-<section class="band alt" id="questions"><div class="wrap">
+<section class="band" id="questions"><div class="wrap">
   <span class="eyebrow">Every answer</span>
   <h2>Same question, two setups, one answer key</h2>
   <p class="intro">Every question and every run is here, wrong answers included. Left: raw data, no context. Right: modeled data with all of its context in the prompt. The squares switch between repeats.</p>
@@ -316,7 +329,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28p
   </div>
 </div></section>
 
-<section class="band" id="method"><div class="wrap">
+<section class="band alt" id="method"><div class="wrap">
   <span class="eyebrow">Method</span>
   <h2>How it works, and how to check it</h2>
   <div class="method">

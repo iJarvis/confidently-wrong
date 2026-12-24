@@ -12,6 +12,7 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from cw.bench import prereg as P
 from cw.bench import questions as Q
 from cw.bench import stats as ST
 from cw.analyst.prompt import personas
@@ -255,6 +256,50 @@ def compare(tag: str) -> list[dict]:
     return out
 
 
+# The test set's setups, in the order the page lists them, and how many context items each company size has.
+FINDING = ["H-none-small", "H-everything-small", "H-everything-medium", "H-search-medium", "H-lookup-medium",
+           "H-picks-medium", "H-search-large", "H-lookup-large", "H-picks-large", "O-everything-medium",
+           "O-search-large", "O-lookup-large"]
+ITEMS = {"small": 55, "medium": 1294, "large": 12820}
+WAYS = {"none": "no context", "everything": "everything in the prompt", "search": "Search", "lookup": "looks it up",
+        "picks": "with Haiku's picks"}
+EXAMPLE = "t.wau_week_16_nov"  # one release note decides this one
+
+
+def finding() -> dict | None:
+    """The test set: ways of finding the context when it doesn't fit, from the pre-registered analysis."""
+    path = ROOT / "eval" / "test" / "analysis.json"
+    if not path.exists():
+        return None
+    res, plan = json.loads(path.read_text()), P.plan()
+    rows = []
+    for cid in FINDING:
+        c, (_, way, size) = res["cells"][cid], cid.split("-")
+        rows.append({"id": cid, "label": f"{c['model'].capitalize()}, {WAYS[way]}", "way": way, "size": size,
+                     "items": ITEMS[size], "usable": c["usable"]["rate"], "wrong": c["confidently_wrong"]["rate"],
+                     "cpu": c["cost_per_usable"], "month": c["cost"] / c["runs"] * 10_000, "recall": c["recall"],
+                     "median": c["median_s"], "p95": c["p95_s"], "failed": len(c["failed"])})
+    comparisons = [{"set": c["set"], "x": c["x"], "y": c["y"], "verdict": c["verdict"],
+                    "m": {m["key"]: {k: m[k] for k in ("scale", "effect", "lo", "hi")} for m in c["measures"]},
+                    "exact": {k: {"n": v["questions"], "worse": len(v["worse"]), "upper": v["worse_share_upper"]}
+                              for k, v in c["exact"].items()}}
+                   for c in res["comparisons"] if c["set"] in ("H1", "H2", "H3", "H2_same_facts")]
+    q = next(q for q in Q.load("test") if q["id"] == EXAMPLE)
+    truth = q["gold"]["values"][0]["value"]
+    runs = [r for rs in P.load(plan, "graded.jsonl").values() for r in P.first(rs) if r["question_id"] == EXAMPLE]
+    note = {i for i in runs[0]["context"]["required"] if i.startswith("doc.")}
+    read = [r for r in runs if note <= set(r["context"]["reached"])]
+    missed = [r for r in runs if r not in read]
+    said = Counter(n["got"] for r in missed for n in r["grade"]["numeric"] if n["ok"] is False)
+    return {"rows": rows, "comparisons": comparisons, "margins": plan["statistics"]["noninferiority"],
+            "questions": plan["questions"]["count"],
+            "same_facts": next(c["questions"] for c in res["comparisons"] if c["set"] == "H2_same_facts"), "h4": {k: v["confidently_wrong"] for k, v in res["H4"].items()},
+            "example": {"text": q["text"], "truth": truth, "said": said.most_common(1)[0][0],
+                        "read": len(read), "read_ok": sum(map(P.usable, read)),
+                        "missed": len(missed), "missed_wrong": sum(map(P.wrong, missed)),
+                        "absent": sum(r["condition"]["size"] == "small" for r in missed)}}
+
+
 def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
     out = ROOT / "eval" / "results" / tag
     graded = [json.loads(line) for line in (out / "graded.jsonl").read_text().splitlines()]
@@ -344,6 +389,7 @@ def build(tag: str, split: str = "dev", preview: str | None = None) -> Path:
             "stats": ST.compare(graded, CONDITIONS[0]["id"], CONDITIONS[1]["id"]) if len(summary) == 2 else None,
             "screen": screen(tag, {q["id"]: q["text"] for q in qs}),
             "compare": compare(tag),
+            "finding": finding(),
             "issues": [{"title": i["title"], "description": i["description"]} for k, i in planted.items()
                        if k.startswith("pi.") or any(k in q.get("planted_issues", []) for q in qs)],
             "counts": {"questions": len(questions), "repeats": max(r["repeat"] for r in graded)}}

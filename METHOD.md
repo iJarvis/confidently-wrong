@@ -43,7 +43,7 @@ Everything else is the same in both setups:
 - the asker: one of three personas (a growth product manager, a support lead, a finance analyst);
 - the date and the answer format (`schemas/answer.json`).
 
-The two setups are the two ends: no context, and all of it. Choosing which context to send, so a large context fits, is the next milestone.
+The two setups are the two ends: no context, and all of it. Finding the right part of a context too big to send is tested in [Finding the context](#finding-the-context-the-test-set).
 
 ## Questions
 
@@ -62,7 +62,7 @@ Each question has:
 - gold values with a tolerance (1% or 2% relative, or an absolute one for rates);
 - rubric points: required points and forbidden claims.
 
-A held-out test set, with its expectations registered before it runs, comes later.
+The held-out test set of 60 questions, with its expectations registered before it ran, is in [Finding the context](#finding-the-context-the-test-set).
 
 ## Grading
 
@@ -196,12 +196,83 @@ So no model difference in usable answers was clear, with or without context, and
 
 **Result: v2 isn't adopted.** It changed no outcome on any question, for either model: 90% usable and 0% confidently wrong, the same 18 questions right and the same 2 answered instead of asked. Haiku's median answer took 21% longer (+7% to +30%). Reading the answers, both models took "revenue" to mean net revenue, the metric the context marks as agreed, and "conversion rate" to mean trial conversion, the only conversion metric the context defines. Each said which definition it used. Judged against this context, those are reasonable readings, so the miss sits in how these two questions were written as much as in the analyst. The dev answer key stays as it is. The next test counts a question as ambiguous only when the context itself leaves two readings open.
 
+## Finding the context (the test set)
+
+**Plan, pushed on 23 Dec before any test run** (`eval/prereg.md`, commit 23bb5c7). Shiftnook's own context is about 10K tokens and fits in the prompt. This test grows it with the documents a real company collects, such as weekly reviews, threads and release notes, and asks which way of finding the right part still gives usable answers. 60 new questions were frozen before any run, and the settings were tuned only on the 20 dev questions.
+
+| Size | Items | Tokens (est.) | Fits in the prompt? |
+|---|---|---|---|
+| Small | 55 | 10K | Yes |
+| Medium | 1,294 | 310K | Yes, at a price |
+| Large | 12,820 | 3.4 million | No |
+
+Everything here runs on modeled data, no context included, so that row isn't the raw-data setup from the first test. The four ways of giving the analyst context:
+- **Everything in the prompt.**
+- **Search.** Code ranks every item by keywords and by meaning, and packs the best into 16K tokens.
+- **Analyst looks it up.** The model gets search and open tools and decides what to read.
+- **Haiku picks.** Haiku reads a one-line catalog of every item and picks up to 25.
+
+**Results** (tags `t1-haiku` and `t1-opus`, 60 questions once each, with `uv run python -m cw.bench.prereg`). Recall is the share of the items a question needs that reached the model.
+
+| Setup and size | Usable | Confidently wrong | Cost per usable answer (est.) | Recall | Median / p95 time | Failed runs |
+|---|---|---|---|---|---|---|
+| Haiku, no context, small | 80% | 8% | $0.0036 | 0% | 12 s / 41 s | 0 |
+| Haiku, everything in the prompt, small | 85% | 7% | $0.0029 | 86% | 10 s / 24 s | 0 |
+| Haiku, everything in the prompt, medium | 95% | 0% | $0.071 | 100% | 11 s / 24 s | 0 |
+| Haiku, Search, medium | 95% | 2% | $0.0071 | 78% | 11 s / 28 s | 0 |
+| Haiku, looks it up, medium | 95% | 2% | $0.0041 | 67% | 16 s / 36 s | 0 |
+| Haiku, with Haiku's picks, medium | 92% | 2% | $0.0060 | 93% | 16 s / 36 s | 0 |
+| Haiku, Search, large | 93% | 5% | $0.0073 | 69% | 11 s / 32 s | 0 |
+| Haiku, looks it up, large | 95% | 3% | $0.0040 | 60% | 17 s / 37 s | 2 |
+| Haiku, with Haiku's picks, large | 97% | 2% | $0.058 | 94% | 17 s / 33 s | 0 |
+| Opus, everything in the prompt, medium | 98% | 0% | $0.238 | 100% | 23 s / 41 s | 0 |
+| Opus, Search, large | 95% | 2% | $0.233 | 71% | 16 s / 30 s | 0 |
+| Opus, looks it up, large | 97% | 0% | $0.096 | 70% | 23 s / 36 s | 1 |
+
+**Against the pre-registered margins.** A setup holds up if its usable rate is credibly no more than 10 points lower and its confidently wrong rate no more than 5 points higher. At medium size it must also cost clearly less. Every pair is Haiku against Haiku except the last two. Opus against Haiku is two-sided and clear only if the usable interval leaves out zero. The last column but one is the exact bound: the share of questions like these on which the first setup could still do worse, for usable and for confidently wrong.
+
+| Comparison | Usable, points (95%) | Confidently wrong, points (95%) | Cost per usable answer (95%) | Exact bound | Verdict |
+|---|---|---|---|---|---|
+| Search at medium, against everything at medium | 0 (−7 to +7) | +2 (0 to +5) | −90% (−92% to −87%) | 12% / 9% | Inconclusive |
+| Lookup at medium, against everything at medium | 0 (−7 to +7) | +2 (0 to +5) | −94% (−96% to −92%) | 12% / 9% | Inconclusive |
+| Haiku's picks at medium, against everything at medium | −3 (−12 to +5) | +2 (0 to +5) | −92% (−93% to −89%) | 16% / 9% | Inconclusive |
+| Search at large, against everything at small | +8 (−2 to +18) | −2 (−8 to +5) | +155% (+96% to +229%) | 12% / 12% | Inconclusive |
+| Lookup at large, against everything at small | +10 (+1 to +20) | −3 (−8 to 0) | +40% (+8% to +80%) | 9% / 6% | Holds up |
+| Opus against Haiku, Search at large | +2 (0 to +5) | −3 (−8 to 0) | 32× (29× to 35×) | 6% / 6% | Inconclusive |
+| Opus against Haiku, lookup at large | +2 (−3 to +8) | −3 (−9 to 0) | 24× (21× to 27×) | 9% / 6% | Inconclusive |
+
+- **At medium size the savings are clear and the verdicts aren't.** Choosing cut the cost of a usable answer by 90% to 94%. For all three, the top of the confidently wrong interval lands exactly on the 5-point margin, and the rule needs it below. One question does that: weekly actives in the week of 16 November. Haiku picks also misses the usable margin.
+- **At large size, letting Haiku look things up holds up.** It was confidently wrong more often on none of 58 questions. The exact bound still allows 6%, a little over the 5-point margin, so read it as a pass and not as proof. Search is inconclusive. It was confidently wrong on two questions where everything at small size wasn't.
+- **Opus against Haiku is inconclusive.** Opus was about 2 points ahead at large size and cost 24 times as much with lookup and 32 times with Search. That doesn't show they're equal.
+
+**The same comparison on the facts small has too.** 14 questions need a document that exists only at medium and large size, which makes the second hypothesis easier to pass. On the other 46 the verdicts don't change:
+
+| Comparison, 46 questions | Usable, points (95%) | Confidently wrong, points (95%) | Cost per usable answer (95%) | Exact bound | Verdict |
+|---|---|---|---|---|---|
+| Search at large, against everything at small | −2 (−11 to +4) | +2 (0 to +7) | 3.1× (2.6× to 3.9×) | 15% / 12% | Inconclusive |
+| Lookup at large, against everything at small | 0 (−7 to +7) | 0 (0 to 0) | +72% (+43% to +116%) | 12% / 8% | Holds up |
+
+**Where the confident errors come from.** These two are descriptive, as planned.
+- **A missing item.** Across the Search, lookup and Haiku picks runs, 10 of 191 answers were confidently wrong when something the question needed never reached the model, and 0 of 286 when it all did. Six of the ten are the 16 November question.
+- **Buried facts.** 9 questions need one of two documents that nothing else repeats: a release note about iOS event dates, and a finance thread about refunds. Haiku with everything at small size, which doesn't include them, got 1 of 9 usable, and 50 of 51 on the rest. With lookup at large size it got 7 of 9, and Opus got 9 of 9.
+- **The 16 November question.** The warehouse table says 10,667 weekly actives. The true figure is 13,875, because a new iOS release writes dates the marts can't place, and only its release note says so. All 4 setups that read the note got it right. All 8 that didn't gave 10,667 with no warning, 2 of them at small size, which doesn't have the note. In Haiku's lookup run at large size the note was fifth in its own search results, and it never opened it.
+- **Found but not opened.** At large size, Haiku's searches listed 110 of the 137 items its questions needed, and it opened 84.
+
+**Repeats.** On 20 questions run three times, the outcome was the same every time on 17 without context. At large size it was 18 with Search and 16 with lookup.
+
+**What to keep in mind**
+- With 60 questions run once, one question moves a rate by 1.7 points, which is enough to decide a verdict here.
+- 7 comparisons were planned, with no correction for making several.
+- Haiku picks and everything in the prompt depend on the prompt cache. The 60 questions ran back to back, so a large prompt was loaded a few times and then reused. Asked a few times a day, both would cost more. Opus with everything at medium size is also about $5.10 low (item 8 above).
+- Three runs failed. Two Haiku lookup runs never returned the answer format. One Opus lookup run was rejected because Claude Code's Haiku side call wrote more than the harness allows, though the 19 tokens of it that weren't thinking couldn't have held the answer.
+
+## Limits
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
 - The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do.
-- The model screen used the same 20 questions the context was written for. With the context, every setup got the same 18 questions right and flagged the same 2, so these questions may sit at a ceiling where they can't tell models apart. A held-out set should include questions the context doesn't settle on its own: ones that need several items, stale documents that look right, and facts that only a long-tail document holds.
+- The model screen used the same 20 questions the context was written for. With the context, every setup got the same 18 questions right and flagged the same 2, so these questions may sit at a ceiling where they can't tell models apart. The test set adds questions the context doesn't settle on its own: ones that need several items, stale documents that look right, and facts that only a long-tail document holds.
 - The company is simulated. Its problems are planted, and real warehouses have others.
-- The context is small (about 10K tokens), so it all fits in the prompt, and the model screen's result depends on that. A real company's context doesn't fit, and choosing what to send is the next milestone.
+- In the first two tests the context is small (about 10K tokens) and all of it fits in the prompt. The test set uses contexts up to 12,820 items, but the added documents are generated, so they're more alike than a real company's.
 - With context, the analyst stopped asking on ambiguous questions: 9 of 9 right on raw data against 3 of 9. "What was revenue last month?" could mean MRR or net revenue, and it answered with net revenue. It always said which definition it used, so these grade as flagged, not confidently wrong.
 
 ## Reproduce
