@@ -37,7 +37,7 @@ class Cell:
     good: int  # right answers, or asked or declined when it should
     bad: int  # confidently wrong
     runs: int  # all runs, failed ones included (they cost money too)
-    cost: float
+    cost: float  # answer calls, plus routing calls such as Haiku's picks
     sql: int
     times: tuple[float, ...]
     outcomes: tuple[str, ...]
@@ -77,7 +77,8 @@ def _cell(rs: list[dict]) -> Cell:
     scored = [r for r in rs if r["grade"]["outcome"] != "error"]
     return Cell(n=len(scored), good=sum(r["grade"]["outcome"] in GOOD for r in scored),
                 bad=sum(r["grade"]["outcome"] == "confidently_wrong" for r in scored), runs=len(rs),
-                cost=sum(r["cost_usd"]["api_equivalent"] or 0 for r in rs), sql=sum(r["sql_calls"] for r in rs),
+                cost=sum((r["cost_usd"]["api_equivalent"] or 0) + (r["cost_usd"].get("routing") or 0) for r in rs),
+                sql=sum(r["sql_calls"] for r in rs),
                 times=tuple(r["latency_ms"]["total"] / 1000 for r in rs),
                 outcomes=tuple(r["grade"]["outcome"] for r in rs))
 

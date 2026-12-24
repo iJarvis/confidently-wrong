@@ -1,0 +1,97 @@
+# Pre-registration for the test set (docs/13, step 7). Written on 23 Dec 2026 and committed on its own, before any
+# test run. eval/prereg.md says the same in words. The analysis script reads this file.
+code_commit: the commit that adds this file (its parent is 76db9be); every test run uses that code
+harness: "2.1.341 (Claude Code)"
+world: v2
+layer: modeled
+prompt: v1
+questions: {file: eval/questions/test.yml, count: 60, runs_each: 1}
+models:
+  haiku: {model: claude-haiku-5-5, effort: medium, tag: t1-haiku}
+  opus: {model: claude-opus-5-5, effort: medium, tag: t1-opus}
+judge: {model: claude-opus-5-5, effort: medium}
+
+frozen:
+  eval/questions/test.yml: d43ce1425d7637583e59a68f07c269c3d72426da866696860c143d30617ff80f
+  truth/v2/answers.yml: cbe6b909c3ba65ee6bf178bf6cd7c38f1895fa3dfbc601a98b87915bf8b5866b
+  truth/v2/planted_issues.yml: 6ecb64487aed5a4f2a980ac6d2717b6ad5fbda5dcfcfeb6af6f0f1b8c5d8a185
+  data_hash: {small: "sha256:d3b591e0d3038175", medium: "sha256:379d54346abb37a4", large: "sha256:0ecd1174442bf86d"}
+  context_code: 0080baf425fa4368   # route.code_hash(): config/context.yml, picker prompt, search, embed, pack, tools
+  sha256_16:
+    config/context.yml: b144d561802e47db
+    config/models.yml: 84cdbda2a62fa447
+    prompts/answer_system.md: b0a9618b674a52e6
+    prompts/picker_system.md: 003a4234c077a517
+    prompts/judge_system.md: e4064aa52135a953
+    prompts/judge_caveat_system.md: 251dc41707c452aa
+    schemas/answer.json: cd71c2620a57e408
+  embedding: {model: BAAI/bge-small-en-v1.5, file: qdrant/bge-small-en-v1.5-onnx-q model_optimized.onnx,
+              sha256_16: 51f1bd0addd6e859, fastembed: 0.7.4, onnxruntime: 1.23.2}
+
+# Cells, in run order. A cell is one model on one condition, 60 questions, 1 run each (r1).
+cells:
+  - {id: H-none-small, model: haiku, condition: modeled-none}
+  - {id: H-everything-small, model: haiku, condition: modeled-everything}
+  - {id: H-search-medium, model: haiku, condition: modeled-search-medium}
+  - {id: H-lookup-medium, model: haiku, condition: modeled-lookup-medium}
+  - {id: H-picks-medium, model: haiku, condition: modeled-picks-medium}
+  - {id: H-search-large, model: haiku, condition: modeled-search-large}
+  - {id: H-lookup-large, model: haiku, condition: modeled-lookup-large}
+  - {id: H-picks-large, model: haiku, condition: modeled-picks-large}
+  - {id: H-everything-medium, model: haiku, condition: modeled-everything-medium}
+  - {id: O-search-large, model: opus, condition: modeled-search-large}
+  - {id: O-lookup-large, model: opus, condition: modeled-lookup-large}
+  - {id: O-everything-medium, model: opus, condition: modeled-everything-medium}
+
+# Runs r2 and r3 for these cells on every third test question in file order. Used only for the agreement check.
+repeat_check:
+  cells: [H-none-small, H-search-large, H-lookup-large]
+  questions: [t.signups_last_week, t.mrr_mid_oct_by_plan, t.trial_conversion_sep, t.web_churn_sep, t.wau_fall_nov,
+              t.checklist_effect, t.google_play_last_week_low, t.mrr_black_friday, t.web_and_app_users, t.churn_nov_all,
+              t.retention, t.cpa_oct, t.trial_email_opens_nov, t.shift_hours_nov, t.ios_actives,
+              t.mobile_vs_web_churn_sep, t.wau_growth_sep, t.mobile_churned_july, t.top_signup_country_nov,
+              t.active_days_oct]
+
+measures:
+  usable: {outcomes: [correct, right_call], scale: points}
+  confidently_wrong: {outcomes: [confidently_wrong], scale: points}
+  cost_per_usable: {scale: relative}   # answer plus routing cost of every run in the cell, over its usable runs
+  descriptive: [recall, recall_shown, prompt_tokens, input_tokens, median_time, p95_time, sql_calls, context_calls]
+
+statistics:
+  unit: question
+  bootstrap: {resamples: 10000, seed: 20261221, interval: percentile_95, paired: true, clustered_by: question}
+  permutation: {exact_up_to_differing_questions: 16, random_swaps: 20000}
+  clear: interval_excludes_zero
+  noninferiority: {usable_margin_points: 10, confidently_wrong_margin_points: 5}
+  exact_bound: {method: clopper_pearson, one_sided: 0.975, of: share_of_questions_worse}
+  multiplicity: none            # 7 confirmatory comparisons, listed so readers can weigh them
+
+hypotheses:
+  H1:   # at medium size, choosing costs less and stays within the margins of sending everything
+    comparisons: [[H-search-medium, H-everything-medium], [H-lookup-medium, H-everything-medium],
+                  [H-picks-medium, H-everything-medium]]
+    holds_if: [cost_per_usable interval wholly below 0, usable lower end above -10, confidently_wrong upper end below 5]
+    worse_if: [usable interval wholly below -10, confidently_wrong interval wholly above 5]
+  H2:   # at large size, Search and Analyst looks it up stay within the margins of everything at small size
+    comparisons: [[H-search-large, H-everything-small], [H-lookup-large, H-everything-small]]
+    holds_if: [usable lower end above -10, confidently_wrong upper end below 5]
+    worse_if: [usable interval wholly below -10, confidently_wrong interval wholly above 5]
+  H3:   # at large size, Opus and Haiku differ on usable answers (two-sided)
+    comparisons: [[O-search-large, H-search-large], [O-lookup-large, H-lookup-large]]
+    clear_if: usable interval excludes 0
+  H4:   # descriptive: runs where a required item never reached the model are confidently wrong more often
+    runs: every run in a search, lookup or picks cell, both models
+    compare: confidently_wrong rate, recall below 1 against recall of 1
+  H5:   # descriptive: the buried-fact questions are where strategies differ most
+    questions: [t.wau_week_16_nov, t.refunds_nov, t.wau_fall_nov, t.finance_revenue_lower, t.team_revenue_nov,
+                t.wau_oct_to_nov, t.stripe_revenue_nov_vs_oct, t.ios_actives, t.net_revenue_nov_board]
+    compare: usable rate per cell, buried-fact questions against the other 51, and by question kind
+
+secondary:   # reported with the same statistics, not hypotheses
+  - [H-picks-large, H-everything-small]
+  - [O-everything-medium, H-everything-medium]
+  - [H-everything-small, H-none-small]
+  - [H-search-large, H-search-medium]
+  - [H-lookup-large, H-lookup-medium]
+  - [H-picks-large, H-picks-medium]
