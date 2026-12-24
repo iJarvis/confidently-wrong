@@ -96,3 +96,10 @@ def test_recall_groups_leave_out_failed_runs_and_other_strategies():
     got = P.h4(cells)
     assert got["below_1"]["confidently_wrong"] == {"n": 1, "k": 1, "rate": 1.0}
     assert got["full"]["confidently_wrong"]["n"] == 1 and got["nothing_required"]["usable"]["k"] == 1
+
+
+def test_the_added_h2_check_leaves_out_exactly_the_questions_small_cannot_support():
+    qs = Q.load("test")
+    left_out = set(QIDS) - P.at_small(qs, "modeled")
+    assert len(left_out) == 14
+    assert set(PLAN["hypotheses"]["H5"]["questions"]) <= left_out

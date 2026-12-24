@@ -5,6 +5,10 @@
 
 Every figure uses run 1 of each question. Runs 2 and 3 are read only by the agreement check. A comparison
 [x, y] in the plan is x minus y. Statistics come from stats.py: a paired bootstrap clustered by question.
+
+Added after the runs started and before any was graded: H2 again, on the questions whose required items all exist
+at small size ("H2_same_facts"). The buried documents exist only at medium and large, so H2's baseline, everything
+at small size, can't see what the other questions need. The planned H2 is reported unchanged.
 """
 
 from __future__ import annotations
@@ -163,6 +167,13 @@ def compare(job: tuple) -> dict:
     return out | ({"verdict": decide(kind, m, margins)} if kind != "secondary" else {})
 
 
+def at_small(qs: list[dict], layer: str) -> set[str]:
+    """Questions whose required items all exist in the small company."""
+    lines = (ROOT / "build" / f"index.{layer}.small.jsonl").read_text().splitlines()
+    ids = {json.loads(x)["id"] for x in lines}
+    return {q["id"] for q in qs if set(q["required_context"][layer]) <= ids}
+
+
 def h4(cells: dict[str, list[dict]]) -> dict:
     """Confidently wrong rate by whether every required item reached the model."""
     runs = [r for rs in cells.values() for r in scored(first(rs)) if r["condition"]["strategy"] in CHOOSING]
@@ -200,6 +211,9 @@ def analyse(p: dict, cells: dict[str, list[dict]], qs: list[dict], workers: int 
     r1 = {k: first(v) for k, v in cells.items()}
     jobs = [(h, x, y, r1[x], r1[y], margins) for h in ("H1", "H2", "H3") for x, y in p["hypotheses"][h]["comparisons"]]
     jobs += [("secondary", x, y, r1[x], r1[y], margins) for x, y in p["secondary"]]
+    same = at_small(qs, p["layer"])
+    jobs += [("H2_same_facts", x, y, *([r for r in r1[c] if r["question_id"] in same] for c in (x, y)), margins)
+             for x, y in p["hypotheses"]["H2"]["comparisons"]]
     with ProcessPoolExecutor(workers) as pool:
         comparisons = list(pool.map(compare, jobs))
     return {"cells": {c["id"]: c | profile(r1[c["id"]]) for c in p["cells"]}, "comparisons": comparisons,
