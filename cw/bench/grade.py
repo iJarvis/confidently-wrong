@@ -26,6 +26,7 @@ import jsonschema
 
 from cw.analyst import claude
 from cw.bench import questions as Q
+from cw.bench.stats import condition
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "eval" / "results"
@@ -289,10 +290,10 @@ def answer_model(graded: list[dict]) -> dict:
 
 def summarize(graded: list[dict], qs: list[dict]) -> dict:
     by_q = {q["id"]: q for q in qs}
-    conds = sorted({f"{r['condition']['layer']}-{r['condition']['strategy']}" for r in graded}, reverse=True)
+    conds = sorted({condition(r) for r in graded}, reverse=True)
     cell = defaultdict(list)
     for r in graded:
-        cell[(f"{r['condition']['layer']}-{r['condition']['strategy']}", r["question_id"])].append(r)
+        cell[(condition(r), r["question_id"])].append(r)
 
     def stats(runs: list[dict]) -> dict:
         n = len(runs)
@@ -311,10 +312,10 @@ def summarize(graded: list[dict], qs: list[dict]) -> dict:
             "sql_calls_mean": statistics.mean(r["sql_calls"] for r in runs) if runs else None,
         }
 
-    summary = {c: stats([r for r in graded if f"{r['condition']['layer']}-{r['condition']['strategy']}" == c]) for c in conds}
+    summary = {c: stats([r for r in graded if condition(r) == c]) for c in conds}
     kinds = sorted({q["kind"] for q in qs})
     by_kind = {k: {c: stats([r for r in graded if by_q[r["question_id"]]["kind"] == k
-                             and f"{r['condition']['layer']}-{r['condition']['strategy']}" == c]) for c in conds} for k in kinds}
+                             and condition(r) == c]) for c in conds} for k in kinds}
     by_question = {q["id"]: {c: [r["grade"]["outcome"] for r in sorted(cell[(c, q["id"])], key=lambda r: r["repeat"])]
                              for c in conds} for q in qs}
     harness = sorted({r["config"]["harness"] for r in graded})
