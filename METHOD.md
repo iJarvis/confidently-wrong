@@ -81,7 +81,7 @@ How a run is graded:
 - **Figures that aren't final yet.** A question whose data isn't complete, such as conversion for trials that haven't ended, can also accept the figure so far when the answer says it isn't final. The rubric says what the answer has to say, and a stated figure still has to be right. One test question uses this.
 - **Warnings.** For each wrong answer that has a relevant caveat, code lists every error in words, with the true values. A second judge pass (`prompts/judge_caveat_system.md`) then checks each error for a warning. A warning either names the data issue that moves the number, or states the definition the answer used where that choice is what moves it. A caveat about a different issue doesn't count, and neither does a generic hedge.
 - **The old rule is kept too.** Each run's outcome under the looser rule, where any caveat about an issue that bears on the question counts, is stored as `outcome_any_caveat`.
-- **The judge** is Claude Opus 5.5 at medium effort, the same model family as the analyst, so it could be biased toward its answers. **A check against a sample of at least 60 runs graded by hand, without knowing the setup, with agreement and Cohen's κ reported, is still to do.** Until then, every answer and its grade is on the results page for anyone to check.
+- **The judge** is Claude Opus 5.5 at medium effort, the same model family as the analyst, so it could be biased toward its answers. **A check against a sample of at least 60 runs graded by hand, without knowing the setup, with agreement and Cohen's κ reported, is still to do.** Its plan is in [eval/handcheck/plan.md](eval/handcheck/plan.md): 64 answers, drawn and scored by code. Until then, anyone can check the grades. The results page shows every answer from the first test with its grade, and `eval/results/<tag>/graded.jsonl` has them for every test.
 
 ## Cost
 
@@ -269,7 +269,7 @@ Everything here runs on modeled data, no context included, so that row isn't the
 ## Limits
 
 - 20 questions and 3 repeats, and the repeats mostly agree, so the sample is the 20 questions. The cost and time savings are clear. The accuracy gains are not yet clear. The confidently wrong difference rests on 2 questions. See How sure.
-- The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do.
+- The judge is Opus 5.5 for every answer model, and it's from the same family as all of them. The hand-graded check is still to do ([its plan](eval/handcheck/plan.md)).
 - The model screen used the same 20 questions the context was written for. With the context, every setup got the same 18 questions right and flagged the same 2, so these questions may sit at a ceiling where they can't tell models apart. The test set adds questions the context doesn't settle on its own: ones that need several items, stale documents that look right, and facts that only a long-tail document holds.
 - The company is simulated. Its problems are planted, and real warehouses have others.
 - In the first two tests the context is small (about 10K tokens) and all of it fits in the prompt. The test set uses contexts up to 12,820 items, but the added documents are generated, so they're more alike than a real company's.

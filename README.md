@@ -93,6 +93,7 @@ uv run python -m cw.bench.stats --tag m1b-dev        # intervals and tests only,
 MODEL=claude-haiku-5-5 EFFORT=medium CONDITIONS=modeled-everything TAG=m2-haiku-medium uv run python -m cw.tasks eval
 uv run python -m cw.bench.screen m2-models          # the model screen against the baseline, from graded.jsonl
 uv run python -m cw.bench.prereg                    # the pre-registered analysis of the test set, from graded.jsonl
+uv run python -m cw.bench.handcheck sheet           # draw the hand check's blind sheet and its page, in build/handcheck/
 ```
 
 `make <task>` does the same where `make` works. `CW_CLAUDE_BIN` points at the Claude Code binary if it isn't on your PATH.
@@ -110,6 +111,7 @@ uv run python -m cw.bench.prereg                    # the pre-registered analysi
 | `eval/results/<tag>/` | `runs.jsonl` (answers), `graded.jsonl`, `results.json`, `stats.json` |
 | `eval/screens/` | The model screen: its plan (`m2-models.yml`) and results (`m2-models.json`) |
 | `eval/prereg.md`, `eval/test/` | The test set's pre-registration and its analysis |
+| `eval/handcheck/` | The hand check of the judge: its plan, and the blind sheet to grade |
 | `site/` | The results page, built by `cw/site.py` |
 
 How it works, what changed after seeing results, and the limits: [METHOD.md](METHOD.md).
