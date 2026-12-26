@@ -1,0 +1,42 @@
+# The plan for checking the judge by hand. Written on 26 Dec 2026 and committed before any answer was graded by hand.
+# plan.md says the same in words. cw/bench/handcheck.py reads this file to draw the sample and to score it.
+judge: {model: claude-opus-5-5, effort: medium}
+seed: 20261227
+
+# Every run behind the rates on the results page and in the notes whose outcome depended on the judge: it gave an
+# answer, so the judge had to read it.
+# Runs that asked, declined, or failed are graded by code alone and are left out.
+pool:
+  m1b-dev: a6071e1076cd1aa7   # sha256_16 of eval/results/m1b-dev/graded.jsonl
+  m2-haiku-raw: 99853ca3f517a04d   # sha256_16 of eval/results/m2-haiku-raw/graded.jsonl
+  m2-opus-low: c0e78ccdaa48bc8c   # sha256_16 of eval/results/m2-opus-low/graded.jsonl
+  m2-opus-high: bf9774ce3df4dc72   # sha256_16 of eval/results/m2-opus-high/graded.jsonl
+  m2-sonnet-medium: 9ca0ffd9faee2cd1   # sha256_16 of eval/results/m2-sonnet-medium/graded.jsonl
+  m2-haiku-medium: 6c985a399c55a94d   # sha256_16 of eval/results/m2-haiku-medium/graded.jsonl
+  t1-haiku: 61e39a19917ae421   # sha256_16 of eval/results/t1-haiku/graded.jsonl
+  t1-opus: 9bb3f7af26242fcb   # sha256_16 of eval/results/t1-opus/graded.jsonl
+questions:
+  eval/questions/dev.yml: 6feb22ae590f098a
+  eval/questions/test.yml: d43ce1425d763758
+  truth/answers.yml: dbad6048ae6466db
+  truth/v2/answers.yml: cbe6b909c3ba65ee
+
+# Never drawn: their grades were on screen while the sheet was being built.
+not_drawn:
+  - t1-haiku/t.app_store_revenue_oct-v2-modeled-picks-large-r1
+  - t1-haiku/t.active_days_oct-v2-modeled-everything-medium-r1
+  - t1-haiku/t.active_users_nov-v2-modeled-none-small-r1
+  - t1-haiku/t.checklist_effect-v2-modeled-lookup-large-r3
+
+# Drawn separately from each group, one answer per question first, so no question fills a group.
+groups:
+  - {id: confidently_wrong, outcomes: [confidently_wrong], take: 20}
+  - {id: flagged_wrong, outcomes: [flagged_wrong], take: 20}
+  - {id: usable_reading, outcomes: [correct, right_call], reading: true, take: 16}    # has points or claims to read for
+  - {id: usable_numbers, outcomes: [correct, right_call], reading: false, take: 8}    # only numbers to match
+
+# The main measure is Cohen's kappa on three outcomes: usable, wrong with a warning, confidently wrong.
+bootstrap: {resamples: 10000, unit: question, interval: 0.95}
+verdict:
+  holds: 0.80        # kappa at or above this
+  partly: 0.60       # at or above this, below holds; under it, the judge doesn't hold
